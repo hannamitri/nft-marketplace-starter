@@ -12,7 +12,7 @@ import ScrollToTop from "./components/ScrollToTop.jsx";
 
 function App() {
   useEffect(() => {
-    AOS.init();
+    AOS.init({ duration: 1500 });
   }, []);
 
   return (
