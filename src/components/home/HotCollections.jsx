@@ -1,9 +1,31 @@
-import React from "react";
+import {useEffect, useState} from "react";
 import { Link } from "react-router-dom";
 import AuthorImage from "../../images/author_thumbnail.jpg";
 import nftImage from "../../images/nftImage.jpg";
+import axios from "axios";
 
 const HotCollections = () => {
+  const [collections, setCollections] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+
+  useEffect(() => {
+    async function getCollections() {
+      try{
+        const response = await axios.get("");
+        setCollections(response.data);
+      } catch (error) {
+        setError("Could not load collections");
+      } finally {
+        setLoading(false);
+      }
+    }
+    getCollections();
+  }, []);
+
+  if (loading) return <p>Loading collections...</p>;
+  if (error) return <p> {error}</p>; 
+
   return (
     <section id="section-collections" className="no-bottom">
       <div className="container">
@@ -14,8 +36,11 @@ const HotCollections = () => {
               <div className="small-border bg-color-2"></div>
             </div>
           </div>
-          {new Array(4).fill(0).map((_, index) => (
-            <div className="col-lg-3 col-md-6 col-sm-6 col-xs-12" key={index}>
+
+          {collections.map((collection) => (
+
+          ))}
+            <div className="col-lg-3 col-md-6 col-sm-6 col-xs-12" key={collection.id}>
               <div className="nft_coll">
                 <div className="nft_wrap">
                   <Link to="/item-details">
