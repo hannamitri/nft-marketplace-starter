@@ -1,28 +1,50 @@
 import axios from "axios";
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
 import OwlCarousel from "react-owl-carousel";
 
 import "owl.carousel/dist/assets/owl.carousel.css";
 import "owl.carousel/dist/assets/owl.theme.default.css";
-import "owl.carousel/dist/owl.carousel.min.js";
+
+const Skeleton = () => (
+  <div className="skeleton">
+    <div className="skeleton-image"></div>
+    <div className="skeleton-title"></div>
+  </div>
+);
 
 const HotCollections = () => {
   const [collections, setCollections] = useState([]);
+  const [isLoading, setIsLoading] = useState(true);
+
+  const mountedRef = useRef(false);
 
   useEffect(() => {
+    mountedRef.current = true;
+
     const fetchData = async () => {
       try {
         const response = await axios.get(
           "https://us-central1-nft-cloud-functions.cloudfunctions.net/hotCollections",
         );
-        setCollections(response.data);
+
+        if (mountedRef.current) {
+          setCollections(response.data);
+        }
       } catch (error) {
         console.error("Error fetching hot collections:", error);
+      } finally {
+        if (mountedRef.current) {
+          setIsLoading(false);
+        }
       }
     };
 
     fetchData();
+
+    return () => {
+      mountedRef.current = false;
+    };
   }, []);
 
   return (
@@ -36,13 +58,22 @@ const HotCollections = () => {
             </div>
           </div>
           <div className="col-lg-12">
-            {collections.length > 0 && (
+            {isLoading ? (
+              <div className="row">
+                {[1, 2, 3, 4].map((item) => (
+                  <div className="col-lg-3 col-md-6" key={item}>
+                    <Skeleton />
+                  </div>
+                ))}
+              </div>
+            ) : collections.length > 0 ? (
               <OwlCarousel
                 key={collections.length}
                 className="owl-theme"
-                loop
+                loop={collections.length > 4}
                 margin={10}
                 nav
+                dots
                 responsive={{
                   0: { items: 1 },
                   768: { items: 2 },
@@ -50,14 +81,14 @@ const HotCollections = () => {
                 }}
               >
                 {collections.map((item) => (
-                  <div className="item" key={item.id}>
+                  <div className="item" key={item.nftId}>
                     <div className="nft_coll">
                       <div className="nft_wrap">
-                        <Link to={`/item-details/${item.id}`}>
+                        <Link to={`/item-details/${item.nftId}`}>
                           <img
                             src={item.nftImage}
                             className="lazy img-fluid"
-                            alt={item.name}
+                            alt={item.name || "NFT"}
                           />
                         </Link>
                       </div>
@@ -69,8 +100,11 @@ const HotCollections = () => {
                             alt="Author"
                           />
                         </Link>
+
                         <i className="fa fa-check"></i>
                       </div>
+
+                      <span className="title">{item.title}</span>
                       <div className="nft_coll_info">
                         <Link to="/explore">
                           <h4>{item.name}</h4>
@@ -81,6 +115,8 @@ const HotCollections = () => {
                   </div>
                 ))}
               </OwlCarousel>
+            ) : (
+              <div className="text-center">No collections found.</div>
             )}
           </div>
         </div>
