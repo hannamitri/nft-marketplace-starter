@@ -3,6 +3,7 @@ import EthImage from "../images/ethereum.svg";
 import { Link, useParams } from "react-router-dom";
 import axios from "axios";
 import "../components/home/NewItems.css";
+import Skeleton from "../components/UI/Skeleton";
 
 const ItemDetails = () => {
   const { nftId } = useParams();
@@ -33,7 +34,33 @@ const ItemDetails = () => {
     return () => clearTimeout(timer);
   }, [nftId]);
 
-  if (loading) return <div className="author__skeleton">Loading...</div>;
+  if (loading) {
+  return (
+    <div id="wrapper">
+      <div className="no-bottom no-top" id="content">
+        <div id="top"></div>
+        <section aria-label="section" className="mt90 sm-mt-0">
+          <div className="container">
+            <div className="row">
+              <div className="col-md-6 text-center">
+                <Skeleton width="100%" height="500px" borderRadius="8px" />
+              </div>
+              <div className="col-md-6">
+                <Skeleton width="300px" height="40px" />
+                <Skeleton width="150px" height="20px" />
+                <Skeleton width="100%" height="80px" />
+                <Skeleton width="200px" height="50px" />
+                <Skeleton width="200px" height="50px" />
+                <Skeleton width="100px" height="30px" />
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  );
+}
+  
   if (!item) return <div>No item found</div>;
 
   return (
