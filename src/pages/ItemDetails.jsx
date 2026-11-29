@@ -33,6 +33,9 @@ const ItemDetails = () => {
     return () => clearTimeout(timer);
   }, [nftId]);
 
+  if (loading) return <div className="author__skeleton">Loading...</div>;
+  if (!item) return <div>No item found</div>;
+
   return (
     
     <div id="wrapper">
@@ -42,7 +45,7 @@ const ItemDetails = () => {
           <div className="container">
             <div className="row">
               
-              <div className="col-md-6 text-center author__skeleton">
+              <div className="col-md-6 text-center">
                 <img
                   src={item.nftImage}
                   className="img-fluid img-rounded mb-sm-30 nft-image"
