@@ -1,11 +1,13 @@
 import React, { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import Slider from "react-slick";
-
+import AOS from 'aos';
+import 'aos/dist/aos.css';
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
 import "./NewItems.css";
 
+AOS.init();
 const NewItems = () => {
   const [data, setData] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -54,11 +56,11 @@ const NewItems = () => {
         <div className="row">
           <div className="col-lg-12">
             <div className="text-center">
-              <h2>New Items</h2>
+              <h2 data-aos="fade-up">New Items</h2>
               <div className="small-border bg-color-2"></div>
             </div>
           </div>
-
+          <div data-aos="fade-up">
           <Slider {...setting}>
             {loading ? (
               new Array(4).fill(0).map((_, index) => (
@@ -173,7 +175,7 @@ const NewItems = () => {
                 );
               })
             )}
-          </Slider>
+          </Slider></div>
         </div>
       </div>
     </section>

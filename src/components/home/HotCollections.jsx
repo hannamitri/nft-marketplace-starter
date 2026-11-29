@@ -1,12 +1,14 @@
 import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import Slider from "react-slick";
+import AOS from 'aos';
+import 'aos/dist/aos.css'; 
 
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
 import "./HotCollections.css";
 
-
+AOS.init();
 const HotCollections = () => {
 
   const [data, setData] = useState([]);
@@ -48,11 +50,12 @@ const setting = {
         <div className="row">
           <div className="col-lg-12">
             <div className="text-center">
-              <h2>Hot Collections</h2>
+              <h2 data-aos="fade-up">Hot Collections</h2>
               <div className="small-border bg-color-2"></div>
             </div>
           </div>
 
+          <div data-aos="fade-up">
           <Slider {...setting}>
           {loading ? 
           (new Array(4).fill(0)
@@ -83,7 +86,7 @@ const setting = {
               </div>
             </div>
            )))}
-          </Slider>
+          </Slider></div>
         </div>
       </div>
     </section>
