@@ -6,7 +6,6 @@ import "slick-carousel/slick/slick.css";
 import "./HotCollections.css";
 import Skeleton from "../UI/Skeleton.jsx";
 
-
 const NextArrow = ({ onClick }) => (
   <button
     type="button"
@@ -112,7 +111,7 @@ const HotCollections = () => {
           )}
 
           {!error && (
-            <div className="col-lg-12 hc-slider-wrap">
+            <div className="col-lg-12 hc-slider-wrap" data-aos="fade-in">
               {loading ? (
                 <div
                   className="hc-skeleton-row"
