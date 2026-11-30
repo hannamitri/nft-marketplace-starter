@@ -108,7 +108,7 @@ const NewItems = () => {
           )}
 
           {!error && (
-            <div className="col-lg-12 ni-slider-wrap">
+            <div className="col-lg-12 ni-slider-wrap" data-aos="fade-in">
               {loading ? (
                 <div
                   className="ni-skeleton-row"
