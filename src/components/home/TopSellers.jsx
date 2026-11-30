@@ -1,8 +1,7 @@
 import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import Axios from "axios";
-import Skeleton from "../UI/Skeleton.jsx"
-
+import Skeleton from "../UI/Skeleton.jsx";
 
 const SkeletonSeller = () => {
   return (
