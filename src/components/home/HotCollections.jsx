@@ -135,7 +135,7 @@ const HotCollections = () => {
                               <img
                                 src={collection.nftImage}
                                 className="lazy img-fluid"
-                                alt=""
+                                alt={collection.title}
                               />
                             </Link>
                           </div>
@@ -144,7 +144,7 @@ const HotCollections = () => {
                               <img
                                 className="lazy pp-coll"
                                 src={collection.authorImage}
-                                alt=""
+                                alt={`Author of ${collection.title}`}
                               />
                             </Link>
                             <i className="fa fa-check"></i>
