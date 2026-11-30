@@ -39,7 +39,7 @@ const Landing = () => {
               data-aos="fade-in"
               data-aos-delay="200"
             >
-              <img src={NFT} className="lazy img-fluid" alt="" />
+              <img src={NFT} className="lazy img-fluid" alt="NFT artwork" />
             </div>
           </div>
         </div>
