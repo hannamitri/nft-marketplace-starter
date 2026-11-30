@@ -10,7 +10,7 @@ const LandingIntro = () => {
                 data-aos="fade-up"
               ></i>
               <div className="text">
-                <h4 className="" data-aos="fade-up" data-aos-delay="400">
+                <h4 data-aos="fade-up" data-aos-delay="400">
                   Set up your wallet
                 </h4>
                 <p data-aos="fade-up" data-aos-delay="600">
@@ -28,7 +28,7 @@ const LandingIntro = () => {
                 data-aos="fade-up"
               ></i>
               <div className="text">
-                <h4 className="" data-aos="fade-up" data-aos-delay="400">
+                <h4 data-aos="fade-up" data-aos-delay="400">
                   Add your NFT's
                 </h4>
                 <p data-aos="fade-up" data-aos-delay="600">
@@ -46,7 +46,7 @@ const LandingIntro = () => {
                 data-aos="fade-up"
               ></i>
               <div className="text">
-                <h4 className="" data-aos="fade-up" data-aos-delay="400">
+                <h4 data-aos="fade-up" data-aos-delay="400">
                   Sell your NFT's
                 </h4>
                 <p data-aos="fade-up" data-aos-delay="600">
