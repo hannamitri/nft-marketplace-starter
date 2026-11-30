@@ -2,6 +2,10 @@ import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { fetchExploreItems } from "../../services/marketplace";
 import { NftCardSkeleton } from "../UI/LoadingSkeletons";
+import {
+  refreshScrollAnimations,
+  revealProps,
+} from "../../utils/scrollAnimations";
 
 const INITIAL_ITEMS_COUNT = 8;
 const LOAD_MORE_COUNT = 4;
@@ -65,6 +69,12 @@ const ExploreItems = ({ searchTerm, sortBy }) => {
     return () => window.clearInterval(timer);
   }, []);
 
+  useEffect(() => {
+    if (!loading) {
+      refreshScrollAnimations();
+    }
+  }, [items, loading, searchTerm, sortBy, visibleCount]);
+
   const normalizedSearch = searchTerm.trim().toLowerCase();
   const filteredItems = normalizedSearch
     ? items.filter((item) => item.title.toLowerCase().includes(normalizedSearch))
@@ -78,6 +88,7 @@ const ExploreItems = ({ searchTerm, sortBy }) => {
       aria-live="polite"
       role={loading ? "status" : undefined}
       aria-label={loading ? "Loading explore items" : undefined}
+      {...revealProps("fadeIn")}
     >
       {loading ? (
         Array.from({ length: INITIAL_ITEMS_COUNT }, (_, index) => (
@@ -201,6 +212,7 @@ const ExploreItems = ({ searchTerm, sortBy }) => {
                 type="button"
                 id="loadmore"
                 className="btn-main lead"
+                {...revealProps("fadeInUp")}
                 onClick={() =>
                   setVisibleCount((count) =>
                     Math.min(count + LOAD_MORE_COUNT, filteredItems.length)

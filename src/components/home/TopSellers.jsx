@@ -2,6 +2,10 @@ import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import Skeleton from "../UI/Skeleton";
 import { fetchTopSellers } from "../../services/marketplace";
+import {
+  refreshScrollAnimations,
+  revealProps,
+} from "../../utils/scrollAnimations";
 
 const TopSellers = () => {
   const [sellers, setSellers] = useState([]);
@@ -31,6 +35,12 @@ const TopSellers = () => {
     };
   }, []);
 
+  useEffect(() => {
+    if (!loading) {
+      refreshScrollAnimations();
+    }
+  }, [sellers, loading]);
+
   return (
     <section id="section-popular" className="pb-5">
       <div className="container">
@@ -41,7 +51,7 @@ const TopSellers = () => {
               <div className="small-border bg-color-2"></div>
             </div>
           </div>
-          <div className="col-md-12">
+          <div className="col-md-12" {...revealProps("fadeIn")}>
             {loading ? (
               <div role="status" aria-label="Loading top sellers">
                 <ol className="author_list" aria-hidden="true">

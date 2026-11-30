@@ -5,6 +5,10 @@ import "keen-slider/keen-slider.min.css";
 import "../../css/styles/NewItems.css";
 import { fetchNewItems } from "../../services/marketplace";
 import { NftCardSkeleton } from "../UI/LoadingSkeletons";
+import {
+  refreshScrollAnimations,
+  revealProps,
+} from "../../utils/scrollAnimations";
 
 const formatCountdown = (expiryDate, now) => {
   const remaining = Number(expiryDate) - now;
@@ -89,13 +93,19 @@ const NewItems = () => {
     }
   }, [items, instanceRef, loading]);
 
+  useEffect(() => {
+    if (!loading) {
+      refreshScrollAnimations();
+    }
+  }, [items, loading]);
+
   return (
     <section id="section-items" className="no-bottom">
       <div className="container">
-        <div className="row">
+        <div className="row" {...revealProps("fadeIn")}>
           <div className="col-lg-12">
             <div className="text-center">
-              <h2>New Items</h2>
+              <h2 {...revealProps("fadeIn")}>New Items</h2>
               <div className="small-border bg-color-2"></div>
             </div>
           </div>

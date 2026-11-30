@@ -5,6 +5,10 @@ import "keen-slider/keen-slider.min.css";
 import "../../css/styles/HotCollections.css";
 import { fetchHotCollections } from "../../services/marketplace";
 import { CollectionCardSkeleton } from "../UI/LoadingSkeletons";
+import {
+  refreshScrollAnimations,
+  revealProps,
+} from "../../utils/scrollAnimations";
 
 const HotCollections = () => {
   const [collections, setCollections] = useState([]);
@@ -69,10 +73,16 @@ const HotCollections = () => {
     }
   }, [collections, instanceRef, loading]);
 
+  useEffect(() => {
+    if (!loading) {
+      refreshScrollAnimations();
+    }
+  }, [collections, loading]);
+
   return (
     <section id="section-collections" className="no-bottom">
       <div className="container">
-        <div className="row">
+        <div className="row" {...revealProps("fadeIn")}>
           <div className="col-lg-12">
             <div className="text-center">
               <h2>Hot Collections</h2>
