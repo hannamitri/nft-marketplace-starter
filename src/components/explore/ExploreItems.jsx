@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import Axios from "axios";
 import "./ExploreItems.css";
-import Countdown from "../UI/Countdown";
+import Countdown from "../UI/Countdown.jsx";
 import Skeleton from "../UI/Skeleton.jsx";
 
 const SkeletonCard = () => (
