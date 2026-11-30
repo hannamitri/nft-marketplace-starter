@@ -20,9 +20,7 @@ const SkeletonCard = () => {
   );
 };
 
-
-
-const AuthorItems = ({ author, loading, error}) => {
+const AuthorItems = ({ author, loading, error }) => {
   const items = author ? author.nftCollection : [];
 
   return (
@@ -90,9 +88,9 @@ const AuthorItems = ({ author, loading, error}) => {
                     </div>
                   </div>
                 )))}
-            {!loading && !error && items.length === 0 && (
-              <p className="text-center">No item to show.</p>
-            )}
+          {!loading && !error && items.length === 0 && (
+            <p className="text-center">No item to show.</p>
+          )}
         </div>
       </div>
     </div>
