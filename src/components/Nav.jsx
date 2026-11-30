@@ -1,11 +1,10 @@
-import React from "react";
 import Logo from "../images/Ultraverse.png";
 import { Link } from "react-router-dom";
 import { FaTimes } from "react-icons/fa";
 
 const Nav = () => {
   const openNav = () => {
-    document.body.classList += "menu__open";
+    document.body.classList.add("menu__open");
   };
 
   const closeNav = () => {
@@ -22,7 +21,7 @@ const Nav = () => {
                 <div className="de-flex-col">
                   <div id="logo">
                     <Link to="/">
-                      <img alt="" className="logo-2" src={Logo} />
+                      <img alt="Ultraverse home" className="logo-2" src={Logo} />
                     </Link>
                   </div>
                 </div>

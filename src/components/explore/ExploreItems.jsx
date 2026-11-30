@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import Axios from "axios";
 import "./ExploreItems.css";
-import Countdown from "../UI/Countdown";
+import Countdown from "../UI/Countdown.jsx";
 import Skeleton from "../UI/Skeleton.jsx";
 
 const SkeletonCard = () => (
@@ -94,7 +94,7 @@ const ExploreItems = () => {
                       data-bs-toggle="tooltip"
                       data-bs-placement="top"
                     >
-                      <img className="lazy" src={item.authorImage} alt="" />
+                      <img className="lazy" src={item.authorImage} alt={`Creator of ${item.title}`} />
                       <i className="fa fa-check"></i>
                     </Link>
                   </div>
@@ -122,7 +122,7 @@ const ExploreItems = () => {
                       <img
                         src={item.nftImage}
                         className="lazy nft__item_preview"
-                        alt=""
+                        alt={item.title}
                       />
                     </Link>
                   </div>

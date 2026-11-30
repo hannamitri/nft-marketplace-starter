@@ -137,7 +137,7 @@ const NewItems = () => {
                               <img
                                 className="lazy"
                                 src={item.authorImage}
-                                alt=""
+                                alt={`Creator of ${item.title}`}
                               />
                               <i className="fa fa-check"></i>
                             </Link>
@@ -167,7 +167,7 @@ const NewItems = () => {
                               <img
                                 src={item.nftImage}
                                 className="lazy nft__item_preview"
-                                alt=""
+                                alt={item.title}
                               />
                             </Link>
                           </div>

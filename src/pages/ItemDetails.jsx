@@ -144,7 +144,7 @@ const ItemDetails = () => {
                     <img
                       src={item.nftImage}
                       className="img-fluid img-rounded mb-sm-30 nft-image"
-                      alt=""
+                      alt={item.title}
                     />
                   </div>
                   <div className="col-md-6">
@@ -171,7 +171,7 @@ const ItemDetails = () => {
                                 <img
                                   className="lazy"
                                   src={item.ownerImage}
-                                  alt=""
+                                  alt={item.ownerName}
                                 />
                                 <i className="fa fa-check"></i>
                               </Link>
@@ -194,7 +194,7 @@ const ItemDetails = () => {
                                 <img
                                   className="lazy"
                                   src={item.creatorImage}
-                                  alt=""
+                                  alt={item.creatorName}
                                 />
                                 <i className="fa fa-check"></i>
                               </Link>

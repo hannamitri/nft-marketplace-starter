@@ -1,4 +1,3 @@
-import React from "react";
 import NFT from "../../images/nft.png";
 import backgroundImage from "../../images/bg-shape-1.jpg";
 import { Link } from "react-router-dom";
@@ -35,8 +34,12 @@ const Landing = () => {
               </Link>
               <div className="mb-sm-30"></div>
             </div>
-            <div className="col-md-6 xs-hide" data-aos="fade-in" data-aos-delay="200">
-              <img src={NFT} className="lazy img-fluid" alt="" />
+            <div
+              className="col-md-6 xs-hide"
+              data-aos="fade-in"
+              data-aos-delay="200"
+            >
+              <img src={NFT} className="lazy img-fluid" alt="NFT artwork" />
             </div>
           </div>
         </div>
