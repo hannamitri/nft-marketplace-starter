@@ -1,5 +1,3 @@
-import React from "react";
-
 const LandingIntro = () => {
   return (
     <section id="section-intro" className="no-top no-bottom">
