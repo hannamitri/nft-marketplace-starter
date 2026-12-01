@@ -1,4 +1,4 @@
-import {useEffect, useState} from "react";
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import AuthorImage from "../../images/author_thumbnail.jpg";
 import nftImage from "../../images/nftImage.jpg";
@@ -11,7 +11,7 @@ const HotCollections = () => {
 
   useEffect(() => {
     async function getCollections() {
-      try{
+      try {
         const response = await axios.get("");
         setCollections(response.data);
       } catch (error) {
@@ -24,7 +24,7 @@ const HotCollections = () => {
   }, []);
 
   if (loading) return <p>Loading collections...</p>;
-  if (error) return <p> {error}</p>; 
+  if (error) return <p> {error}</p>;
 
   return (
     <section id="section-collections" className="no-bottom">
@@ -38,26 +38,37 @@ const HotCollections = () => {
           </div>
 
           {collections.map((collection) => (
-
-          ))}
-            <div className="col-lg-3 col-md-6 col-sm-6 col-xs-12" key={collection.id}>
+            <div
+              className="col-lg-3 col-md-6 col-sm-6 col-xs-12"
+              key={collection.id}
+            >
               <div className="nft_coll">
                 <div className="nft_wrap">
                   <Link to="/item-details">
-                    <img src={nftImage} className="lazy img-fluid" alt="" />
+                    <img
+                      src={collection.image || nftImage}
+                      className="lazy img-fluid"
+                      alt={collection.name}
+                    />
                   </Link>
                 </div>
+
                 <div className="nft_coll_pp">
                   <Link to="/author">
-                    <img className="lazy pp-coll" src={AuthorImage} alt="" />
+                    <img
+                      className="lazy pp-coll"
+                      src={collection.authorImage || AuthorImage}
+                      alt=""
+                    />
                   </Link>
                   <i className="fa fa-check"></i>
                 </div>
+
                 <div className="nft_coll_info">
                   <Link to="/explore">
-                    <h4>Pinky Ocean</h4>
+                    <h4>{collection.name}</h4>
                   </Link>
-                  <span>ERC-192</span>
+                  <span>{collection.standard}</span>
                 </div>
               </div>
             </div>
