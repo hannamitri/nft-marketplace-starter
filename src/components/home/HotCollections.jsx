@@ -21,7 +21,7 @@ const HotCollections = () => {
     fetchCollections();
   }, []);
   const settings = {
-  dots: true,
+  dots: false,
   infinite: true,
   speed: 500,
   slidesToShow: 4,
@@ -60,7 +60,6 @@ const HotCollections = () => {
                 {collections.map((collection) => (
                 <div key={collection.id}>
                   <div key={collection.id}>
-                    <h3>{collection.title}</h3>
                     <div className="nft_coll">
                       <div className="nft_wrap">
                         <Link to={`/item-details/${collection.id}`}>
