@@ -118,3 +118,10 @@ const HotCollections = () => {
 };
 
 export default HotCollections;
+
+
+
+// fetched from an api
+// made it responsive
+// added a carousel using react-slick
+// added skeleton loading state 
