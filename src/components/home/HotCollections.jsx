@@ -11,18 +11,7 @@ const HotCollections = () => {
   const [loading, setLoading] = useState(true);
   const [collections, setCollections] = useState([]);
 
-//   useEffect(() => {
-//     axios
-//       .get(`https://us-central1-nft-cloud-functions.cloudfunctions.net/hotCollections`)
-//       .then((res) => {
-//           setCollections(res.data); // Correctly set the state with fetched data
-//       })
-//       .catch((error) => {
-//           console.error("Error fetching data:", error); // Handle any errors
-//       })
-//           .finally(() => {
-//       setLoading(false);
-//   }, []); // Correct dependency array
+
 
 useEffect(() => {
   axios
@@ -162,7 +151,7 @@ console.log("Hot Collections loading:", loading);
         </div>
 
         <div className="nft_coll_pp">
-          <Link to="/author">
+          <Link to={`/author/${collection.authorId}`}>
             <img
               className="lazy pp-coll"
               src={collection.authorImage}
