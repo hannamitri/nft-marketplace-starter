@@ -7,7 +7,7 @@ import axios from "axios";
 const HotCollections = () => {
   const [collections, setCollections] = useState([]);
   const [loading, setLoading] = useState(true);
-  const [error, setError] = useState("");
+  const [error, setError] = useState("https://us-central1-nft-cloud-functions.cloudfunctions.net/hotCollections");
 
   useEffect(() => {
     async function getCollections() {
