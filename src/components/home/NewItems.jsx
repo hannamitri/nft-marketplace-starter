@@ -5,6 +5,8 @@ import nftImage from "../../images/nftImage.jpg";
 import axios from 'axios';
 import {useEffect, useState} from 'react';
 import Slider from "react-slick";
+import CountdownTimer from "../UI/CountdownTimer";
+import Skeleton from "../UI/Skeleton";
 
 // const NewItems = () => {
 //   return (
@@ -196,7 +198,7 @@ console.log("New Items loading:", loading);
                 //      </div>
 
     
-    <section id="section-collections" className="no-bottom">
+    <section id="section-items" className="no-bottom">
       <div className="container">
         <div className="row">
           <div className="col-lg-12">
@@ -207,46 +209,102 @@ console.log("New Items loading:", loading);
             
 
 {loading ? (
-  <div>Loading skeletons here </div>
-) : (
-<Slider {...settings} className="hot-collections-slider">
-  {items.map((collection, index) => (
-    <div className="collection-slide" key={index}>
-      <div className="nft_coll">
-        <div className="nft_wrap">
-          <Link to="/item-details">
-            <img
-              src={collection.nftImage}
-              className="lazy img-fluid"
-              alt={collection.title}
-            />
-          </Link>
-        </div>
+  <Slider
+    {...settings}
+    arrows={false}
+    infinite={false}
+    className="hot-collections-slider"
+  >
+    {Array.from({ length: 4 }).map((_, index) => (
+      <div className="collection-slide" key={index}>
+        <div className="nft__item">
 
-        <div className="nft_coll_pp">
-          <Link to="/author">
-            <img
-              className="lazy pp-coll"
-              src={collection.authorImage}
-              alt={collection.title}
+          {/* Author profile picture */}
+          <div className="author_list_pp">
+            <Skeleton
+              width="50px"
+              height="50px"
+              borderRadius="50%"
             />
-          </Link>
-          <i className="fa fa-check"></i>
-        </div>
+          </div>
 
-        <div className="nft_coll_info">
-          <Link to="/explore">
-            <h4>{collection.title}</h4>
-          </Link>
-          <span>{collection.price} ETH</span>
-          <div className="nft__item_like">
-            <i className="fa fa-heart"></i>
-              <span>{collection.likes}</span>
+          {/* Countdown timer */}
+          <div className="skeleton-countdown">
+            <Skeleton
+              width="100px"
+              height="30px"
+              borderRadius="30px"
+            />
+          </div>
+
+          {/* NFT image */}
+          <div className="nft__item_wrap">
+            <Skeleton
+              width="100%"
+              height="100%"
+              borderRadius="6px"
+            />
+          </div>
+
+          {/* NFT information */}
+          <div className="nft__item_info">
+
+            <h4>
+              <Skeleton width="70%" height="18px" />
+            </h4>
+
+            <div className="nft__item_price">
+              <Skeleton width="80px" height="14px" />
+            </div>
+
+            <div className="nft__item_like">
+              <Skeleton width="35px" height="14px" />
+            </div>
+
           </div>
         </div>
       </div>
+    ))}
+  </Slider>
+) : (
+<Slider {...settings} className="hot-collections-slider">
+{items.map((item, index) => (
+  <div className="collection-slide" key={index}>
+    <div className="nft__item">
+      <div className="author_list_pp">
+        <Link to="/author">
+          <img src={item.authorImage} alt="Author" />
+          <i className="fa fa-check"></i>
+        </Link>
+      </div>
+
+      <CountdownTimer expiryDate={item.expiryDate} />
+
+      <div className="nft__item_wrap">
+        <Link to="/item-details">
+          <img
+            src={item.nftImage}
+            className="nft__item_preview"
+            alt={item.title}
+          />
+        </Link>
+      </div>
+
+      <div className="nft__item_info">
+        <Link to="/item-details">
+          <h4>{item.title}</h4>
+        </Link>
+        <div className="nft__item_price">
+          {item.price} ETH
+        </div>
+        <div className="nft__item_like">
+          <i className="fa fa-heart"></i>
+          <span>{item.likes}</span>
+        </div>
+      </div>
     </div>
-  ))}
+  </div>
+))}
 </Slider>
 )}
           </div>
