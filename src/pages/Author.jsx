@@ -9,14 +9,25 @@ const Author = () => {
   const { authorId } = useParams();
   const [seller, setSeller] = useState(null);
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(false);
 
   useEffect(() => {
+    setLoading(true);
+    setSeller(null);
+    setError(false);
+
     const fetchAuthor = async () => {
       try {
         const response = await getAuthorById(authorId);
-        setSeller(response.data);
+
+        if (response.data && response.data.authorId) {
+          setSeller(response.data);
+        } else {
+          setError(true);
+        }
       } catch (error) {
         console.error("Error fetching author profile:", error);
+        setError(true);
       } finally {
         setLoading(false);
       }
@@ -24,6 +35,8 @@ const Author = () => {
 
     if (authorId) {
       fetchAuthor();
+    } else {
+      setLoading(false);
     }
   }, [authorId]);
 
@@ -42,73 +55,83 @@ const Author = () => {
 
         <section aria-label="section">
           <div className="container">
-            <div className="row">
-              <div className="col-md-12">
-                <div className="d_profile de-flex">
-                  <div className="de-flex-col">
-                    <div className="profile_avatar">
-                      {loading ? (
-                        <div className="author-profile-skeleton">
-                          <div className="skeleton author-profile-skeleton-image"></div>
-                          <div className="author-profile-skeleton-details">
-                            <div className="skeleton author-profile-skeleton-name"></div>
-                            <div className="skeleton author-profile-skeleton-username"></div>
-                            <div className="skeleton author-profile-skeleton-wallet"></div>
-                          </div>
-                        </div>
-                      ) : (
-                        <>
-                          <img
-                            src={seller?.authorImage || AuthorImage}
-                            alt={seller?.authorName || "Author"}
-                          />
-
-                          <i className="fa fa-check"></i>
-
-                          <div className="profile_name">
-                            <h4>
-                              {seller?.authorName || "Monica Lucas"}
-                              <span className="profile_username">
-                                @{seller?.tag || "monicaaaa"}
-                              </span>
-                              <span id="wallet" className="profile_wallet">
-                                {seller?.address || ""}
-                              </span>
-                              <button id="btn_copy" title="Copy Text">
-                                Copy
-                              </button>
-                            </h4>
-                          </div>
-                        </>
-                      )}
-                    </div>
-                  </div>
-                  <div className="profile_follow de-flex">
+            {error ? (
+              <div className="row">
+                <div className="col-md-12 text-center">
+                  <p>
+                    Unable to load this author profile. Please try again later.
+                  </p>
+                </div>
+              </div>
+            ) : (
+              <div className="row">
+                <div className="col-md-12">
+                  <div className="d_profile de-flex">
                     <div className="de-flex-col">
-                      {loading ? (
-                        <div className="skeleton author-profile-skeleton-followers"></div>
-                      ) : (
-                        <div className="profile_follower">
-                          {seller?.followers ?? 0} followers
-                        </div>
-                      )}
-                      <Link to="#" className="btn-main">
-                        Follow
-                      </Link>
+                      <div className="profile_avatar">
+                        {loading ? (
+                          <div className="author-profile-skeleton">
+                            <div className="skeleton author-profile-skeleton-image"></div>
+                            <div className="author-profile-skeleton-details">
+                              <div className="skeleton author-profile-skeleton-name"></div>
+                              <div className="skeleton author-profile-skeleton-username"></div>
+                              <div className="skeleton author-profile-skeleton-wallet"></div>
+                            </div>
+                          </div>
+                        ) : (
+                          <>
+                            <img
+                              src={seller?.authorImage || AuthorImage}
+                              alt={seller?.authorName || "Author"}
+                            />
+
+                            <i className="fa fa-check"></i>
+
+                            <div className="profile_name">
+                              <h4>
+                                {seller?.authorName || "Monica Lucas"}
+                                <span className="profile_username">
+                                  @{seller?.tag || "monicaaaa"}
+                                </span>
+                                <span id="wallet" className="profile_wallet">
+                                  {seller?.address || ""}
+                                </span>
+                                <button id="btn_copy" title="Copy Text">
+                                  Copy
+                                </button>
+                              </h4>
+                            </div>
+                          </>
+                        )}
+                      </div>
+                    </div>
+                    <div className="profile_follow de-flex">
+                      <div className="de-flex-col">
+                        {loading ? (
+                          <div className="skeleton author-profile-skeleton-followers"></div>
+                        ) : (
+                          <div className="profile_follower">
+                            {seller?.followers ?? 0} followers
+                          </div>
+                        )}
+                        <Link to="#" className="btn-main">
+                          Follow
+                        </Link>
+                      </div>
                     </div>
                   </div>
                 </div>
-              </div>
 
-              <div className="col-md-12">
-                <div className="de_tab tab_simple">
-                  <AuthorItems
-                    nftCollection={seller?.nftCollection || []}
-                    loading={loading}
-                  />
+                <div className="col-md-12">
+                  <div className="de_tab tab_simple">
+                    <AuthorItems
+                      nftCollection={seller?.nftCollection || []}
+                      loading={loading}
+                    />
+                  </div>
                 </div>
               </div>
-            </div>
+            )}
           </div>
         </section>
       </div>
