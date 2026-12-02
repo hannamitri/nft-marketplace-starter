@@ -53,17 +53,7 @@ const HotCollections = () => {
               <div className="small-border bg-color-2"></div>
             </div>
           </div>
-          <div className="col-lg-12">
-            <div className="hot-collections-controls">
-              <button
-                type="button"
-                onClick={() => sliderRef.current?.slickNext()}
-                aria-label="Show next collection"
-              >
-                <i className="fa fa-angle-right"></i>
-              </button>
-            </div>
-
+          <div className="hot-collections-carousel">
             <Slider ref={sliderRef} {...settings}>
               {loading 
                 ? Array.from({ length: 8 }, (_, index) => (
@@ -110,6 +100,17 @@ const HotCollections = () => {
                 </div>
               ))}
             </Slider>
+            
+            <div className="hot-collections-controls">
+              <button
+                className="hot-collections-next"
+                type="button"
+                onClick={() => sliderRef.current?.slickNext()}
+                aria-label="Show next collection"
+              >
+                <i className="fa fa-angle-right"></i>
+              </button>
+            </div>
           </div>
         </div>
       </div>

@@ -33,12 +33,30 @@
   margin-bottom:12px;
 }
 
+.hot-collections-carousel{
+  display:flex;
+  align-items:center;
+  gap:16px;
+}
+
+.hot-collections-carousel .slick-slider{
+  flex:1;
+  min-width:0;
+}
+
+.hot-collections-slide{
+  position:relative;
+  padding-right:56px;
+}
+
 .hot-collections-next{
+  flex:0 0 44px;
+  z-index: 2;
   width:44px;
   height:44px;
-  border:0;
+  border:1px solid grey;
   border-radius:50%;
-  background: #d6a85f;
+  background: whitesmoke;
   color:#171717;
   font-size:26px;
   cursor:pointer;
