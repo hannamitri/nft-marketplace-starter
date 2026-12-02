@@ -1,7 +1,7 @@
 
 import React, { useEffect, useState } from "react";
 
-const NewItemCard = ({ item }) => {
+const NewItemCard = ({ item, isSlider = true }) => {
   const [timeLeft, setTimeLeft] = useState("");
 
   useEffect(() => {
@@ -29,7 +29,7 @@ const NewItemCard = ({ item }) => {
   }, [item.expiryDate]);
 
   return (
-    <div className="keen-slider__slide">
+    <div className={isSlider ? "keen-slider__slide" : ""}>
       <div className="nft__item">
 
         <div className="author_list_pp">
