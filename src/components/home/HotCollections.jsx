@@ -94,7 +94,7 @@ console.log("Hot Collections loading:", loading);
         <div className="row">
 <div className="col-lg-12">
             <div className="text-center">
-              <h2>Hot Collections</h2>
+              <h2 data-aos="fade-up">Hot Collections</h2>
               <div className="small-border bg-color-2"></div>
             </div>
 
@@ -106,7 +106,7 @@ console.log("Hot Collections loading:", loading);
     className="hot-collections-slider"
   >
     {Array.from({ length: 4 }).map((_, index) => (
-      <div className="collection-slide" key={index}>
+      <div className="collection-slide" data-aos="fade-up" key={index}>
         <div className="nft_coll">
 
           <div className="nft_wrap">
@@ -139,7 +139,9 @@ console.log("Hot Collections loading:", loading);
 <Slider {...settings} className="hot-collections-slider">
   {collections.map((collection, index) => (
     <div className="collection-slide" key={index}>
-      <div className="nft_coll">
+      <div className="nft_coll"
+       data-aos="fade-up"
+    data-aos-delay={(index % 4) * 200}>
         <div className="nft_wrap">
           <Link to={`/item-details/${collection.nftId}`}>
             <img
