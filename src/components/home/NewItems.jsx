@@ -8,17 +8,10 @@ import CountdownTimer from "../UI/CountdownTimer";
 
 const NewItems = () => {
   
-  
-
 
   const [newItems, setNewItems] = useState([]);
   const [loading, setLoading] = useState(true);
 
- 
-
-
-
- 
 
 useEffect(() => {
   fetchNewItems();
@@ -35,10 +28,6 @@ useEffect(() => {
     setNewItems(data);
     setLoading(false);
   }
-
-
-
-
 
 
   const settings = {
@@ -62,12 +51,6 @@ useEffect(() => {
     },
   ],
 };
-
-
-
-
-
-
 
 
 

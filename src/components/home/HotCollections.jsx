@@ -73,7 +73,7 @@ const settings = {
          
          
          
-        
+        <div className="col-12">
       <Slider {...settings} className="hot-collections-slider">
          {loading
   ? Array.from({ length: 4 }).map((_, index) => (
@@ -113,6 +113,7 @@ const settings = {
      
           ))} 
      </Slider>
+     </div>
         </div>
       </div>
       

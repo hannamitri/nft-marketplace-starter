@@ -30,4 +30,8 @@
   padding: 0 10px;
 }
 
+.hot-collections-slider {
+  width: 100%;
+  min-width: 0;
+}
 
