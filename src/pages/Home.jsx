@@ -10,7 +10,7 @@ const Home = () => {
   useEffect(() => {
     window.scrollTo(0, 0);
   }, []);
-
+console.log("Home component loaded");
   return (
     <div id="wrapper">
       <div className="no-bottom no-top" id="content">

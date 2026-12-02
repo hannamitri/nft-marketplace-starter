@@ -13252,8 +13252,8 @@ a.read_more i {
 }
 
 .nft_coll_pp img {
-  width: 60px;
-  height: auto;
+  width: 50px;
+  height: 50px;
   border-radius: 100%;
   -moz-border-radius: 100%;
   -webkit-border-radius: 100%;
@@ -13272,6 +13272,94 @@ a.read_more i {
   position: absolute;
   bottom: 4px;
   right: 5px;
+}
+
+
+/* Slider container */
+.hot-collections-slider {
+  width: 100%;
+  position: relative;
+  min-width: 0;
+}
+
+/* Space between collection cards */
+.hot-collections-slider .collection-slide {
+  padding: 0 6px;
+  box-sizing: border-box;
+}
+
+/* Keep slider content aligned */
+.hot-collections-slider .slick-track {
+  display: flex;
+}
+
+.hot-collections-slider .slick-slide {
+  height: auto;
+}
+
+.hot-collections-slider .slick-slide > div {
+  height: 100%;
+}
+
+/* Collection card */
+.hot-collections-slider .nft_coll {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  background: white;
+}
+
+/* Collection artwork */
+.hot-collections-slider .nft_wrap {
+  width: 100%;
+  height: 200px;
+  aspect-ratio: 5/4;
+  overflow: hidden;
+}
+
+.hot-collections-slider .nft_wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Collection information */
+.hot-collections-slider .nft_coll_info {
+  text-align: center;
+  padding: 25px 10px 15px;
+}
+
+.hot-collections-slider {
+  position: relative;
+}
+
+.hot-collections-slider .collection-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid #ddd;
+  background: white;
+  color: #111;
+  font-size: 24px;
+  cursor: pointer;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hot-collections-slider .collection-arrow-prev {
+  left: -18px;
+}
+
+.hot-collections-slider .collection-arrow-next {
+  right: -18px;
 }
 
 .author_list {
@@ -13589,6 +13677,30 @@ a.read_more i {
 .item_info h6 {
   margin-bottom: 15px;
   font-size: 14px;
+}
+
+
+.nft__item {
+  position: relative;
+}
+
+.nft__item .de_countdown {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  left: auto;
+  z-index: 2;
+  background-color: #fff;
+  border: 2px solid #8364e2;
+  border-radius: 30px;
+  padding: 5px 10px;
+  font-size: 13px;
+  line-height: 18px;
+  color: #1a1b2e;
+  width: auto;
+  height: auto;
+  margin: 0;
+  white-space: nowrap;
 }
 
 .item_info .de_countdown {
@@ -14139,16 +14251,15 @@ a.read_more i {
 }
 
 .de_countdown {
-  position: absolute;
-  right: 20px;
-  background: #ffffff;
-  padding: 1px 10px;
-  border-radius: 30px;
-  -moz-border-radius: 30px;
-  -webkit-border-radius: 30px;
-  border: solid 2px #dddddd;
-  z-index: 100;
-  color: #0d0c22;
+   padding: 5px 10px;
+  font-size: 13px;
+  line-height: 1.2;
+  height: auto;
+  min-height: 0;
+  border-radius: 20px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .de_countdown.bg-color-secondary {
@@ -15471,6 +15582,9 @@ img {
   .slider_text {
     padding-top: 0px;
   }
+    .hot-collections-slider .collection-slide {
+    padding: 0 8px;
+  }
 }
 
 @media only screen and (max-width: 1090px) {
@@ -16518,6 +16632,18 @@ img {
     padding-right: 30px;
   }
 
+    .hot-collections-slider .collection-slide {
+    padding: 0 12px;
+  }
+
+  .hot-collections-slider .nft_coll_info {
+    text-align: center;
+  }
+
+  .hot-collections-slider .slick-dots {
+    bottom: -30px;
+  }
+
   .feature-box-image,
   .pricing-box {
     margin-bottom: 30px;
@@ -16676,6 +16802,65 @@ img {
   animation: shimmer 2s infinite;
   content: "";
 }
+
+/* Slider container */
+.hot-collections-slider {
+  width: 100%;
+  position: relative;
+}
+
+/* Spacing between cards */
+.hot-collections-slider .collection-slide {
+  padding: 0 6px;
+  box-sizing: border-box;
+}
+
+/* Card appearance */
+.hot-collections-slider .nft_coll {
+  width: 100%;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #fff;
+}
+
+/* NFT image container */
+.hot-collections-slider .nft_wrap {
+  width: 100%;
+  aspect-ratio: 5 / 4;
+  height: auto;
+  overflow: hidden;
+}
+
+/* NFT images */
+.hot-collections-slider .nft_wrap img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Tablet */
+@media (max-width: 768px) {
+  .hot-collections-slider .collection-slide {
+    padding: 0 8px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+  .hot-collections-slider .collection-slide {
+    padding: 0 12px;
+  }
+
+  .hot-collections-slider .nft_coll_info {
+    text-align: center;
+  }
+
+  .hot-collections-slider .slick-dots {
+    bottom: -30px;
+  }
+}
 @-webkit-keyframes shimmer {
   100% {
     transform: translateX(100%);
@@ -16713,4 +16898,25 @@ img {
 
 .no-cursor {
   cursor: not-allowed;
+}
+
+.explore-skeleton-image {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  height: auto;
+  overflow: hidden;
+}
+
+.explore-skeleton-image .skeleton-box {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.nft__item .skeleton-countdown {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  z-index: 2;
+  line-height: 0;
 }
