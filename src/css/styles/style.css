@@ -16920,3 +16920,41 @@ img {
   z-index: 2;
   line-height: 0;
 }
+
+/* Item Details skeleton loading */
+
+.item-details-skeleton-image {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  border-radius: 10px;
+}
+
+.item-details-skeleton-image .skeleton-box {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.item-description-skeleton {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 20px 0 30px;
+}
+
+.item-author-skeleton {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.item_info_counts {
+  gap: 10px;
+}
+
+@media (max-width: 767px) {
+  .item-details-skeleton-image {
+    margin-bottom: 30px;
+  }
+}
