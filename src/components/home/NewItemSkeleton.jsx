@@ -1,9 +1,9 @@
 
 import React from "react";
 
-const NewItemSkeleton = () => {
+const NewItemSkeleton = ({ isSlider = true }) => {
   return (
-    <div className="keen-slider__slide">
+    <div className={isSlider ? "keen-slider__slide" : ""}>
       <div className="nft__item">
         <div className="skeleton skeleton-avatar"></div>
 

@@ -1,7 +1,8 @@
 
 import React, { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
 
-const NewItemCard = ({ item }) => {
+const NewItemCard = ({ item, isSlider = true }) => {
   const [timeLeft, setTimeLeft] = useState("");
 
   useEffect(() => {
@@ -29,33 +30,32 @@ const NewItemCard = ({ item }) => {
   }, [item.expiryDate]);
 
   return (
-    <div className="keen-slider__slide">
+    <div className={isSlider ? "keen-slider__slide" : ""}>
       <div className="nft__item">
-
         <div className="author_list_pp">
-          <img
-            src={item.authorImage}
-            alt={`${item.title} creator`}
-          />
-          <i className="fa fa-check"></i>
+          <Link to={`/author/${item.authorId}`}>
+            <img src={item.authorImage} alt={`${item.title} creator`} />
+            <i className="fa fa-check"></i>
+          </Link>
         </div>
 
-        {item.expiryDate && (
-          
-          <div className="de_countdown">{timeLeft}</div>
-        )}
+        {item.expiryDate && <div className="de_countdown">{timeLeft}</div>}
 
         <div className="nft__item_wrap">
-          <img
-            src={item.nftImage}
-            className="nft__item_preview"
-            alt={item.title}
-            style={{ width: "100%", height: "auto", display: "block" }}
-          />
+          <Link to="/item-details">
+            <img
+              src={item.nftImage}
+              className="nft__item_preview"
+              alt={item.title}
+              style={{ width: "100%", height: "auto", display: "block" }}
+            />
+          </Link>
         </div>
 
         <div className="nft__item_info">
-          <h4>{item.title}</h4>
+          <Link to="/item-details">
+            <h4>{item.title}</h4>
+          </Link>
 
           <div className="nft__item_price">{item.price} ETH</div>
 

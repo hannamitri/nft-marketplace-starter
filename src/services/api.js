@@ -6,11 +6,13 @@ export const getHotCollections = () => {
   return axios.get(`${API_URL}/hotCollections`);
 };
 
-export const getNewItems = () =>
-  axios.get(`${API_URL}/newItems`);
+export const getNewItems = () => axios.get(`${API_URL}/newItems`);
 
-export const getTopSellers = () =>
-  axios.get(`${API_URL}/topSellers`);
+export const getTopSellers = () => axios.get(`${API_URL}/topSellers`);
 
 export const getAuthorById = (authorId) =>
   axios.get(`${API_URL}/authors?author=${authorId}`);
+
+export const getExploreItems = () => {
+  return axios.get(`${API_URL}/explore`);
+};
