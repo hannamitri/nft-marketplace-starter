@@ -1,7 +1,16 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, useRef } from "react";
 import EthImage from "../images/ethereum.svg";
 import { Link, useParams } from "react-router-dom";
 import AuthorImage from "../images/author_thumbnail.jpg";
+
+const Skeleton = () => (
+  <div className="skeleton">
+    <div className="skeleton-col-md-6"></div>
+    <div className="skeleton-item_info"></div>
+    <div className="skeleton-parr"></div>
+    <div className="skeleton-author"></div>
+  </div>
+);
 
 const ItemDetails = () => {
   const { nftId, nftImage } = useParams();

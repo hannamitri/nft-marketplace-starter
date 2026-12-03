@@ -2,16 +2,9 @@ import axios from "axios";
 import React, { useState, useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
 import OwlCarousel from "react-owl-carousel";
-
 import "owl.carousel/dist/assets/owl.carousel.css";
 import "owl.carousel/dist/assets/owl.theme.default.css";
-
-const Skeleton = () => (
-  <div className="skeleton">
-    <div className="skeleton-image"></div>
-    <div className="skeleton-title"></div>
-  </div>
-);
+import Skeleton from "../UI/Skeleton";
 
 const HotCollections = () => {
   const [collections, setCollections] = useState([]);
