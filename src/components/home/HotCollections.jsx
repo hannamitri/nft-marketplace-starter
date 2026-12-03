@@ -55,7 +55,7 @@ const HotCollections = () => {
               <div className="row">
                 {[1, 2, 3, 4].map((item) => (
                   <div className="col-lg-3 col-md-6" key={item}>
-                    <Skeleton />
+                    <Skeleton width="100%" height="200px" />
                   </div>
                 ))}
               </div>
