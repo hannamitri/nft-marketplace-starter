@@ -39,13 +39,11 @@ const ItemDetails = () => {
             <div className="row">
               <div className="col-md-6 text-center">
                 {item && item.nftImage ? (
-                  <Link to={`/item-details/?nftId=${item.id}`}>
-                    <img
-                      src={item.nftImage}
-                      className="img-fluid img-rounded mb"
-                      alt="NFT"
-                    />
-                  </Link>
+                  <img
+                    src={item.nftImage}
+                    className="img-fluid img-rounded mb-sm-30 nft-image"
+                    alt="NFT"
+                  />
                 ) : (
                   <Skeleton width="100%" height="400px" />
                 )}
@@ -53,7 +51,13 @@ const ItemDetails = () => {
 
               <div className="col-md-6">
                 <div className="item_info">
-                  <h2>Rainbow Style #194</h2>
+                  {item ? (
+                    <h2>
+                      {item.title}#{item.tag}
+                    </h2>
+                  ) : (
+                    <Skeleton width="300%" height="40px" />
+                  )}
 
                   <div className="item_info_counts">
                     <div className="item_info_views">
@@ -86,7 +90,9 @@ const ItemDetails = () => {
                           </Link>
                         </div>
                         <div className="author_list_info">
-                          <Link to="/author">Monica Lucas</Link>
+                          <Link to={`/author/${item.authorId}`}>
+                            {item.authorName}
+                          </Link>
                         </div>
                       </div>
                     </div>
@@ -103,7 +109,9 @@ const ItemDetails = () => {
                           </Link>
                         </div>
                         <div className="author_list_info">
-                          <Link to="/author">Monica Lucas</Link>
+                          <Link to={`/author/${item.authorId}`}>
+                            {item.authorName}
+                          </Link>
                         </div>
                       </div>
                     </div>
