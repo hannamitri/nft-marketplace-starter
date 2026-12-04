@@ -7,9 +7,11 @@ import Skeleton from "../components/UI/Skeleton";
 const ItemDetails = () => {
   const { nftId, nftImage } = useParams();
   const [item, setItem] = useState(null);
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     async function fetchData() {
+      setLoading(true);
       try {
         const response = await fetch(
           `https://us-central1-nft-cloud-functions.cloudfunctions.net/itemDetails/?nftId=${nftId}&apikey=39924405`,
@@ -23,6 +25,8 @@ const ItemDetails = () => {
         setItem(data);
       } catch (error) {
         console.error("Error fetching data:", error);
+      } finally {
+        setLoading(false);
       }
     }
 
@@ -56,7 +60,7 @@ const ItemDetails = () => {
                       {item.title}#{item.tag}
                     </h2>
                   ) : (
-                    <Skeleton width="300%" height="40px" />
+                    <Skeleton width="300px" height="40px" />
                   )}
 
                   <div className="item_info_counts">
@@ -83,16 +87,19 @@ const ItemDetails = () => {
                           <Link to="/author">
                             <img
                               className="lazy"
-                              src={item?.authorImage || AuthorImage}
-                              alt="Author"
+                              src={item?.ownerImage || AuthorImage}
+                              alt=""
                             />
                             <i className="fa fa-check"></i>
                           </Link>
                         </div>
+
                         <div className="author_list_info">
-                          <Link to={`/author/${item.authorId}`}>
-                            {item.authorName}
-                          </Link>
+                          {item && (
+                            <Link to={`/author/${item.authorId}`}>
+                              {item.authorName}
+                            </Link>
+                          )}
                         </div>
                       </div>
                     </div>
@@ -104,14 +111,20 @@ const ItemDetails = () => {
                       <div className="item_author">
                         <div className="author_list_pp">
                           <Link to="/author">
-                            <img className="lazy" src={AuthorImage} alt="" />
+                            <img
+                              className="lazy"
+                              src={item?.creatorImage || AuthorImage}
+                              alt=""
+                            />
                             <i className="fa fa-check"></i>
                           </Link>
                         </div>
                         <div className="author_list_info">
-                          <Link to={`/author/${item.authorId}`}>
-                            {item.authorName}
-                          </Link>
+                          {item && (
+                            <Link to={`/author/${item?.authorName}`}>
+                              {item.authorName}
+                            </Link>
+                          )}
                         </div>
                       </div>
                     </div>

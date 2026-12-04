@@ -93,7 +93,6 @@ const HotCollections = () => {
                             alt="Author"
                           />
                         </Link>
-
                         <i className="fa fa-check"></i>
                       </div>
 
