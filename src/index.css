@@ -10,3 +10,55 @@
 @import "./css/styles/style.css";
 @import "./css/colors/scheme-01.css";
 @import "./css/styles/coloring.css";
+
+/* Hot Collections Keen Slider */
+
+#section-collections .col-lg-12:has(.hot-collections-controls) {
+  position: relative;
+}
+
+.hot-collections-controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: absolute;
+  top: 50%;
+  left: -55px;
+  right: -55px;
+  transform: translateY(-50%);
+  z-index: 10;
+  pointer-events: none;
+}
+
+.hot-collections-arrow {
+  width: 42px;
+  height: 42px;
+  border: 1px solid #ddd;
+  border-radius: 50%;
+  background: #fff;
+  color: #333;
+  font-size: 26px;
+  line-height: 1;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  pointer-events: auto;
+}
+
+.hot-collections-arrow:hover {
+  background: #333;
+  color: #fff;
+}
+
+.hot-collections-slider {
+  width: 100%;
+  overflow: hidden;
+}
+
+.hot-collections-slide {
+  min-width: 0;
+  height: auto;
+}
+
+.hot-collections-slide .nft_coll {
+  height: 100%;
+}

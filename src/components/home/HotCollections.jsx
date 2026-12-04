@@ -1,10 +1,34 @@
 import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
+import { useKeenSlider } from "keen-slider/react";
+import "keen-slider/keen-slider.min.css";
 
 const HotCollections = () => {
   const [collections, setCollections] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(false);
+
+  const [sliderRef, slider] = useKeenSlider({
+    loop: true,
+    slides: {
+      perView: 4,
+      spacing: 24,
+    },
+    breakpoints: {
+      "(max-width: 991px)": {
+        slides: {
+          perView: 2,
+          spacing: 20,
+        },
+      },
+      "(max-width: 575px)": {
+        slides: {
+          perView: 1,
+          spacing: 16,
+        },
+      },
+    },
+  });
 
   useEffect(() => {
     const fetchCollections = async () => {
@@ -45,44 +69,71 @@ const HotCollections = () => {
 
           {error && <p>Unable to load collections. Please try again later.</p>}
 
-          {!loading &&
-            !error &&
-            collections.map((collection) => (
-              <div
-                className="col-lg-3 col-md-6 col-sm-6 col-xs-12"
-                key={collection.id}
-              >
-                <div className="nft_coll">
-                  <div className="nft_wrap">
-                    <Link to="/item-details">
-                      <img
-                        src={collection.nftImage}
-                        className="lazy img-fluid"
-                        alt={collection.title}
-                      />
-                    </Link>
-                  </div>
+          {!loading && !error && collections.length > 0 && (
+            <div className="col-lg-12">
+              <div className="hot-collections-controls">
+                <button
+                  type="button"
+                  className="hot-collections-arrow"
+                  aria-label="Previous collection"
+                  onClick={() => slider.current?.prev()}
+                >
+                  &#8249;
+                </button>
 
-                  <div className="nft_coll_pp">
-                    <Link to="/author">
-                      <img
-                        className="lazy pp-coll"
-                        src={collection.authorImage}
-                        alt={`${collection.title} author`}
-                      />
-                    </Link>
-                    <i className="fa fa-check"></i>
-                  </div>
-
-                  <div className="nft_coll_info">
-                    <Link to="/explore">
-                      <h4>{collection.title}</h4>
-                    </Link>
-                    <span>ERC-{collection.code}</span>
-                  </div>
-                </div>
+                <button
+                  type="button"
+                  className="hot-collections-arrow"
+                  aria-label="Next collection"
+                  onClick={() => slider.current?.next()}
+                >
+                  &#8250;
+                </button>
               </div>
-            ))}
+
+              <div
+                ref={sliderRef}
+                className="keen-slider hot-collections-slider"
+              >
+                {collections.map((collection) => (
+                  <div
+                    className="keen-slider__slide hot-collections-slide"
+                    key={collection.id}
+                  >
+                    <div className="nft_coll">
+                      <div className="nft_wrap">
+                        <Link to="/item-details">
+                          <img
+                            src={collection.nftImage}
+                            className="lazy img-fluid"
+                            alt={collection.title}
+                          />
+                        </Link>
+                      </div>
+
+                      <div className="nft_coll_pp">
+                        <Link to="/author">
+                          <img
+                            className="lazy pp-coll"
+                            src={collection.authorImage}
+                            alt={`${collection.title} author`}
+                          />
+                        </Link>
+                        <i className="fa fa-check"></i>
+                      </div>
+
+                      <div className="nft_coll_info">
+                        <Link to="/explore">
+                          <h4>{collection.title}</h4>
+                        </Link>
+                        <span>ERC-{collection.code}</span>
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
         </div>
       </div>
     </section>
