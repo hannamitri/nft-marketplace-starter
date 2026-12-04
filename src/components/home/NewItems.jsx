@@ -1,9 +1,93 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import AuthorImage from "../../images/author_thumbnail.jpg";
-import nftImage from "../../images/nftImage.jpg";
+import { useKeenSlider } from "keen-slider/react";
+import "keen-slider/keen-slider.min.css";
 
 const NewItems = () => {
+  const [items, setItems] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(false);
+  const [currentTime, setCurrentTime] = useState(Date.now());
+
+  // Same carousel configuration as Hot Collections
+  const [sliderRef, slider] = useKeenSlider({
+    loop: true,
+    slides: {
+      perView: 4,
+      spacing: 8,
+    },
+    breakpoints: {
+      "(max-width: 991px)": {
+        slides: {
+          perView: 2,
+          spacing: 16,
+        },
+      },
+      "(max-width: 575px)": {
+        slides: {
+          perView: 1,
+          spacing: 16,
+        },
+      },
+    },
+  });
+
+  // Fetch New Items
+  useEffect(() => {
+    const fetchItems = async () => {
+      try {
+        const response = await fetch(
+          "https://us-central1-nft-cloud-functions.cloudfunctions.net/newItems"
+        );
+
+        if (!response.ok) {
+          throw new Error("Failed to fetch new items");
+        }
+
+        const data = await response.json();
+        setItems(data);
+      } catch (error) {
+        console.error("Error fetching new items:", error);
+        setError(true);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchItems();
+  }, []);
+
+  // Update countdown timers every second
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setCurrentTime(Date.now());
+    }, 1000);
+
+    return () => clearInterval(timer);
+  }, []);
+
+  // Calculate remaining countdown time
+  const getCountdown = (expiryDate) => {
+    const difference = Math.max(0, expiryDate - currentTime);
+
+    const days = Math.floor(difference / (1000 * 60 * 60 * 24));
+    const hours = Math.floor(
+      (difference / (1000 * 60 * 60)) % 24
+    );
+    const minutes = Math.floor(
+      (difference / (1000 * 60)) % 60
+    );
+    const seconds = Math.floor(
+      (difference / 1000) % 60
+    );
+
+    if (days > 0) {
+      return `${days}d ${hours}h ${minutes}m ${seconds}s`;
+    }
+
+    return `${hours}h ${minutes}m ${seconds}s`;
+  };
+
   return (
     <section id="section-items" className="no-bottom">
       <div className="container">
@@ -14,62 +98,113 @@ const NewItems = () => {
               <div className="small-border bg-color-2"></div>
             </div>
           </div>
-          {new Array(4).fill(0).map((_, index) => (
-            <div className="col-lg-3 col-md-6 col-sm-6 col-xs-12" key={index}>
-              <div className="nft__item">
-                <div className="author_list_pp">
-                  <Link
-                    to="/author"
-                    data-bs-toggle="tooltip"
-                    data-bs-placement="top"
-                    title="Creator: Monica Lucas"
-                  >
-                    <img className="lazy" src={AuthorImage} alt="" />
-                    <i className="fa fa-check"></i>
-                  </Link>
-                </div>
-                <div className="de_countdown">5h 30m 32s</div>
 
-                <div className="nft__item_wrap">
-                  <div className="nft__item_extra">
-                    <div className="nft__item_buttons">
-                      <button>Buy Now</button>
-                      <div className="nft__item_share">
-                        <h4>Share</h4>
-                        <a href="" target="_blank" rel="noreferrer">
-                          <i className="fa fa-facebook fa-lg"></i>
-                        </a>
-                        <a href="" target="_blank" rel="noreferrer">
-                          <i className="fa fa-twitter fa-lg"></i>
-                        </a>
-                        <a href="">
-                          <i className="fa fa-envelope fa-lg"></i>
-                        </a>
+          {loading && <p>Loading new items...</p>}
+
+          {error && (
+            <p>Unable to load new items. Please try again later.</p>
+          )}
+
+          {!loading && !error && items.length > 0 && (
+            <div className="col-lg-12 new-items-container">
+
+              {/* Carousel arrows */}
+              <div className="new-items-controls">
+                <button
+                  type="button"
+                  className="new-items-arrow"
+                  aria-label="Previous item"
+                  onClick={() => slider.current?.prev()}
+                >
+                  &#8249;
+                </button>
+
+                <button
+                  type="button"
+                  className="new-items-arrow"
+                  aria-label="Next item"
+                  onClick={() => slider.current?.next()}
+                >
+                  &#8250;
+                </button>
+              </div>
+
+              {/* Carousel */}
+              <div
+                ref={sliderRef}
+                className="keen-slider new-items-slider"
+              >
+                {items.map((item) => (
+                  <div
+                    className="keen-slider__slide new-items-slide"
+                    key={item.id}
+                  >
+                    <div className="nft__item new-item-card">
+
+                      {/* Creator */}
+                      <div className="author_list_pp">
+                        <Link
+                          to="/author"
+                          title={`Creator: ${item.authorId}`}
+                        >
+                          <img
+                            src={item.authorImage}
+                            alt={`Creator ${item.authorId}`}
+                          />
+                          <i className="fa fa-check"></i>
+                        </Link>
                       </div>
+
+                      {/* Countdown */}
+                      <div className="new-item-countdown">
+                        {item.expiryDate > currentTime
+                          ? getCountdown(item.expiryDate)
+                          : "Expired"}
+                      </div>
+
+                      {/* NFT Artwork */}
+                      <div className="nft__item_wrap">
+                        <div className="nft__item_extra">
+                          <div className="nft__item_buttons">
+                            <button type="button">Buy Now</button>
+                          </div>
+                        </div>
+
+                        <Link to="/item-details">
+                          <img
+                            src={item.nftImage}
+                            className="nft__item_preview"
+                            alt={item.title}
+                          />
+                        </Link>
+                      </div>
+
+                      {/* NFT Information */}
+                      <div className="nft__item_info">
+                        <Link to="/item-details">
+                          <h4>{item.title}</h4>
+                        </Link>
+
+                        <div className="nft__item_price">
+                          {item.price} ETH
+                        </div>
+
+                        <div className="nft__item_like">
+                          <i className="fa fa-heart"></i>
+                          <span>{item.likes}</span>
+                        </div>
+                      </div>
+
                     </div>
                   </div>
-
-                  <Link to="/item-details">
-                    <img
-                      src={nftImage}
-                      className="lazy nft__item_preview"
-                      alt=""
-                    />
-                  </Link>
-                </div>
-                <div className="nft__item_info">
-                  <Link to="/item-details">
-                    <h4>Pinky Ocean</h4>
-                  </Link>
-                  <div className="nft__item_price">3.08 ETH</div>
-                  <div className="nft__item_like">
-                    <i className="fa fa-heart"></i>
-                    <span>69</span>
-                  </div>
-                </div>
+                ))}
               </div>
             </div>
-          ))}
+          )}
+
+          {!loading && !error && items.length === 0 && (
+            <p>No new items available.</p>
+          )}
         </div>
       </div>
     </section>

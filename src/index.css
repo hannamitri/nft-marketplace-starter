@@ -1,3 +1,4 @@
+
 @import "./css/styles/bootstrap.min.css";
 @import "./css/styles/bootstrap-grid.min.css";
 @import "./css/styles/bootstrap-reboot.min.css";
@@ -10,3 +11,446 @@
 @import "./css/styles/style.css";
 @import "./css/colors/scheme-01.css";
 @import "./css/styles/coloring.css";
+
+/* Hot Collections Carousel */
+
+#section-collections .col-lg-12:has(.hot-collections-controls) {
+  position: relative;
+}
+
+.hot-collections-slider {
+  width: 100%;
+  overflow: hidden;
+}
+
+.hot-collections-slide {
+  min-width: 0;
+  height: auto;
+}
+
+/* Card dimensions */
+
+.hot-collections-slide .nft_coll {
+  position: relative;
+  height: 224px !important;
+  min-height: 224px !important;
+  margin: 0;
+  padding: 0;
+  background: #fff;
+  border: 1px solid #e5e5e5;
+  border-radius: 9px;
+  overflow: hidden;
+  box-shadow: none;
+}
+
+/* Artwork dimensions */
+
+.hot-collections-slide .nft_wrap {
+  width: 100%;
+  height: 140px !important;
+  margin: 0;
+  overflow: hidden;
+}
+
+.hot-collections-slide .nft_wrap a {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.hot-collections-slide .nft_wrap img {
+  display: block;
+  width: 100%;
+  height: 140px !important;
+  object-fit: cover;
+}
+
+/* Collection name and ERC number */
+
+.hot-collections-slide .nft_coll_info {
+  margin: 0 !important;
+  padding: 32px 8px 8px !important;
+  text-align: center;
+}
+
+.hot-collections-slide .nft_coll_info h4 {
+  margin: 0 0 3px;
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.hot-collections-slide .nft_coll_info span {
+  font-size: 12px;
+}
+
+/* Carousel arrows */
+
+.hot-collections-controls {
+  position: absolute;
+  top: 50%;
+  left: -15px;
+  right: -15px;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.hot-collections-arrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  color: #333;
+  background: #fff;
+  border: 1px solid #ddd;
+  border-radius: 50%;
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+  pointer-events: auto;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.hot-collections-arrow:hover {
+  color: #333;
+  background: #fff;
+}
+
+@media (max-width: 575px) {
+  .hot-collections-controls {
+    left: -8px;
+    right: -8px;
+  }
+}
+
+/* Final Hot Collections adjustments */
+
+/* Give the card content enough room to display */
+
+.hot-collections-slide .nft_coll {
+  height: 250px !important;
+  min-height: 250px !important;
+  overflow: hidden;
+}
+
+.hot-collections-slide .nft_coll_info {
+  position: relative !important;
+  display: block !important;
+  padding: 32px 8px 12px !important;
+  margin: 0 !important;
+  text-align: center !important;
+  overflow: visible !important;
+}
+
+.hot-collections-slide .nft_coll_info h4 {
+  display: block !important;
+  margin: 0 0 4px !important;
+  line-height: 1.4 !important;
+}
+
+.hot-collections-slide .nft_coll_info span {
+  display: block !important;
+  line-height: 1.4 !important;
+}
+
+/* Keep arrows aligned with the four visible cards */
+
+.hot-collections-controls {
+  left: 0;
+  right: 0;
+  max-width: 996px;
+  margin-left: auto;
+  margin-right: auto;
+  top: 50%;
+}
+
+.hot-collections-arrow {
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+}
+
+/* Final arrow positioning */
+
+.hot-collections-container {
+  position: relative;
+}
+
+#section-collections .hot-collections-container .hot-collections-controls {
+  position: absolute;
+  top: 50%;
+  left: -18px !important;
+  right: -18px !important;
+  width: auto !important;
+  max-width: none !important;
+  margin: 0 !important;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+#section-collections .hot-collections-container .hot-collections-arrow {
+  width: 36px;
+  height: 36px;
+  min-width: 36px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  background: #fff;
+  color: #333;
+  border: 1px solid #ddd;
+  border-radius: 50%;
+  font-size: 20px;
+  line-height: 1;
+  pointer-events: auto;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+#section-collections .hot-collections-container .hot-collections-arrow:hover {
+  background: #fff;
+  color: #333;
+}
+
+/* Final sizing to match original Hot Collections */
+
+.hot-collections-container {
+  position: relative;
+  width: 100%;
+  max-width: 1020px;
+  margin: 0 auto;
+}
+
+.hot-collections-slider {
+  width: 100%;
+  overflow: hidden;
+}
+
+.hot-collections-slide {
+  min-width: 0;
+  height: auto;
+}
+
+/* Restore original card height */
+
+.hot-collections-slide .nft_coll {
+  height: 224px !important;
+  min-height: 224px !important;
+  max-height: 224px !important;
+  overflow: hidden !important;
+  border-radius: 9px;
+}
+
+/* Keep artwork at original height */
+
+.hot-collections-slide .nft_wrap {
+  height: 140px !important;
+  overflow: hidden;
+}
+
+.hot-collections-slide .nft_wrap img {
+  width: 100%;
+  height: 140px !important;
+  object-fit: cover;
+}
+
+/* Move collection text back up */
+
+.hot-collections-slide .nft_coll_info {
+  display: block !important;
+  position: relative !important;
+  margin-top: -42px !important;
+  padding: 32px 8px 8px !important;
+  text-align: center !important;
+  overflow: visible !important;
+}
+
+.hot-collections-slide .nft_coll_info h4 {
+  display: block !important;
+  margin: 0 0 3px !important;
+  font-size: 14px;
+  line-height: 1.4 !important;
+}
+
+.hot-collections-slide .nft_coll_info span {
+  display: block !important;
+  font-size: 12px;
+  line-height: 1.4 !important;
+}
+
+/* Position arrows beside the outer cards */
+
+#section-collections .hot-collections-container .hot-collections-controls {
+  position: absolute;
+  top: 50%;
+  left: -15px !important;
+  right: -15px !important;
+  width: auto;
+  max-width: none;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  transform: translateY(-50%);
+  z-index: 10;
+  pointer-events: none;
+}
+
+.hot-collections-arrow {
+  width: 36px;
+  height: 36px;
+  min-width: 36px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  color: #333;
+  background: #fff;
+  border: 1px solid #ddd;
+  border-radius: 50%;
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+  pointer-events: auto;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+.hot-collections-arrow:hover {
+  color: #333;
+  background: #fff;
+}
+
+@media (max-width: 575px) {
+  .hot-collections-container {
+    max-width: 100%;
+  }
+
+  .hot-collections-slide .nft_coll {
+    height: 224px !important;
+  }
+
+  #section-collections .hot-collections-container .hot-collections-controls {
+    left: -8px !important;
+    right: -8px !important;
+  }
+}
+
+/* New Items Carousel */
+
+.new-items-container {
+  position: relative;
+  width: 100%;
+  max-width: 1020px;
+  margin: 0 auto;
+}
+
+.new-items-slider {
+  width: 100%;
+  overflow: hidden;
+}
+
+.new-items-slide {
+  min-width: 0;
+  height: auto;
+}
+
+.new-item-card {
+  position: relative;
+  height: 100%;
+  min-height: 340px;
+  margin: 0;
+  border-radius: 9px;
+  overflow: hidden;
+}
+
+.new-item-card .nft__item_wrap {
+  position: relative;
+  overflow: hidden;
+}
+
+.new-item-card .nft__item_wrap img {
+  display: block;
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+}
+
+.new-item-card .nft__item_info {
+  padding: 15px;
+}
+
+/* Countdown Timer */
+
+.new-item-countdown {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 5;
+  padding: 6px 10px;
+  color: #fff;
+  background: rgba(0, 0, 0, 0.75);
+  border-radius: 5px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* Carousel Arrows */
+
+.new-items-controls {
+  position: absolute;
+  top: 50%;
+  left: -15px;
+  right: -15px;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.new-items-arrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  min-width: 36px;
+  padding: 0;
+  color: #333;
+  background: #fff;
+  border: 1px solid #ddd;
+  border-radius: 50%;
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+  pointer-events: auto;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+.new-items-arrow:hover {
+  color: #333;
+  background: #fff;
+}
+
+@media (max-width: 575px) {
+  .new-items-container {
+    max-width: 100%;
+  }
+
+  .new-items-controls {
+    left: -8px;
+    right: -8px;
+  }
+}
