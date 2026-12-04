@@ -54,8 +54,28 @@ const HotCollections = () => {
             {isLoading ? (
               <div className="row">
                 {[1, 2, 3, 4].map((item) => (
-                  <div className="col-lg-3 col-md-6" key={item}>
-                    <Skeleton width="100%" height="200px" />
+                  <div className="col-12 col-m," key={item.nftId}>
+                    <div className="nft_coll">
+                      <div className="nft_wrap">
+                        <Skeleton width="100%" height="200px" />
+                      </div>
+                      <div className="nft_coll_pp">
+                        <Skeleton
+                          width="50px"
+                          height="50px"
+                          borderRadius="50%"
+                        />
+                      </div>
+
+                      <div className="nft_coll_info">
+                        <div>
+                          <Skeleton width="60%" height="20px" />
+                        </div>
+                        <div>
+                          <Skeleton width="60%" height="15px" />
+                        </div>
+                      </div>
+                    </div>
                   </div>
                 ))}
               </div>
@@ -96,10 +116,9 @@ const HotCollections = () => {
                         <i className="fa fa-check"></i>
                       </div>
 
-                      <span className="title">{item.title}</span>
                       <div className="nft_coll_info">
                         <Link to="/explore">
-                          <h4>{item.name}</h4>
+                          <h4>{item.title}</h4>
                         </Link>
                         <span>ERC-{item.code}</span>
                       </div>
