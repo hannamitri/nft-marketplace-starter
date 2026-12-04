@@ -12,6 +12,8 @@ import { useEffect, useState } from "react";
 import { useRef } from "react";
 import axios from "axios";
 import Slider from "react-slick";
+import Countdown from "./Countdown";
+
 
 const NewItems = () => {
   const [newItems, setNewItems] = useState([]);
@@ -92,7 +94,9 @@ const NewItems = () => {
                             <i className="fa fa-check"></i>
                           </Link>
                         </div>
-                        <div className="de_countdown">5h 30m 32s</div>
+                        <div className="de_countdown">
+                          <Countdown expiryDate={item.expiryDate} />
+                        </div>
 
                         <div className="nft__item_wrap">
                           <div className="nft__item_extra">
