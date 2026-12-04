@@ -54,7 +54,7 @@ const HotCollections = () => {
             {isLoading ? (
               <div className="row">
                 {[1, 2, 3, 4].map((item) => (
-                  <div className="col-12 col-m," key={item.nftId}>
+                  <div className="col-lg-3 col-sm-6 col-12" key={item}>
                     <div className="nft_coll">
                       <div className="nft_wrap">
                         <Skeleton width="100%" height="200px" />
