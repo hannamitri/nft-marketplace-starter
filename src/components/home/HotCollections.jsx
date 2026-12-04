@@ -21,7 +21,7 @@ const HotCollections = () => {
     arrows: false,
     responsive: [
       { breakpoint: 900, settings: { slidesToShow: 2 } },
-      { breakpoint: 600, settings: { slidesToShow: 1 } },
+      { breakpoint: 768, settings: { slidesToShow: 1 } },
     ],
   };
 
@@ -100,7 +100,7 @@ const HotCollections = () => {
                 </div>
               ))}
             </Slider>
-            
+
             <div className="hot-collections-controls">
               <button
                 className="hot-collections-next"

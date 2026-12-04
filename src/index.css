@@ -47,7 +47,14 @@
 
 .hot-collections-slide, .newItems-slide{
   position:relative;
-  padding-right:56px;
+  padding: 0 12px;
+}
+
+.hot-collection-slide .nft_coll, .newItems-slide .nft__item {
+  width:100%;
+  max-width:280px;
+  margin-left: auto;
+  margin-right:auto;
 }
 
 .hot-collections-next, .newItems-next{
