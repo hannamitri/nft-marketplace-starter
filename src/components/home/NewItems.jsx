@@ -1,9 +1,6 @@
 
 
-// Next steps:
-//  add the countdown clock
-
-// Data is fetched from an api, carousel has been added using react-slick, skeleton loading states have been added for when data is being fetched.
+// Data is fetched from an api, carousel has been added using react-slick, skeleton loading states have been added for when data is being fetched, a countdown clock was created and implemented.
 
 
 
