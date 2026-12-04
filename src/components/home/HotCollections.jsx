@@ -12,13 +12,13 @@ const HotCollections = () => {
     loop: true,
     slides: {
       perView: 4,
-      spacing: 24,
+      spacing: 8,
     },
     breakpoints: {
       "(max-width: 991px)": {
         slides: {
           perView: 2,
-          spacing: 20,
+          spacing: 16,
         },
       },
       "(max-width: 575px)": {
@@ -70,7 +70,7 @@ const HotCollections = () => {
           {error && <p>Unable to load collections. Please try again later.</p>}
 
           {!loading && !error && collections.length > 0 && (
-            <div className="col-lg-12">
+            <div className="col-lg-12 hot-collections-container">
               <div className="hot-collections-controls">
                 <button
                   type="button"
@@ -100,21 +100,21 @@ const HotCollections = () => {
                     className="keen-slider__slide hot-collections-slide"
                     key={collection.id}
                   >
-                    <div className="nft_coll">
-                      <div className="nft_wrap">
+                    <div className="nft_coll hot-collection-card">
+                      <div className="nft_wrap hot-collection-artwork">
                         <Link to="/item-details">
                           <img
                             src={collection.nftImage}
-                            className="lazy img-fluid"
+                            className="hot-collection-image"
                             alt={collection.title}
                           />
                         </Link>
                       </div>
 
-                      <div className="nft_coll_pp">
+                      <div className="nft_coll_pp hot-collection-avatar">
                         <Link to="/author">
                           <img
-                            className="lazy pp-coll"
+                            className="hot-collection-avatar-image"
                             src={collection.authorImage}
                             alt={`${collection.title} author`}
                           />
@@ -122,7 +122,7 @@ const HotCollections = () => {
                         <i className="fa fa-check"></i>
                       </div>
 
-                      <div className="nft_coll_info">
+                      <div className="nft_coll_info hot-collection-info">
                         <Link to="/explore">
                           <h4>{collection.title}</h4>
                         </Link>
