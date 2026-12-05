@@ -1,13 +1,38 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useState, useRef } from "react";
 import EthImage from "../images/ethereum.svg";
-import { Link } from "react-router-dom";
+import { Link, useParams } from "react-router-dom";
 import AuthorImage from "../images/author_thumbnail.jpg";
-import nftImage from "../images/nftImage.jpg";
+import Skeleton from "../components/UI/Skeleton";
 
 const ItemDetails = () => {
+  const { nftId, nftImage } = useParams();
+  const [item, setItem] = useState(null);
+  const [loading, setLoading] = useState(true);
+
   useEffect(() => {
+    async function fetchData() {
+      setLoading(true);
+      try {
+        const response = await fetch(
+          `https://us-central1-nft-cloud-functions.cloudfunctions.net/itemDetails/?nftId=${nftId}&apikey=39924405`,
+        );
+
+        if (!response.ok) {
+          throw new Error(`Request failed with status ${response.status}`);
+        }
+
+        const data = await response.json();
+        setItem(data);
+      } catch (error) {
+        console.error("Error fetching data:", error);
+      } finally {
+        setLoading(false);
+      }
+    }
+
+    fetchData();
     window.scrollTo(0, 0);
-  }, []);
+  }, [nftId]);
 
   return (
     <div id="wrapper">
@@ -17,15 +42,26 @@ const ItemDetails = () => {
           <div className="container">
             <div className="row">
               <div className="col-md-6 text-center">
-                <img
-                  src={nftImage}
-                  className="img-fluid img-rounded mb-sm-30 nft-image"
-                  alt=""
-                />
+                {item && item.nftImage ? (
+                  <img
+                    src={item.nftImage}
+                    className="img-fluid img-rounded mb-sm-30 nft-image"
+                    alt="NFT"
+                  />
+                ) : (
+                  <Skeleton width="100%" height="400px" />
+                )}
               </div>
+
               <div className="col-md-6">
                 <div className="item_info">
-                  <h2>Rainbow Style #194</h2>
+                  {item ? (
+                    <h2>
+                      {item.title}#{item.tag}
+                    </h2>
+                  ) : (
+                    <Skeleton width="300px" height="40px" />
+                  )}
 
                   <div className="item_info_counts">
                     <div className="item_info_views">
@@ -37,6 +73,7 @@ const ItemDetails = () => {
                       74
                     </div>
                   </div>
+
                   <p>
                     doloremque laudantium, totam rem aperiam, eaque ipsa quae ab
                     illo inventore veritatis et quasi architecto beatae vitae
@@ -48,12 +85,21 @@ const ItemDetails = () => {
                       <div className="item_author">
                         <div className="author_list_pp">
                           <Link to="/author">
-                            <img className="lazy" src={AuthorImage} alt="" />
+                            <img
+                              className="lazy"
+                              src={item?.ownerImage || AuthorImage}
+                              alt=""
+                            />
                             <i className="fa fa-check"></i>
                           </Link>
                         </div>
+
                         <div className="author_list_info">
-                          <Link to="/author">Monica Lucas</Link>
+                          {item && (
+                            <Link to={`/author/${item.authorId}`}>
+                              {item.authorName}
+                            </Link>
+                          )}
                         </div>
                       </div>
                     </div>
@@ -65,12 +111,20 @@ const ItemDetails = () => {
                       <div className="item_author">
                         <div className="author_list_pp">
                           <Link to="/author">
-                            <img className="lazy" src={AuthorImage} alt="" />
+                            <img
+                              className="lazy"
+                              src={item?.creatorImage || AuthorImage}
+                              alt=""
+                            />
                             <i className="fa fa-check"></i>
                           </Link>
                         </div>
                         <div className="author_list_info">
-                          <Link to="/author">Monica Lucas</Link>
+                          {item && (
+                            <Link to={`/author/${item?.authorName}`}>
+                              {item.authorName}
+                            </Link>
+                          )}
                         </div>
                       </div>
                     </div>
