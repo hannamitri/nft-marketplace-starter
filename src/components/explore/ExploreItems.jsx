@@ -9,11 +9,13 @@ const ExploreItems = () => {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(false);
   const [currentTime, setCurrentTime] = useState(Date.now());
+  const [visibleCount, setVisibleCount] = useState(8);
 
   useEffect(() => {
     const fetchItems = async () => {
       setLoading(true);
       setError(false);
+      setVisibleCount(8);
 
       try {
         const url = filter
@@ -92,7 +94,7 @@ const ExploreItems = () => {
 
       {!loading &&
         !error &&
-        items.map((item) => (
+        items.slice(0, visibleCount).map((item) => (
           <div
             key={item.id}
             className="d-item col-lg-3 col-md-6 col-sm-6 col-xs-12"
@@ -101,7 +103,7 @@ const ExploreItems = () => {
             <div className="nft__item">
               <div className="author_list_pp">
                 <Link
-                  to="/author"
+                  to={`/author/${item.authorId}`}
                   data-bs-toggle="tooltip"
                   data-bs-placement="top"
                 >
@@ -171,6 +173,17 @@ const ExploreItems = () => {
       {!loading && !error && items.length === 0 && (
         <div className="col-md-12 text-center">
           <p>No items found.</p>
+        </div>
+      )}
+
+      {!loading && !error && visibleCount < items.length && (
+        <div className="col-md-12 text-center">
+          <button
+            className="btn-main"
+            onClick={() => setVisibleCount((previous) => previous + 8)}
+          >
+            Load More
+          </button>
         </div>
       )}
     </>
