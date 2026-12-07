@@ -2,26 +2,27 @@ import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import axios from "axios";
 import OwlCarousel from "react-owl-carousel";
+import Skeleton from "../UI/Skeleton";
 
 const HotCollections = () => {
   const [collections, setCollections] = useState([]);
   const [loading, setLoading] = useState(true);
 
+  const getCollections = async () => {
+    try {
+      const response = await axios.get(
+        "https://us-central1-nft-cloud-functions.cloudfunctions.net/hotCollections",
+      );
+
+      setCollections(response.data);
+    } catch (error) {
+      console.error(error);
+    } finally {
+      setLoading(false);
+    }
+  };
+
   useEffect(() => {
-    const getCollections = async () => {
-      try {
-        const response = await axios.get(
-          "https://us-central1-nft-cloud-functions.cloudfunctions.net/hotCollections",
-        );
-
-        setCollections(response.data);
-      } catch (error) {
-        console.error("Error fetching collections:", error);
-      } finally {
-        setLoading(false);
-      }
-    };
-
     getCollections();
   }, []);
 
@@ -55,56 +56,59 @@ const HotCollections = () => {
           </div>
           {loading ? (
             <OwlCarousel key="loading" className="owl-theme" {...options}>
-              {[...Array(4)].map((_, index) => (
-                <div key={index}>
-                  <div className="nft_coll">
-                    <div className="nft_wrap">
-                      <div className="skeleton-box skeleton-image"></div>
-                    </div>
-                    <div className="nft_coll_pp">
-                      <div className="skeleton-box skeleton-profile"></div>
-                      <i className="fa fa-check"></i>
-                    </div>
-                    <div className="nft_coll_info">
-                      <div className="skeleton-box skeleton-title"></div>
-                      <div className="skeleton-box skeleton-text"></div>
-                    </div>
+              {new Array(8).fill(0).map((_, index) => (
+                <div className="nft_coll" key={index}>
+                  <div className="nft_wrap">
+                    <Link to={``}>
+                      <Skeleton width="100%" height="200px" />
+                    </Link>
+                  </div>
+                  <div className="nft_coll_pp">
+                    <Link to={``}>
+                      <Skeleton width="50px" height="50px" borderRadius="50%" />
+                    </Link>
+                    <i className="fa fa-check"></i>
+                  </div>
+                  <div className="nft_coll_info">
+                    <Link to="">
+                      <Skeleton width="100px" height="20px" />
+                    </Link>
+                    <br />
+                    <Skeleton width="60px" height="20px" />
                   </div>
                 </div>
               ))}
             </OwlCarousel>
           ) : (
             <OwlCarousel className="owl-theme" {...options}>
-              {collections.slice(0, 6).map((collection) => (
-                <div key={collection.id}>
-                  <div className="nft_coll">
-                    <div className="nft_wrap">
-                      <Link to="/item-details">
-                        <img
-                          src={collection.nftImage}
-                          className="lazy img-fluid"
-                          alt={collection.title}
-                        />
-                      </Link>
-                    </div>
+              {collections.map((item) => (
+                <div className="nft_coll" key={item.nftId}>
+                  <div className="nft_wrap">
+                    <Link to={`/item-details/${item.nftId}`}>
+                      <img
+                        src={item.nftImage}
+                        className="lazy img-fluid"
+                        alt={item.title}
+                      />
+                    </Link>
+                  </div>
 
-                    <div className="nft_coll_pp">
-                      <Link to="/author">
-                        <img
-                          className="lazy pp-coll"
-                          src={collection.authorImage}
-                          alt={collection.author}
-                        />
-                      </Link>
-                      <i className="fa fa-check"></i>
-                    </div>
+                  <div className="nft_coll_pp">
+                    <Link to={`/author/${item.authorId}`}>
+                      <img
+                        className="lazy pp-coll"
+                        src={item.authorImage}
+                        alt={item.author}
+                      />
+                    </Link>
+                    <i className="fa fa-check"></i>
+                  </div>
 
-                    <div className="nft_coll_info">
-                      <Link to="/explore">
-                        <h4>{collection.title}</h4>
-                      </Link>
-                      <span>ERC-{collection.code}</span>
-                    </div>
+                  <div className="nft_coll_info">
+                    <Link to="/explore">
+                      <h4>{item.title}</h4>
+                    </Link>
+                    <span>ERC-{item.code}</span>
                   </div>
                 </div>
               ))}

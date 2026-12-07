@@ -16658,33 +16658,6 @@ img {
   background-color: #dddbdd;
 }
 
-.skeleton-box.skeleton-image {
-  display: block;
-  width: 100%;
-  height: 100%;
-}
-
-.skeleton-box.skeleton-profile {
-  display: block;
-  width: 60px;
-  height: 60px;
-  border-radius: 50%;
-}
-
-.skeleton-box.skeleton-title {
-  display: block;
-  width: 100px;
-  height: 20px;
-  margin: 0 auto 8px;
-}
-
-.skeleton-box.skeleton-text {
-  display: block;
-  width: 60px;
-  height: 20px;
-  margin: 0 auto;
-}
-
 .skeleton-box::after {
   position: absolute;
   top: 0;
