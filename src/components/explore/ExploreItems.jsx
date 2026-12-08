@@ -52,10 +52,7 @@ const ExploreItems = () => {
       </div>
       {loading
         ? Array.from({ length: 8 }, (_, index) => (
-            <div
-              className="d-item col-lg-3 col-md-6 col-sm-6 col-xs-12"
-              key={`skeleton-${index}`}
-            >
+            <div className="d-item col-lg-3 col-md-6 col-sm-6 col-xs-12 explore-item-slide" key={`skeleton-${index}`}>
               <div className="nft__item skeleton-card" aria-hidden="true">
                 <div className="skeleton-block skeleton-image" />
                 <div className="skeleton-block skeleton-avatar" />
@@ -67,7 +64,7 @@ const ExploreItems = () => {
         : collections.slice(0, visibleCount).map((item) => (
             <div
               key={item.id}
-              className="d-item col-lg-3 col-md-6 col-sm-6 col-xs-12"
+              className="d-item col-lg-3 col-md-6 col-sm-6 col-xs-12 explore-item-slide"
               style={{ display: "block", backgroundSize: "cover" }}
             >
               <div className="nft__item">
