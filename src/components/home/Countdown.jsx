@@ -29,12 +29,14 @@ function Countdown({ expiryDate }) {
   }, [expiryDate]);
 
   if (!timeLeft) return <span>No expiry date</span>
-  if (timeLeft.expired) return <span>Expired</span>
+  if (!timeLeft || timeLeft.expired) return null;
 
   return (
-    <span>
+    <div className="de_countdown">
+      <span>
       {timeLeft.days}d {timeLeft.hours}h {timeLeft.minutes}m {timeLeft.seconds}s
     </span>
+    </div>
   );
 }
  

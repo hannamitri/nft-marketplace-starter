@@ -91,9 +91,7 @@ const NewItems = () => {
                             <i className="fa fa-check"></i>
                           </Link>
                         </div>
-                        <div className="de_countdown">
-                          <Countdown expiryDate={item.expiryDate} />
-                        </div>
+                        <Countdown expiryDate={item.expiryDate} />
 
                         <div className="nft__item_wrap">
                           <div className="nft__item_extra">
