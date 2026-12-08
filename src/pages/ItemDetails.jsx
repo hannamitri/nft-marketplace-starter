@@ -1,13 +1,90 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 import EthImage from "../images/ethereum.svg";
 import { Link } from "react-router-dom";
 import AuthorImage from "../images/author_thumbnail.jpg";
 import nftImage from "../images/nftImage.jpg";
+import Skeleton from "../components/UI/Skeleton";
+import useMinimumLoadingDuration from "../hooks/useMinimumLoadingDuration";
 
 const ItemDetails = () => {
+  const [isImageLoaded, setIsImageLoaded] = useState(false);
+  const isLoading = useMinimumLoadingDuration(isImageLoaded);
+
   useEffect(() => {
     window.scrollTo(0, 0);
+
+    const image = new Image();
+    const finishLoading = () => setIsImageLoaded(true);
+
+    image.onload = finishLoading;
+    image.onerror = finishLoading;
+    image.src = nftImage;
+
+    if (image.complete) {
+      finishLoading();
+    }
+
+    return () => {
+      image.onload = null;
+      image.onerror = null;
+    };
   }, []);
+
+  if (isLoading) {
+    return (
+      <div id="wrapper">
+        <div className="no-bottom no-top" id="content">
+          <div id="top"></div>
+          <section aria-label="section" className="mt90 sm-mt-0">
+            <div className="container">
+              <div
+                className="row item-details-skeleton"
+                aria-busy="true"
+                role="status"
+                aria-label="Loading item details"
+              >
+                <div className="col-md-6 text-center">
+                  <Skeleton width="100%" height="290px" borderRadius="8px" />
+                </div>
+                <div className="col-md-6">
+                  <div className="item_info">
+                    <div className="item-details-skeleton__title">
+                      <Skeleton width="70%" height="24px" />
+                    </div>
+                    <div className="item_info_counts item-details-skeleton__counts">
+                      <Skeleton width="45px" height="14px" borderRadius="3px" />
+                      <Skeleton width="45px" height="14px" borderRadius="3px" />
+                    </div>
+                    <div className="item-details-skeleton__description">
+                      <Skeleton width="100%" height="12px" />
+                      <Skeleton width="92%" height="12px" />
+                      <Skeleton width="65%" height="12px" />
+                    </div>
+                    <div className="item-details-skeleton__group">
+                      <h6>Owner</h6>
+                      <div className="item-details-skeleton__person">
+                        <Skeleton width="30px" height="30px" borderRadius="50%" />
+                        <Skeleton width="75px" height="14px" />
+                      </div>
+                    </div>
+                    <div className="item-details-skeleton__group">
+                      <h6>Creator</h6>
+                      <div className="item-details-skeleton__person">
+                        <Skeleton width="30px" height="30px" borderRadius="50%" />
+                        <Skeleton width="75px" height="14px" />
+                      </div>
+                    </div>
+                    <h6>Price</h6>
+                    <Skeleton width="45px" height="14px" />
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div id="wrapper">

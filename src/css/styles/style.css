@@ -11400,14 +11400,14 @@ section.no-padding {
 
 .owl-prev,
 .d-nav-left {
-  left: -12px;
+  left: -26px;
   border-radius: 60px;
   padding-left: 4px;
 }
 
 .owl-next,
 .d-nav-right {
-  right: -12px;
+  right: -26px;
   border-radius: 60px;
   padding-right: 4px;
 }
@@ -16685,6 +16685,147 @@ img {
   100% {
     transform: translateX(100%);
   }
+}
+
+.item-details-skeleton .skeleton-box {
+  display: block;
+}
+
+.item-details-skeleton__title {
+  margin-bottom: 15px;
+}
+
+.item-details-skeleton__counts {
+  gap: 10px;
+}
+
+.item-details-skeleton__description {
+  margin-bottom: 20px;
+}
+
+.item-details-skeleton__description .skeleton-box {
+  margin-bottom: 8px;
+}
+
+.item-details-skeleton__group {
+  margin-bottom: 20px;
+}
+
+.item-details-skeleton__person {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.page-loading-frame {
+  position: relative;
+}
+
+.page-loading-frame__content.is-loading {
+  visibility: hidden;
+}
+
+.page-skeleton--overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 101;
+  background: #fff;
+}
+
+.page-skeleton .skeleton-box {
+  display: block;
+}
+
+.home-skeleton__hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  padding: 60px 0;
+}
+
+.home-skeleton__copy .skeleton-box {
+  margin-bottom: 16px;
+}
+
+.home-skeleton__features,
+.home-skeleton__section {
+  padding: 60px 0;
+}
+
+.page-skeleton__heading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 30px;
+}
+
+.page-skeleton__card {
+  padding: 15px;
+  border: 1px solid #ddd;
+  border-radius: 15px;
+  margin-bottom: 25px;
+}
+
+.page-skeleton__card-copy {
+  padding-top: 15px;
+}
+
+.page-skeleton__card-copy .skeleton-box + .skeleton-box,
+.page-skeleton__feature .skeleton-box + .skeleton-box {
+  margin-top: 10px;
+}
+
+.page-skeleton__feature {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 25px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+}
+
+.page-skeleton__seller {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 25px;
+}
+
+.page-skeleton__seller .skeleton-box + .skeleton-box {
+  margin-top: 8px;
+}
+
+.page-skeleton__category {
+  display: flex;
+  min-height: 100px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+}
+
+.explore-skeleton__banner {
+  height: 260px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f2f2f2;
+}
+
+.explore-skeleton__content {
+  padding: 60px 0;
+}
+
+.explore-skeleton__content > .container > .skeleton-box {
+  margin-bottom: 30px;
+}
+
+.explore-skeleton__load-more {
+  display: flex;
+  justify-content: center;
 }
 
 .nft-image {

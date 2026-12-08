@@ -5,19 +5,33 @@ import OwlCarousel from "react-owl-carousel";
 import "owl.carousel/dist/assets/owl.carousel.css";
 import "owl.carousel/dist/assets/owl.theme.default.css";
 
-const HotCollections = () => {
+const HotCollections = ({ onLoaded }) => {
   const [collections, setCollections] = useState([]);
 
   useEffect(() => {
+    let isMounted = true;
+
     async function fetchCollections() {
-      const response = await axios.get(
-        "https://us-central1-nft-cloud-functions.cloudfunctions.net/hotCollections"
-      );
-      setCollections(response.data);
+      try {
+        const response = await axios.get(
+          "https://us-central1-nft-cloud-functions.cloudfunctions.net/hotCollections"
+        );
+        if (isMounted) {
+          setCollections(response.data);
+        }
+      } finally {
+        if (isMounted) {
+          onLoaded();
+        }
+      }
     }
 
     fetchCollections();
-  }, []);
+
+    return () => {
+      isMounted = false;
+    };
+  }, [onLoaded]);
 
   return (
     <section id="section-collections" className="no-bottom">
@@ -36,6 +50,7 @@ const HotCollections = () => {
                 loop
                 margin={20}
                 nav
+                dots={false}
                 responsive={{
                   0: { items: 1 },
                   600: { items: 2 },
