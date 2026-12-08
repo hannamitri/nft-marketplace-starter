@@ -1,19 +1,15 @@
-import React from "react";
+
 import { Link } from "react-router-dom";
-import AuthorImage from "../../images/author_thumbnail.jpg";
-import nftImage from "../../images/nftImage.jpg";
 import axios from "axios";
 import { useEffect, useState } from "react";
 import { useRef } from "react";
 import Countdown from "../home/Countdown";
 
-//https://us-central1-nft-cloud-functions.cloudfunctions.net/explore
-
 const ExploreItems = () => {
   const [collections, setExploreItems] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
-  const sliderRef = useRef(null);
+  const [visibleCount, setVisibleCount] = useState(8);
 
   const settings = {
     infinite: true,
@@ -58,7 +54,7 @@ const ExploreItems = () => {
       {loading ? (
         <p>Loading explore items...</p>
       ) : (
-        collections.map((item) => (
+        collections.slice(0, visibleCount).map((item) => (
           <div
             key={item.id}
             className="d-item col-lg-3 col-md-6 col-sm-6 col-xs-12"
@@ -117,11 +113,18 @@ const ExploreItems = () => {
           </div>
         ))
       )}
-      <div className="col-md-12 text-center">
-        <Link to="" id="loadMore" className="btn-main lead">
-          Load more
-        </Link>
-      </div>
+      {visibleCount < collections.length && (
+        <div className="col-md-12 text-center">
+          <button
+            type="button"
+            id="loadMore"
+            className="btn-main lead"
+            onClick={() => setVisibleCount((count) => count + 4)}
+          >
+            Load more
+          </button>
+        </div>
+      )}
     </>
   );
 };
