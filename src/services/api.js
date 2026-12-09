@@ -13,6 +13,8 @@ export const getTopSellers = () => axios.get(`${API_URL}/topSellers`);
 export const getAuthorById = (authorId) =>
   axios.get(`${API_URL}/authors?author=${authorId}`);
 
-export const getExploreItems = () => {
-  return axios.get(`${API_URL}/explore`);
+export const getExploreItems = (filter = "") => {
+  return axios.get(`${API_URL}/explore`, {
+    params: filter ? { filter } : {},
+  });
 };

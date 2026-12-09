@@ -4,7 +4,6 @@ import { getNewItems } from "../../services/api";
 import ReusableSlider from "../ReusableSlider";
 import NewItemCard from "./NewItemCard";
 import NewItemSkeleton from "./NewItemSkeleton";
-import "../../css/components/NewItems.css";
 
 const NewItems = () => {
   const [items, setItems] = useState([]);
@@ -13,6 +12,7 @@ const NewItems = () => {
   useEffect(() => {
     const fetchNewItems = async () => {
       try {
+        await new Promise((resolve) => setTimeout(resolve, 1000));
         const response = await getNewItems();
         setItems(Array.isArray(response.data) ? response.data : []);
       } catch (error) {

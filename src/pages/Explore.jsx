@@ -4,6 +4,7 @@ import ExploreItems from "../components/explore/ExploreItems";
 import { getExploreItems } from "../services/api";
 
 const Explore = () => {
+  const [sortOption, setSortOption] = useState("");
   const [items, setItems] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(false);
@@ -14,8 +15,11 @@ const Explore = () => {
 
   useEffect(() => {
     const fetchItems = async () => {
+      setLoading(true);
+      setError(false);
       try {
-        const response = await getExploreItems();
+        await new Promise((resolve) => setTimeout(resolve, 1000));
+        const response = await getExploreItems(sortOption);
         setItems(response.data);
       } catch (err) {
         setError(true);
@@ -25,7 +29,7 @@ const Explore = () => {
     };
 
     fetchItems();
-  }, []);
+  }, [sortOption]);
 
   return (
     <div id="wrapper">
@@ -52,7 +56,13 @@ const Explore = () => {
         <section aria-label="section">
           <div className="container">
             <div className="row">
-              <ExploreItems items={items} loading={loading} error={error} />
+              <ExploreItems
+                items={items}
+                loading={loading}
+                error={error}
+                sortOption={sortOption}
+                setSortOption={setSortOption}
+              />
             </div>
           </div>
         </section>
