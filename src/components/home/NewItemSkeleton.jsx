@@ -1,5 +1,6 @@
 
 import React from "react";
+import "../../css/components/NewItems.css";
 
 const NewItemSkeleton = ({ isSlider = true }) => {
   return (
