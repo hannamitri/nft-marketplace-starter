@@ -1,12 +1,23 @@
-import { Link } from "react-router-dom";
+import React, { useEffect } from "react";import { Link } from "react-router-dom";
+import AOS from 'aos';
+import 'aos/dist/aos.css'; 
+
+AOS.init();
 
 const AuthorItems = ({ items, loading, authorImage, authorId }) => {
   console.log(items);
+
+  useEffect(() => {
+        AOS.init({
+          duration: 1000, 
+          easing: 'ease-in-out', 
+        });
+      }, []);
   
   return (
     <div className="de_tab_content">
       <div className="tab-1">
-        <div className="row">
+        <div className="row" data-aos="fade-up">
           {loading ? (
             <>
               {new Array(8).fill(0).map((_, index) => (
