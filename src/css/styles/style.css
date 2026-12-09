@@ -12707,12 +12707,13 @@ a.read_more i {
 .switch {
   margin-bottom: -5px;
   -webkit-appearance: none;
+  appearance: none;
   height: 24px;
   width: 44px;
   background-color: #eeeeee;
   border-radius: 60px;
   position: relative;
-  cursor: poInter;
+  cursor: pointer;
 }
 
 .switch::after {
@@ -15144,8 +15145,7 @@ a.btn-slider:hover {
 .testi-slider .flex-control-nav li {
   margin: 0 6px;
   display: inline-block;
-  zoom: 1;
-  *display: inline;
+  vertical-align: middle;
 }
 
 .testi-slider .flex-control-paging li a {
@@ -16713,4 +16713,144 @@ img {
 
 .no-cursor {
   cursor: not-allowed;
+}
+
+/* Item Details profile links and skeleton loading */
+
+.item-details-avatar {
+  z-index: 15;
+}
+
+.item-details-avatar a {
+  display: block;
+  position: relative;
+  z-index: 30;
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+.item-details-creator-link img {
+  cursor: pointer;
+}
+
+.item-details-creator-name {
+  font-weight: 700 !important;
+  pointer-events: auto;
+  cursor: pointer;
+  position: relative;
+  z-index: 30;
+}
+
+.item-details-creator-name:hover {
+  text-decoration: underline;
+}
+
+.profile-skeleton {
+  display: block;
+  background: linear-gradient(
+    90deg,
+    #e5e5e5 25%,
+    #f3f3f3 50%,
+    #e5e5e5 75%
+  );
+  background-size: 200% 100%;
+  animation: profile-skeleton-loading 1.4s ease infinite;
+  border-radius: 6px;
+}
+
+.skeleton-avatar {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+}
+
+.skeleton-name {
+  width: 125px;
+  height: 15px;
+  margin-top: 8px;
+}
+
+.skeleton-followers {
+  width: 105px;
+  height: 14px;
+  margin-bottom: 14px;
+}
+
+.skeleton-button {
+  width: 90px;
+  height: 38px;
+  margin-top: 8px;
+}
+
+@keyframes profile-skeleton-loading {
+  0% {
+    background-position: 200% 0;
+  }
+
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+
+/* Explore NFT card skeleton loading */
+
+.explore-skeleton {
+  display: block;
+  background: linear-gradient(
+    90deg,
+    #e5e5e5 25%,
+    #f3f3f3 50%,
+    #e5e5e5 75%
+  );
+  background-size: 200% 100%;
+  animation: profile-skeleton-loading 1.4s ease infinite;
+  border-radius: 6px;
+}
+
+.explore-skeleton-card {
+  min-height: 350px;
+}
+
+.explore-skeleton-avatar {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+}
+
+.explore-skeleton-countdown {
+  width: 90px;
+  height: 18px;
+  border-radius: 20px;
+}
+
+.explore-skeleton-image {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border-radius: 8px;
+}
+
+.explore-skeleton-title {
+  width: 75%;
+  height: 18px;
+  margin: 12px 0;
+}
+
+.explore-skeleton-price {
+  width: 42%;
+  height: 15px;
+  margin: 12px 0;
+}
+
+.explore-skeleton-likes {
+  width: 35px;
+  height: 15px;
+  margin: 12px 0;
+}
+
+.item_info_views {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-right: 10px;
 }

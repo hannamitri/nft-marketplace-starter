@@ -3,6 +3,38 @@ import { Link } from "react-router-dom";
 import AuthorImage from "../../images/author_thumbnail.jpg";
 import nftImage from "../../images/nftImage.jpg";
 
+// Skeleton card displayed while Explore items are loading.
+const ExploreSkeletonCard = () => {
+  return (
+    <div
+      className="d-item col-lg-3 col-md-6 col-sm-6 col-xs-12"
+      aria-hidden="true"
+    >
+      <div className="nft__item explore-skeleton-card">
+        <div className="author_list_pp">
+          <div className="explore-skeleton explore-skeleton-avatar" />
+        </div>
+
+        <div className="de_countdown">
+          <div className="explore-skeleton explore-skeleton-countdown" />
+        </div>
+
+        <div className="nft__item_wrap">
+          <div className="explore-skeleton explore-skeleton-image" />
+        </div>
+
+        <div className="nft__item_info">
+          <div className="explore-skeleton explore-skeleton-title" />
+
+          <div className="explore-skeleton explore-skeleton-price" />
+
+          <div className="explore-skeleton explore-skeleton-likes" />
+        </div>
+      </div>
+    </div>
+  );
+};
+
 const ExploreItems = () => {
   const [items, setItems] = useState([]);
   const [filter, setFilter] = useState("");
@@ -12,10 +44,14 @@ const ExploreItems = () => {
   const [visibleCount, setVisibleCount] = useState(8);
 
   useEffect(() => {
+    let cancelled = false;
+
     const fetchItems = async () => {
       setLoading(true);
       setError(false);
       setVisibleCount(8);
+
+      const startTime = Date.now();
 
       try {
         const url = filter
@@ -30,16 +66,32 @@ const ExploreItems = () => {
 
         const data = await response.json();
 
-        setItems(Array.isArray(data) ? data : data.data || []);
+        if (!cancelled) {
+          setItems(Array.isArray(data) ? data : data.data || []);
+        }
       } catch (err) {
         console.error("Error fetching explore items:", err);
-        setError(true);
+
+        if (!cancelled) {
+          setError(true);
+        }
       } finally {
-        setLoading(false);
+        const elapsed = Date.now() - startTime;
+        const remaining = Math.max(0, 600 - elapsed);
+
+        window.setTimeout(() => {
+          if (!cancelled) {
+            setLoading(false);
+          }
+        }, remaining);
       }
     };
 
     fetchItems();
+
+    return () => {
+      cancelled = true;
+    };
   }, [filter]);
 
   useEffect(() => {
@@ -80,18 +132,23 @@ const ExploreItems = () => {
         </select>
       </div>
 
+      {/* Skeleton loading cards */}
       {loading && (
-        <div className="col-md-12 text-center">
-          <p>Loading items...</p>
-        </div>
+        <>
+          {Array.from({ length: 8 }).map((_, index) => (
+            <ExploreSkeletonCard key={index} />
+          ))}
+        </>
       )}
 
-      {error && (
+      {/* Error message */}
+      {error && !loading && (
         <div className="col-md-12 text-center">
           <p>Unable to load items. Please try again.</p>
         </div>
       )}
 
+      {/* Actual NFT cards */}
       {!loading &&
         !error &&
         items.slice(0, visibleCount).map((item) => (
@@ -128,22 +185,41 @@ const ExploreItems = () => {
                     <div className="nft__item_share">
                       <h4>Share</h4>
 
-                      <a href="" target="_blank" rel="noreferrer">
+                      <a
+                        href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(
+                          window.location.href,
+                        )}`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label="Share on Facebook"
+                      >
                         <i className="fa fa-facebook fa-lg"></i>
                       </a>
 
-                      <a href="" target="_blank" rel="noreferrer">
+                      <a
+                        href={`https://twitter.com/intent/tweet?url=${encodeURIComponent(
+                          window.location.href,
+                        )}&text=${encodeURIComponent(item.title || "Check out this NFT!")}`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label="Share on Twitter"
+                      >
                         <i className="fa fa-twitter fa-lg"></i>
                       </a>
 
-                      <a href="">
+                      <a
+                        href={`mailto:?subject=${encodeURIComponent(
+                          "Check out this NFT",
+                        )}&body=${encodeURIComponent(window.location.href)}`}
+                        aria-label="Share by email"
+                      >
                         <i className="fa fa-envelope fa-lg"></i>
                       </a>
                     </div>
                   </div>
                 </div>
 
-                <Link to="/item-details">
+                <Link to="/item-details" state={{ item }}>
                   <img
                     src={item.nftImage || nftImage}
                     className="lazy nft__item_preview"
@@ -153,7 +229,7 @@ const ExploreItems = () => {
               </div>
 
               <div className="nft__item_info">
-                <Link to="/item-details">
+                <Link to="/item-details" state={{ item }}>
                   <h4>{item.title}</h4>
                 </Link>
 
@@ -170,12 +246,14 @@ const ExploreItems = () => {
           </div>
         ))}
 
+      {/* Empty results */}
       {!loading && !error && items.length === 0 && (
         <div className="col-md-12 text-center">
           <p>No items found.</p>
         </div>
       )}
 
+      {/* Load More */}
       {!loading && !error && visibleCount < items.length && (
         <div className="col-md-12 text-center">
           <button

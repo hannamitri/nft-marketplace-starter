@@ -1,3 +1,4 @@
+
 import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { useKeenSlider } from "keen-slider/react";
@@ -34,7 +35,7 @@ const HotCollections = () => {
     const fetchCollections = async () => {
       try {
         const response = await fetch(
-          "https://us-central1-nft-cloud-functions.cloudfunctions.net/hotCollections",
+          "https://us-central1-nft-cloud-functions.cloudfunctions.net/hotCollections"
         );
 
         if (!response.ok) {
@@ -42,7 +43,7 @@ const HotCollections = () => {
         }
 
         const data = await response.json();
-        setCollections(data);
+        setCollections(Array.isArray(data) ? data : data.data || []);
       } catch (error) {
         console.error("Error fetching hot collections:", error);
         setError(true);
@@ -53,6 +54,30 @@ const HotCollections = () => {
 
     fetchCollections();
   }, []);
+
+  const renderSkeletonCards = () => {
+    return Array.from({ length: 4 }).map((_, index) => (
+      <div
+        className="keen-slider__slide hot-collections-slide"
+        key={`hot-skeleton-${index}`}
+      >
+        <div className="nft_coll hot-collection-card">
+          <div className="nft_wrap hot-collection-artwork">
+            <div className="hot-collection-skeleton-image" />
+          </div>
+
+          <div className="nft_coll_pp hot-collection-avatar">
+            <div className="hot-collection-skeleton-avatar" />
+          </div>
+
+          <div className="nft_coll_info hot-collection-info">
+            <div className="hot-collection-skeleton-title" />
+            <div className="hot-collection-skeleton-code" />
+          </div>
+        </div>
+      </div>
+    ));
+  };
 
   return (
     <section id="section-collections" className="no-bottom">
@@ -65,9 +90,17 @@ const HotCollections = () => {
             </div>
           </div>
 
-          {loading && <p>Loading collections...</p>}
+          {loading && (
+            <div className="col-lg-12 hot-collections-container">
+              <div className="keen-slider hot-collections-slider">
+                {renderSkeletonCards()}
+              </div>
+            </div>
+          )}
 
-          {error && <p>Unable to load collections. Please try again later.</p>}
+          {error && (
+            <p>Unable to load collections. Please try again later.</p>
+          )}
 
           {!loading && !error && collections.length > 0 && (
             <div className="col-lg-12 hot-collections-container">
@@ -102,7 +135,7 @@ const HotCollections = () => {
                   >
                     <div className="nft_coll hot-collection-card">
                       <div className="nft_wrap hot-collection-artwork">
-                        <Link to="/item-details">
+                        <Link to="/item-details" state={{ item: collection }}>
                           <img
                             src={collection.nftImage}
                             className="hot-collection-image"
@@ -112,20 +145,30 @@ const HotCollections = () => {
                       </div>
 
                       <div className="nft_coll_pp hot-collection-avatar">
-                        <Link to="/author">
+                        {collection.authorId ? (
+                          <Link to={`/author/${collection.authorId}`}>
+                            <img
+                              className="hot-collection-avatar-image"
+                              src={collection.authorImage}
+                              alt={`${collection.title} author`}
+                            />
+                          </Link>
+                        ) : (
                           <img
                             className="hot-collection-avatar-image"
                             src={collection.authorImage}
                             alt={`${collection.title} author`}
                           />
-                        </Link>
+                        )}
+
                         <i className="fa fa-check"></i>
                       </div>
 
                       <div className="nft_coll_info hot-collection-info">
-                        <Link to="/explore">
+                        <Link to="/item-details" state={{ item: collection }}>
                           <h4>{collection.title}</h4>
                         </Link>
+
                         <span>ERC-{collection.code}</span>
                       </div>
                     </div>
@@ -133,6 +176,10 @@ const HotCollections = () => {
                 ))}
               </div>
             </div>
+          )}
+
+          {!loading && !error && collections.length === 0 && (
+            <p>No collections are available right now.</p>
           )}
         </div>
       </div>

@@ -1,3 +1,6 @@
+/* =========================================================
+   EXISTING STYLESHEET IMPORTS
+========================================================= */
 
 @import "./css/styles/bootstrap.min.css";
 @import "./css/styles/bootstrap-grid.min.css";
@@ -12,10 +15,15 @@
 @import "./css/colors/scheme-01.css";
 @import "./css/styles/coloring.css";
 
-/* Hot Collections Carousel */
+/* =========================================================
+   HOT COLLECTIONS CAROUSEL
+========================================================= */
 
-#section-collections .col-lg-12:has(.hot-collections-controls) {
+.hot-collections-container {
   position: relative;
+  width: 100%;
+  max-width: 1020px;
+  margin: 0 auto;
 }
 
 .hot-collections-slider {
@@ -28,22 +36,19 @@
   height: auto;
 }
 
-/* Card dimensions */
-
 .hot-collections-slide .nft_coll {
   position: relative;
   height: 224px !important;
   min-height: 224px !important;
+  max-height: 224px !important;
   margin: 0;
   padding: 0;
   background: #fff;
   border: 1px solid #e5e5e5;
   border-radius: 9px;
-  overflow: hidden;
+  overflow: hidden !important;
   box-shadow: none;
 }
-
-/* Artwork dimensions */
 
 .hot-collections-slide .nft_wrap {
   width: 100%;
@@ -65,25 +70,29 @@
   object-fit: cover;
 }
 
-/* Collection name and ERC number */
-
 .hot-collections-slide .nft_coll_info {
-  margin: 0 !important;
+  display: block !important;
+  position: relative !important;
+  margin: -42px 0 0 !important;
   padding: 32px 8px 8px !important;
-  text-align: center;
+  text-align: center !important;
+  overflow: visible !important;
 }
 
 .hot-collections-slide .nft_coll_info h4 {
-  margin: 0 0 3px;
+  display: block !important;
+  margin: 0 0 3px !important;
   font-size: 14px;
-  line-height: 1.4;
+  line-height: 1.4 !important;
 }
 
 .hot-collections-slide .nft_coll_info span {
+  display: block !important;
   font-size: 12px;
+  line-height: 1.4 !important;
 }
 
-/* Carousel arrows */
+/* Hot Collections arrows */
 
 .hot-collections-controls {
   position: absolute;
@@ -104,6 +113,8 @@
   justify-content: center;
   width: 36px;
   height: 36px;
+  min-width: 36px;
+  flex-shrink: 0;
   padding: 0;
   color: #333;
   background: #fff;
@@ -114,7 +125,9 @@
   cursor: pointer;
   pointer-events: auto;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
-  transition: background 0.2s ease, color 0.2s ease;
+  transition:
+    background 0.2s ease,
+    color 0.2s ease;
 }
 
 .hot-collections-arrow:hover {
@@ -122,231 +135,9 @@
   background: #fff;
 }
 
-@media (max-width: 575px) {
-  .hot-collections-controls {
-    left: -8px;
-    right: -8px;
-  }
-}
-
-/* Final Hot Collections adjustments */
-
-/* Give the card content enough room to display */
-
-.hot-collections-slide .nft_coll {
-  height: 250px !important;
-  min-height: 250px !important;
-  overflow: hidden;
-}
-
-.hot-collections-slide .nft_coll_info {
-  position: relative !important;
-  display: block !important;
-  padding: 32px 8px 12px !important;
-  margin: 0 !important;
-  text-align: center !important;
-  overflow: visible !important;
-}
-
-.hot-collections-slide .nft_coll_info h4 {
-  display: block !important;
-  margin: 0 0 4px !important;
-  line-height: 1.4 !important;
-}
-
-.hot-collections-slide .nft_coll_info span {
-  display: block !important;
-  line-height: 1.4 !important;
-}
-
-/* Keep arrows aligned with the four visible cards */
-
-.hot-collections-controls {
-  left: 0;
-  right: 0;
-  max-width: 996px;
-  margin-left: auto;
-  margin-right: auto;
-  top: 50%;
-}
-
-.hot-collections-arrow {
-  width: 36px;
-  height: 36px;
-  flex-shrink: 0;
-}
-
-/* Final arrow positioning */
-
-.hot-collections-container {
-  position: relative;
-}
-
-#section-collections .hot-collections-container .hot-collections-controls {
-  position: absolute;
-  top: 50%;
-  left: -18px !important;
-  right: -18px !important;
-  width: auto !important;
-  max-width: none !important;
-  margin: 0 !important;
-  z-index: 10;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  transform: translateY(-50%);
-  pointer-events: none;
-}
-
-#section-collections .hot-collections-container .hot-collections-arrow {
-  width: 36px;
-  height: 36px;
-  min-width: 36px;
-  flex-shrink: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 0;
-  background: #fff;
-  color: #333;
-  border: 1px solid #ddd;
-  border-radius: 50%;
-  font-size: 20px;
-  line-height: 1;
-  pointer-events: auto;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
-}
-
-#section-collections .hot-collections-container .hot-collections-arrow:hover {
-  background: #fff;
-  color: #333;
-}
-
-/* Final sizing to match original Hot Collections */
-
-.hot-collections-container {
-  position: relative;
-  width: 100%;
-  max-width: 1020px;
-  margin: 0 auto;
-}
-
-.hot-collections-slider {
-  width: 100%;
-  overflow: hidden;
-}
-
-.hot-collections-slide {
-  min-width: 0;
-  height: auto;
-}
-
-/* Restore original card height */
-
-.hot-collections-slide .nft_coll {
-  height: 224px !important;
-  min-height: 224px !important;
-  max-height: 224px !important;
-  overflow: hidden !important;
-  border-radius: 9px;
-}
-
-/* Keep artwork at original height */
-
-.hot-collections-slide .nft_wrap {
-  height: 140px !important;
-  overflow: hidden;
-}
-
-.hot-collections-slide .nft_wrap img {
-  width: 100%;
-  height: 140px !important;
-  object-fit: cover;
-}
-
-/* Move collection text back up */
-
-.hot-collections-slide .nft_coll_info {
-  display: block !important;
-  position: relative !important;
-  margin-top: -42px !important;
-  padding: 32px 8px 8px !important;
-  text-align: center !important;
-  overflow: visible !important;
-}
-
-.hot-collections-slide .nft_coll_info h4 {
-  display: block !important;
-  margin: 0 0 3px !important;
-  font-size: 14px;
-  line-height: 1.4 !important;
-}
-
-.hot-collections-slide .nft_coll_info span {
-  display: block !important;
-  font-size: 12px;
-  line-height: 1.4 !important;
-}
-
-/* Position arrows beside the outer cards */
-
-#section-collections .hot-collections-container .hot-collections-controls {
-  position: absolute;
-  top: 50%;
-  left: -15px !important;
-  right: -15px !important;
-  width: auto;
-  max-width: none;
-  margin: 0;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  transform: translateY(-50%);
-  z-index: 10;
-  pointer-events: none;
-}
-
-.hot-collections-arrow {
-  width: 36px;
-  height: 36px;
-  min-width: 36px;
-  flex-shrink: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 0;
-  color: #333;
-  background: #fff;
-  border: 1px solid #ddd;
-  border-radius: 50%;
-  font-size: 20px;
-  line-height: 1;
-  cursor: pointer;
-  pointer-events: auto;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
-}
-
-.hot-collections-arrow:hover {
-  color: #333;
-  background: #fff;
-}
-
-@media (max-width: 575px) {
-  .hot-collections-container {
-    max-width: 100%;
-  }
-
-  .hot-collections-slide .nft_coll {
-    height: 224px !important;
-  }
-
-  #section-collections .hot-collections-container .hot-collections-controls {
-    left: -8px !important;
-    right: -8px !important;
-  }
-}
-
-/* New Items Carousel */
+/* =========================================================
+   NEW ITEMS CAROUSEL
+========================================================= */
 
 .new-items-container {
   position: relative;
@@ -390,7 +181,7 @@
   padding: 15px;
 }
 
-/* Countdown Timer */
+/* New Items countdown timer */
 
 .new-item-countdown {
   position: absolute;
@@ -405,7 +196,7 @@
   font-weight: 600;
 }
 
-/* Carousel Arrows */
+/* New Items arrows */
 
 .new-items-controls {
   position: absolute;
@@ -444,7 +235,272 @@
   background: #fff;
 }
 
+/* =========================================================
+   SHARED SKELETON ANIMATION
+========================================================= */
+
+/* Reuses the existing profile-skeleton-loading keyframes
+   from the imported style.css stylesheet. */
+
+.hot-collection-skeleton-image,
+.hot-collection-skeleton-avatar,
+.hot-collection-skeleton-title,
+.hot-collection-skeleton-code,
+.new-item-skeleton-avatar,
+.new-item-skeleton-countdown,
+.new-item-skeleton-image,
+.new-item-skeleton-title,
+.new-item-skeleton-price,
+.new-item-skeleton-likes,
+.top-seller-skeleton-avatar,
+.top-seller-skeleton-name,
+.top-seller-skeleton-price {
+  background: linear-gradient(90deg, #e5e5e5 25%, #f3f3f3 50%, #e5e5e5 75%);
+  background-size: 200% 100%;
+  animation: profile-skeleton-loading 1.4s ease infinite;
+}
+
+/* =========================================================
+   HOT COLLECTIONS SKELETON
+========================================================= */
+
+.hot-collection-skeleton-image {
+  width: 100%;
+  height: 140px;
+}
+
+.hot-collection-skeleton-avatar {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+}
+
+.hot-collection-skeleton-title {
+  width: 70%;
+  height: 15px;
+  margin: 0 auto 8px;
+  border-radius: 5px;
+}
+
+.hot-collection-skeleton-code {
+  width: 35%;
+  height: 12px;
+  margin: 0 auto;
+  border-radius: 5px;
+}
+
+/* =========================================================
+   NEW ITEMS SKELETON
+========================================================= */
+
+.new-item-skeleton-avatar {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+}
+
+.new-item-skeleton-countdown {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 5;
+  width: 90px;
+  height: 25px;
+  border-radius: 5px;
+}
+
+.new-item-skeleton-image {
+  width: 100%;
+  height: 220px;
+  border-radius: 8px;
+}
+
+.new-item-skeleton-title {
+  width: 75%;
+  height: 18px;
+  margin: 12px 0;
+  border-radius: 6px;
+}
+
+.new-item-skeleton-price {
+  width: 42%;
+  height: 15px;
+  margin: 12px 0;
+  border-radius: 6px;
+}
+
+.new-item-skeleton-likes {
+  width: 35px;
+  height: 15px;
+  margin: 12px 0;
+  border-radius: 6px;
+}
+
+.new-item-skeleton-card {
+  overflow: hidden;
+}
+
+/* =========================================================
+   TOP SELLERS SKELETON
+========================================================= */
+
+.top-seller-skeleton-row {
+  display: flex;
+  align-items: center;
+  min-height: 70px;
+}
+
+.top-seller-skeleton-avatar {
+  width: 50px;
+  height: 50px;
+  min-width: 50px;
+  margin-right: 15px;
+  border-radius: 50%;
+}
+
+.top-seller-skeleton-info {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.top-seller-skeleton-name {
+  width: 125px;
+  height: 15px;
+  border-radius: 6px;
+}
+
+.top-seller-skeleton-price {
+  width: 85px;
+  height: 12px;
+  border-radius: 6px;
+}
+
+.top-seller-message {
+  padding: 15px;
+}
+
+/* =========================================================
+   AUTHOR PAGE SKELETON
+========================================================= */
+
+.author-loading-profile {
+  min-height: 150px;
+}
+
+.author-loading-avatar {
+  width: 100px;
+  height: 100px;
+  flex-shrink: 0;
+  border-radius: 50%;
+}
+
+.author-loading-name {
+  width: 170px;
+  height: 20px;
+  margin: 8px 0;
+}
+
+.author-loading-username {
+  width: 110px;
+  height: 14px;
+  margin: 8px 0;
+}
+
+.author-loading-wallet {
+  width: 220px;
+  height: 13px;
+  margin: 8px 0;
+}
+
+.author-loading-followers {
+  width: 105px;
+  height: 15px;
+  margin-bottom: 14px;
+}
+
+.author-loading-button {
+  width: 90px;
+  height: 38px;
+  border-radius: 25px;
+}
+
+.author-loading-items {
+  margin-top: 25px;
+}
+
+.author-loading-card-avatar {
+  position: absolute;
+  top: 15px;
+  left: 15px;
+  z-index: 2;
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+}
+
+.author-loading-card-image {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border-radius: 8px;
+}
+
+.author-loading-card-title {
+  width: 75%;
+  height: 17px;
+  margin: 12px 0;
+}
+
+.author-loading-card-price {
+  width: 45%;
+  height: 14px;
+  margin: 12px 0;
+}
+
+.author-loading-card-likes {
+  width: 35px;
+  height: 14px;
+  margin: 12px 0;
+}
+
+/* =========================================================
+   ITEM DETAILS SKELETON
+========================================================= */
+
+.item-details-description-skeleton {
+  margin: 15px 0;
+}
+
+.item-details-description-skeleton .skeleton-box {
+  margin-bottom: 10px;
+}
+
+.item-details-avatar .skeleton-box {
+  border-radius: 50%;
+}
+
+/* =========================================================
+   RESPONSIVE STYLES
+========================================================= */
+
 @media (max-width: 575px) {
+  /* Hot Collections */
+
+  .hot-collections-container {
+    max-width: 100%;
+  }
+
+  .hot-collections-slide .nft_coll {
+    height: 224px !important;
+  }
+
+  #section-collections .hot-collections-container .hot-collections-controls {
+    left: -8px;
+    right: -8px;
+  }
+
+  /* New Items */
+
   .new-items-container {
     max-width: 100%;
   }
@@ -452,5 +508,16 @@
   .new-items-controls {
     left: -8px;
     right: -8px;
+  }
+
+  /* Author page */
+
+  .author-loading-profile {
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+
+  .author-loading-wallet {
+    max-width: 180px;
   }
 }
