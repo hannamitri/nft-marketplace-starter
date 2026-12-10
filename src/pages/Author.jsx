@@ -10,11 +10,17 @@ const Author = () => {
   const [seller, setSeller] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(false);
+  const [isFollowing, setIsFollowing] = useState(false);
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [authorId]);
 
   useEffect(() => {
     setLoading(true);
     setSeller(null);
     setError(false);
+    setIsFollowing(false);
 
     const fetchAuthor = async () => {
       try {
@@ -111,12 +117,17 @@ const Author = () => {
                           <div className="skeleton author-profile-skeleton-followers"></div>
                         ) : (
                           <div className="profile_follower">
-                            {seller?.followers ?? 0} followers
+                            {Number(seller?.followers ?? 0) +
+                              (isFollowing ? 1 : 0)}{" "}
+                            followers
                           </div>
                         )}
-                        <Link to="#" className="btn-main">
-                          Follow
-                        </Link>
+                        <button
+                          className="btn-main"
+                          onClick={() => setIsFollowing((prev) => !prev)}
+                        >
+                          {isFollowing ? "Unfollow" : "Follow"}
+                        </button>
                       </div>
                     </div>
                   </div>
