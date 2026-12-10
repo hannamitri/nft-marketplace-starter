@@ -18,3 +18,9 @@ export const getExploreItems = (filter = "") => {
     params: filter ? { filter } : {},
   });
 };
+
+export const getItemDetails = (nftId) => {
+  return axios.get(`${API_URL}/itemDetails`, {
+    params: { nftId },
+  });
+};

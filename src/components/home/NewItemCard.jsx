@@ -42,7 +42,7 @@ const NewItemCard = ({ item, isSlider = true }) => {
         {item.expiryDate && <div className="de_countdown">{timeLeft}</div>}
 
         <div className="nft__item_wrap">
-          <Link to="/item-details">
+          <Link to={`/item-details/${item.id}`}>
             <img
               src={item.nftImage}
               className="nft__item_preview"
@@ -53,7 +53,7 @@ const NewItemCard = ({ item, isSlider = true }) => {
         </div>
 
         <div className="nft__item_info">
-          <Link to="/item-details">
+          <Link to={`/item-details/${item.id}`}>
             <h4>{item.title}</h4>
           </Link>
 
