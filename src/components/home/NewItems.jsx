@@ -3,10 +3,30 @@ import React, { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import AuthorImage from "../../images/author_thumbnail.jpg";
 import nftImage from "../../images/nftImage.jpg";
+
 import "owl.carousel/dist/assets/owl.carousel.css";
 import "owl.carousel/dist/assets/owl.theme.default.css";
 import OwlCarousel from "react-owl-carousel";
 import Skeleton from "../UI/Skeleton";
+
+const getCountdown = (expiryDate) => {
+  const parsedExpiry = Number(expiryDate);
+  const expiryTime = Number.isFinite(parsedExpiry)
+    ? parsedExpiry < 1e12
+      ? parsedExpiry * 1000
+      : parsedExpiry
+    : Date.parse(expiryDate);
+  const remainingSeconds = Number.isFinite(expiryTime)
+    ? Math.max(0, Math.floor((expiryTime - Date.now()) / 1000))
+    : 0;
+  const hours = Math.floor(remainingSeconds / 3600);
+  const minutes = Math.floor((remainingSeconds % 3600) / 60);
+  const seconds = remainingSeconds % 60;
+
+  return [hours, minutes, seconds]
+    .map((value) => value.toString().padStart(2, "0"))
+    .join(":");
+};
 
 const NewItems = () => {
   const [collections, setNewItems] = useState([]);
@@ -107,7 +127,14 @@ const NewItems = () => {
                           </Link>
                         </div>
 
-                        <div className="de_countdown">5h 30m 32s</div>
+                        <div className="de_countdown">
+                          <Link to={`/expiryDate/${item.expiryDate || ""}`}>
+                            {item.expiryDate || "Expiry date"}
+                          </Link>
+                          <div className="countdown">
+                          {getCountdown(item.expiryDate)}
+                          </div>
+                        </div>
 
                         <div className="nft__item_wrap">
                           <div className="nft__item_extra">
