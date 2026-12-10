@@ -4,7 +4,7 @@ import { Link } from "react-router-dom";
 
 const NewItemCard = ({ item, isSlider = true }) => {
   const [timeLeft, setTimeLeft] = useState("");
-
+  
   useEffect(() => {
     if (!item.expiryDate) return;
 
@@ -42,7 +42,7 @@ const NewItemCard = ({ item, isSlider = true }) => {
         {item.expiryDate && <div className="de_countdown">{timeLeft}</div>}
 
         <div className="nft__item_wrap">
-          <Link to={`/item-details/${item.id}`}>
+          <Link to={`/item-details/${item.nftId}`}>
             <img
               src={item.nftImage}
               className="nft__item_preview"
@@ -53,7 +53,7 @@ const NewItemCard = ({ item, isSlider = true }) => {
         </div>
 
         <div className="nft__item_info">
-          <Link to={`/item-details/${item.id}`}>
+          <Link to={`/item-details/${item.nftId}`}>
             <h4>{item.title}</h4>
           </Link>
 
