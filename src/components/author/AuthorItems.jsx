@@ -1,30 +1,8 @@
 import { Link } from "react-router-dom";
 import AuthorImage from "../../images/author_thumbnail.jpg";
-import axios from "axios";
-import { useEffect, useState } from "react";
 import nftImage from "../../images/nftImage.jpg";
 
-const AUTHOR_ITEMS_URL =
-  "https://us-central1-nft-cloud-functions.cloudfunctions.net/authors?author=73855012";
-
-const AuthorItems = () => {
-  const [authorItems, setAuthorItems] = useState([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState("");
-
-  useEffect(() => {
-    async function getAuthorItems() {
-      try {
-        const response = await axios.get(AUTHOR_ITEMS_URL);
-        setAuthorItems(response.data.nftCollection || []);
-      } catch {
-        setError("Could not load author items");
-      } finally {
-        setLoading(false);
-      }
-    }
-    getAuthorItems();
-  }, []);
+const AuthorItems = ({items = [], loading, error}) => {
 
   return (
     <div className="row">
@@ -44,10 +22,10 @@ const AuthorItems = () => {
             </div>
           </div>
         ))
-      ) : authorItems.length === 0 ? (
+      ) : items.length === 0 ? (
         <p>No items were returned for this author.</p>
       ) : (
-        authorItems.map((item) => (
+        items.map((item) => (
           <div className="col-lg-3 col-md-6 col-sm-6 col-xs-12" key={item.id}>
             <div className="nft__item">
               <div className="author_list_pp">

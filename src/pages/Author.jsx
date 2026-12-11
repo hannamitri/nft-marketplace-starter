@@ -4,20 +4,22 @@ import AuthorBanner from "../images/author_banner.jpg";
 import AuthorItems from "../components/author/AuthorItems";
 import { Link } from "react-router-dom";
 import AuthorImage from "../images/author_thumbnail.jpg";
+import { useParams } from "react-router-dom";
 
 const AUTHOR_ITEMS_URL =
-  "https://us-central1-nft-cloud-functions.cloudfunctions.net/authors?author=73855012";
+  "https://us-central1-nft-cloud-functions.cloudfunctions.net/authors?author=${authorId}";
 
 const Author = () => {
   const [authorItems, setAuthorItems] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  const { authorId } = useParams();
 
   useEffect(() => {
     async function getAuthorItems() {
       try {
-        const response = await axios.get(AUTHOR_ITEMS_URL);
-        setAuthorItems(response.data.nftCollection || []);
+        const response = await axios.get("https://us-central1-nft-cloud-functions.cloudfunctions.net/authors", { params: { author: authorId } });
+        setAuthorItems(response.data.nftCollections || []);
       } catch {
         setError("Could not load author items");
       } finally {
@@ -25,7 +27,7 @@ const Author = () => {
       }
     }
     getAuthorItems();
-  }, []);
+  }, [authorId]);
 
   return (
     <div id="wrapper">
@@ -77,7 +79,11 @@ const Author = () => {
 
               <div className="col-md-12">
                 <div className="de_tab tab_simple">
-                  <AuthorItems />
+                  <AuthorItems
+                    items={authorItems}
+                    loading={loading}
+                    error={error}
+                  />
                 </div>
               </div>
             </div>
