@@ -2,6 +2,7 @@ import React, { useEffect, useState } from "react";
 import EthImage from "../images/ethereum.svg";
 import { Link, useParams } from "react-router-dom";
 import { getItemDetails } from "../services/api";
+import ItemDetailsSkeleton from "../components/ItemDetailsSkeleton";
 
 const ItemDetails = () => {
   const { itemId } = useParams();
@@ -12,6 +13,7 @@ const ItemDetails = () => {
   useEffect(() => {
     const fetchItemDetails = async () => {
       try {
+        await new Promise((resolve) => setTimeout(resolve, 1000));
         const response = await getItemDetails(itemId);
         setItem(response.data);
       } catch (err) {
@@ -29,7 +31,7 @@ const ItemDetails = () => {
   }, []);
 
   if (loading) {
-    return <div>Loading item details...</div>;
+    return <ItemDetailsSkeleton />;
   }
 
   if (error || !item) {
