@@ -16,9 +16,7 @@ const AuthorItems = () => {
     async function getAuthorItems() {
       try {
         const response = await axios.get(AUTHOR_ITEMS_URL);
-        console.log("Author response:", response.data);
-        console.log("Is it an array>", Array.isArray(response.data));
-        setAuthorItems(response.data);
+        setAuthorItems(response.data.nftCollection || []);
       } catch {
         setError("Could not load author items");
       } finally {
