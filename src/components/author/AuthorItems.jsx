@@ -60,6 +60,7 @@ const AuthorItems = () => {
                   <i className="fa fa-check"></i>
                 </Link>
               </div>
+              
               <div className="nft__item_wrap">
                 <Link to="/item-details">
                   <img
