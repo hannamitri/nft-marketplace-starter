@@ -53,6 +53,7 @@ const HotCollections = ({ data, setData, loading}) => {
     },
   ],
   };
+  console.log(data)
   
   return (
     <section id="section-collections" className="no-bottom">
@@ -74,7 +75,7 @@ const HotCollections = ({ data, setData, loading}) => {
                 <div className="hot-collections-slide" key={item.id}>
                   <div className="nft_coll">
                     <div className="nft_wrap">
-                      <Link to="/item-details">
+                      <Link to={`/item-details/${item.nftId}`}>
                         <img
                           src={item.nftImage}
                           className="lazy img-fluid"
@@ -83,7 +84,7 @@ const HotCollections = ({ data, setData, loading}) => {
                       </Link>
                     </div>
                     <div className="nft_coll_pp">
-                      <Link to="/author">
+                      <Link to={`/author/${item.authorId}`}>
                         <img
                           className="lazy pp-coll"
                           src={item.authorImage}
