@@ -11,7 +11,6 @@ const [visibleCount, setVisibleCount] = useState(8);
 const [filter, setFilter] = useState("");
 
 useEffect(() => {
-  let timer;
 
   async function fetchData() {
     try {
@@ -31,6 +30,8 @@ useEffect(() => {
     } catch (error) {
       console.error("Error fetching data:", error);
     }
+    
+    let timer;
 
     timer = setTimeout(() => {
       setLoading(false);
