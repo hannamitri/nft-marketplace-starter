@@ -54,7 +54,6 @@ const HotCollections = ({ data, setData, loading}) => {
   ],
   };
   
-  console.log(data)
   return (
     <section id="section-collections" className="no-bottom">
       <div className="container">
@@ -112,18 +111,21 @@ const HotCollections = ({ data, setData, loading}) => {
                     width="350px"
                     height="300px"
                     borderRadius="5px"
+                    backgroundColor="#333"
                   />
                   <Skeleton
                     skeleton-box
                     width="350px"
                     height="300px"
                     borderRadius="5px"
+                    backgroundColor="#333"
                   />
                   <Skeleton
                     skeleton-box
                     width="350px"
                     height="300px"
                     borderRadius="5px"
+                    backgroundColor="#333"
                   />
                 </div>
                 <div className="flex items-center justify-center"></div>
