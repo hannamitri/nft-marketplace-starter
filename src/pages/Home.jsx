@@ -8,27 +8,40 @@ import TopSellers from "../components/home/TopSellers";
 import axios from "axios";
 
 const Home = () => {
-  const [loading, setLoading] = useState(true);
+  const [hCLoading, setHCLoading] = useState(true);
+  const [nILoading, setNILoading] = useState(true);
   
-  const [data, setData] = useState([]);
+  const [hCData, setHCData] = useState([]);
+  const [nIData, setNIData] = useState([]);
 
   useEffect(() => {
     window.scrollTo(0, 0);
     
-    const fetchData = async () => {
+    const hotCollectionsFetch = async () => {
       try {
         const response = await axios.get("https://us-central1-nft-cloud-functions.cloudfunctions.net/hotCollections");
-        setData(response.data);
-        setLoading(false);
-        console.log(data);
+        setHCData(response.data);
+        setHCLoading(false);
       } catch (error) {
         console.error("Error fetching data:", error);
-        setLoading(false);
+        setHCLoading(false);
       }
     };
 
-    fetchData();
-  }, []);
+    hotCollectionsFetch();
+    const newItemsFetch = async () => {
+      try {
+        const response = await axios.get("https://us-central1-nft-cloud-functions.cloudfunctions.net/newItems")
+        setNIData(response.data);
+        setNILoading(false);
+      }
+      catch (error) {
+        console.error("Error fetching data:", error);
+        setNILoading(false);
+      }
+    }
+    newItemsFetch();
+  },[]);
 
   return (
     <div id="wrapper">
@@ -36,8 +49,8 @@ const Home = () => {
         <div id="top"></div>
         <Landing />
         <LandingIntro />
-        <HotCollections data={data} setData={setData} loading={loading} />
-        <NewItems />
+        <HotCollections data={hCData} loading={hCLoading} />
+        <NewItems data={nIData} loading = {nILoading}/>
         <TopSellers />
         <BrowseByCategory />
       </div>
