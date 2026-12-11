@@ -32,6 +32,10 @@ const Author = () => {
   setIsFollowing(prev => !prev); 
 };
 
+  useEffect(() => {
+
+  let timer;
+
   const fetchItems = async () => {
       
       window.scrollTo(0, 0);
@@ -63,12 +67,8 @@ const Author = () => {
       });
       setFollowers(followers);
     };
-
-  useEffect(() => {
-
-  let timer;
-
-  fetchItems();
+    
+    fetchItems();
 
   timer = setTimeout(() => {
     setLoading(false);
