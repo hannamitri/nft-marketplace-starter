@@ -70,7 +70,7 @@ const ItemDetails = () => {
                       <h6>Owner</h6>
                       <div className="item_author">
                         <div className="author_list_pp">
-                          <Link to="/author">
+                          <Link to={`/author/${item.ownerId}`}>
                             <img className="lazy" src={item.ownerImage} alt={item.ownerName} />
                             <i className="fa fa-check"></i>
                           </Link>
@@ -87,7 +87,7 @@ const ItemDetails = () => {
                       <h6>Creator</h6>
                       <div className="item_author">
                         <div className="author_list_pp">
-                          <Link to="/author">
+                          <Link to={`/author/${item.creatorId}`}>
                             <img className="lazy" src={item.creatorImage} alt={item.creatorName} />
                             <i className="fa fa-check"></i>
                           </Link>
