@@ -3,30 +3,11 @@ import React, { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import AuthorImage from "../../images/author_thumbnail.jpg";
 import nftImage from "../../images/nftImage.jpg";
-
 import "owl.carousel/dist/assets/owl.carousel.css";
 import "owl.carousel/dist/assets/owl.theme.default.css";
 import OwlCarousel from "react-owl-carousel";
 import Skeleton from "../UI/Skeleton";
-
-const getCountdown = (expiryDate) => {
-  const parsedExpiry = Number(expiryDate);
-  const expiryTime = Number.isFinite(parsedExpiry)
-    ? parsedExpiry < 1e12
-      ? parsedExpiry * 1000
-      : parsedExpiry
-    : Date.parse(expiryDate);
-  const remainingSeconds = Number.isFinite(expiryTime)
-    ? Math.max(0, Math.floor((expiryTime - Date.now()) / 1000))
-    : 0;
-  const hours = Math.floor(remainingSeconds / 3600);
-  const minutes = Math.floor((remainingSeconds % 3600) / 60);
-  const seconds = remainingSeconds % 60;
-
-  return [hours, minutes, seconds]
-    .map((value) => value.toString().padStart(2, "0"))
-    .join(":");
-};
+import Countdown from "../UI/Countdown";
 
 const NewItems = () => {
   const [collections, setNewItems] = useState([]);
@@ -50,7 +31,7 @@ const NewItems = () => {
         console.error("Error fetching new items:", error);
       } finally {
         if (mountedRef.current) {
-          setIsLoading(false);
+           setIsLoading(false);
         }
       }
     };
@@ -108,7 +89,29 @@ const NewItems = () => {
                 <div className="item" key={item.id || index}>
                   <div className="nft__item">
                     {isLoading ? (
-                      <Skeleton width="100%" height="200px" />
+                      <>
+                        <div className="author_list_pp">
+                          <Skeleton
+                            width="50px"
+                            height="50px"
+                            borderRadius="50%"
+                          />
+                        </div>
+
+                        <div className="nft__item_wrap">
+                          <Skeleton width="100%" height="75%" />
+                        </div>
+                        <div className="nft__item_info">
+                          <Skeleton width="60%" height="20px" />
+                          <div className="nft__item_price">
+                            <Skeleton width="50%" height="20px" />
+                          </div>
+                          <div className="nft__item_like">
+                            <i className="fa fa-heart"></i>
+                            <Skeleton width="20px" height="20px" />
+                          </div>
+                        </div>
+                      </>
                     ) : (
                       <>
                         <div className="author_list_pp">
@@ -127,14 +130,11 @@ const NewItems = () => {
                           </Link>
                         </div>
 
-                        <div className="de_countdown">
-                          <Link to={`/expiryDate/${item.expiryDate || ""}`}>
-                            {item.expiryDate || "Expiry date"}
-                          </Link>
-                          <div className="countdown">
-                          {getCountdown(item.expiryDate)}
+                        {item.expiryDate && (
+                          <div className="de_countdown">
+                            <Countdown expiryDate={item.expiryDate} />
                           </div>
-                        </div>
+                        )}
 
                         <div className="nft__item_wrap">
                           <div className="nft__item_extra">
@@ -190,4 +190,4 @@ const NewItems = () => {
 
 export default NewItems;
 
-//col-lg-3 col-md-6 col-sm-6 col-xs-12
+
