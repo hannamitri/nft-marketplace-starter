@@ -8,56 +8,42 @@ import TopSellers from "../components/home/TopSellers";
 import axios from "axios";
 
 const Home = () => {
+
   const [hCLoading, setHCLoading] = useState(true);
   const [nILoading, setNILoading] = useState(true);
-  const [tSLoading, setTSLoading] = useState(true)
-  
+  const [tSLoading, setTSLoading] = useState(true);
+
   const [hCData, setHCData] = useState([]);
   const [nIData, setNIData] = useState([]);
-  const [tSData, setTSData] = useState([])
+  const [tSData, setTSData] = useState([]);
 
   useEffect(() => {
     window.scrollTo(0, 0);
+    const controller = new AbortController()
+    const apiBase = "https://us-central1-nft-cloud-functions.cloudfunctions.net"
+
+    const fetchSection = async (endpoint, setData,setLoading) => {
+      try {
+        const response = await axios.get(`${apiBase}/${endpoint}`, {
+          signal: controller.signal,
+        })
+        
+        if (!controller.signal.aborted) {
+          setData(response.data)
+        }
+      } finally {
+        if (!controller.signal.aborted) {
+          setLoading(false)
+        }
+      }
+    }
+     
+    fetchSection("hotCollctions", setHCData, setHCLoading)
+    fetchSection("hotCollctions", setNIData, setNILoading)
+    fetchSection("hotCollctions", setTSData, setTSLoading)
     
-    const hotCollectionsFetch = async () => {
-      try {
-        const response = await axios.get("https://us-central1-nft-cloud-functions.cloudfunctions.net/hotCollections");
-        setHCData(response.data);
-        setHCLoading(false);
-      } catch (error) {
-        console.error("Error fetching data:", error);
-        setHCLoading(false);
-      }
-    };
-
-    hotCollectionsFetch();
-    const newItemsFetch = async () => {
-      try {
-        const response = await axios.get("https://us-central1-nft-cloud-functions.cloudfunctions.net/newItems")
-        setNIData(response.data);
-        setNILoading(false);
-      }
-      catch (error) {
-        console.error("Error fetching data:", error);
-        setNILoading(false);
-      }
-    }
-    newItemsFetch();
-
-    const topSellersFetch = async () => {
-      try {
-        const response = await axios.get("https://us-central1-nft-cloud-functions.cloudfunctions.net/topSellers");
-        setTSData(response.data);
-        setTSLoading(false);
-      } catch (error) {
-        console.error("Error fetching data:", error);
-        setTSLoading(false);
-      }
-    }
-    topSellersFetch()
+    return () => controller.abort()
   },[]);
-
-  console.log(tSData)
   return (
     <div id="wrapper">
       <div className="no-bottom no-top" id="content">
