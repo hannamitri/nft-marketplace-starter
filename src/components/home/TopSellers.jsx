@@ -1,8 +1,34 @@
+import axios from "axios";
 import React from "react";
 import { Link } from "react-router-dom";
 import AuthorImage from "../../images/author_thumbnail.jpg";
 
 const TopSellers = () => {
+
+    useEffect(() => {
+    mountedRef.current = true;
+
+    const fetchData = async () => {
+      try {
+        const response = await axios.get(
+          "https://us-central1-nft-cloud-functions.cloudfunctions.net/topSellers",
+        );
+
+        if (mountedRef.current) {
+          setNewItems(response.data);
+        }
+      } catch (error) {
+        console.error("Error fetching new items:", error);
+      } finally {
+        if (mountedRef.current) {
+           setIsLoading(false);
+        }
+      }
+    };
+
+    fetchData();
+
+
   return (
     <section id="section-popular" className="pb-5">
       <div className="container">
