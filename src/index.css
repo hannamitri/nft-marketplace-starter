@@ -10,3 +10,35 @@
 @import "./css/styles/style.css";
 @import "./css/colors/scheme-01.css";
 @import "./css/styles/coloring.css";
+
+#section-collections .slick-prev,
+#section-collections .slick-next {
+  z-index: 1;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+#section-collections .slick-prev {
+  left: 8px;
+}
+
+#section-collections .slick-next {
+  right: 8px;
+}
+
+#section-collections .slick-prev::before,
+#section-collections .slick-next::before {
+  color: #222;
+  font-size: 20px;
+  opacity: 1;
+}
+
+#section-collections .slick-prev:hover,
+#section-collections .slick-prev:focus,
+#section-collections .slick-next:hover,
+#section-collections .slick-next:focus {
+  background: #fff;
+}
