@@ -31,6 +31,14 @@ const Home = () => {
         if (!controller.signal.aborted) {
           setData(response.data)
         }
+        } catch (error) {
+  if (!controller.signal.aborted) {
+    console.error(
+      `Home request failed for ${endpoint}:`,
+      error.config?.url,
+      error,
+    );
+  }
       } finally {
         if (!controller.signal.aborted) {
           setLoading(false)
@@ -38,9 +46,9 @@ const Home = () => {
       }
     }
      
-    fetchSection("hotCollctions", setHCData, setHCLoading)
-    fetchSection("hotCollctions", setNIData, setNILoading)
-    fetchSection("hotCollctions", setTSData, setTSLoading)
+    fetchSection("hotCollections", setHCData, setHCLoading)
+    fetchSection("hotCollections", setNIData, setNILoading)
+    fetchSection("hotCollections", setTSData, setTSLoading)
     
     return () => controller.abort()
   },[]);
