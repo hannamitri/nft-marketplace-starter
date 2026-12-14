@@ -10,9 +10,9 @@ const HotCollections = () => {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
-  const skeletonCount = 3;
+  const skeletonCount = 4;
   const slideCount = loading ? skeletonCount : collections.length;
-  const slidesToShow = Math.max(1, Math.min(3, slideCount));
+  const slidesToShow = Math.max(1, Math.min(4, slideCount));
   const sliderSettings = {
     dots: !loading,
     arrows: !loading,
@@ -22,15 +22,21 @@ const HotCollections = () => {
     slidesToScroll: 1,
     responsive: [
       {
-        breakpoint: 992,
+        breakpoint: 1024,
         settings: {
-          slidesToShow: Math.min(2, slidesToShow),
+          slidesToShow: Math.min(3, slideCount),
         },
       },
       {
-        breakpoint: 576,
+        breakpoint: 767,
         settings: {
-          slidesToShow: 1,
+          slidesToShow: Math.min(2, slideCount),
+        },
+      },
+      {
+        breakpoint: 480,
+        settings: {
+          slidesToShow: Math.min(1, slideCount),
         },
       },
     ],

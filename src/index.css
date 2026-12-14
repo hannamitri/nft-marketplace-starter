@@ -11,6 +11,10 @@
 @import "./css/colors/scheme-01.css";
 @import "./css/styles/coloring.css";
 
+#section-collections .slick-list {
+  overflow: hidden;
+}
+
 #section-collections .slick-prev,
 #section-collections .slick-next {
   z-index: 1;
