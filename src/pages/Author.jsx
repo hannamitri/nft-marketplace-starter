@@ -11,7 +11,7 @@ const Author = () => {
   const [loading, setLoading] = useState(true)
   const [followers, setFollowers] = useState([])
   const [following, setFollowing] = useState(false)
-   const { id: authorId } = useParams()
+  const { id: authorId } = useParams()
   const url =
     `https://us-central1-nft-cloud-functions.cloudfunctions.net/authors?author=${authorId}`
     
