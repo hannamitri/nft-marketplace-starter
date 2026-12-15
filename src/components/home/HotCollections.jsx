@@ -97,7 +97,21 @@ return (
             </div>
           ))}
         </div>
+ <button
+            className="carousel__arrow carousel__arrow--left"
+            onClick={() => instanceRef.current?.prev()}
+            aria-label="Previous collection"
+          >
+            &#10094;
+          </button>
 
+          <button
+            className="carousel__arrow carousel__arrow--right"
+            onClick={() => instanceRef.current?.next()}
+            aria-label="Next collection"
+          >
+            &#10095;
+          </button>
         
       </div>
     </div>
