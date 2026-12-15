@@ -45,7 +45,9 @@ const HotCollections = () => {
   },
 });
     
-    
+    useEffect(() => {
+  instanceRef.current?.update();
+}, [collections, instanceRef]);
 
 return (
   <section id="section-collections" className="no-bottom">
@@ -95,6 +97,8 @@ return (
             </div>
           ))}
         </div>
+
+        
       </div>
     </div>
   </section>
