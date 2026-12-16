@@ -6,12 +6,23 @@ import nftImage from "../../images/nftImage.jpg";
 import { useKeenSlider } from "keen-slider/react";
 import "keen-slider/keen-slider.min.css";
 
+
 const HotCollections = () => {
   const [collections, setCollections] = useState([]);
+  const [loading, setLoading] = useState(true);
+
   async function fetchCollections() {
+    try {
+      setLoading(true);
+    
     const response = await axios.get("https://us-central1-nft-cloud-functions.cloudfunctions.net/hotCollections");
     setCollections(response.data);
   }
+  catch (error) {
+      }  finally {
+        setLoading(false);
+      }
+    }
 
    useEffect(() => {
     fetchCollections();
@@ -49,6 +60,7 @@ const HotCollections = () => {
   instanceRef.current?.update();
 }, [collections, instanceRef]);
 
+console.log("Skeleton is rendering");
 return (
   <section id="section-collections" className="no-bottom">
     <div className="container">
@@ -59,7 +71,7 @@ return (
             <div className="small-border bg-color-2"></div>
           </div>
         </div>
-
+<div className="carousel__container">
         <div ref={sliderRef} className="keen-slider">
           {(collections ?? []).map((collection) => (
             <div
@@ -112,6 +124,7 @@ return (
           >
             &#10095;
           </button>
+          </div>
         
       </div>
     </div>

@@ -18,7 +18,7 @@
 
 .carousel__arrow {
   position: absolute;
-  top: 65%;
+  top: 50%;
   transform: translateY(-50%);
   width: 40px;
   height: 40px;
@@ -32,15 +32,32 @@
 }
 
 .carousel__arrow--left {
-  left: 215px;
-  bottom: 
+  left: 0;
 }
 
 .carousel__arrow--right {
-  right: 200px;
+  right: 0;
 }
 
 .carousel__arrow:hover {
   background-color: #8364e2;
   color: white;
+}
+
+.nft_wrap .skeleton-box {
+  width: 100%;
+  min-height: 250px;
+  border-radius: 10px;
+}
+
+.nft_coll_pp .skeleton-box {
+  margin: 0 auto;
+}
+
+.nft_coll_info .skeleton-box {
+  margin: 10px auto;
+}
+
+.nft_coll_info .skeleton-box:last-child {
+  margin-bottom: 15px;
 }
