@@ -10,3 +10,37 @@
 @import "./css/styles/style.css";
 @import "./css/colors/scheme-01.css";
 @import "./css/styles/coloring.css";
+
+.carousel__container {
+  position: relative;
+  width: 100%;
+}
+
+.carousel__arrow {
+  position: absolute;
+  top: 65%;
+  transform: translateY(-50%);
+  width: 40px;
+  height: 40px;
+  border: 1px solid #ddd;
+  border-radius: 50%;
+  background-color: white;
+  color: #8364e2;
+  font-size: 18px;
+  cursor: pointer;
+  z-index: 10;
+}
+
+.carousel__arrow--left {
+  left: 215px;
+  bottom: 
+}
+
+.carousel__arrow--right {
+  right: 200px;
+}
+
+.carousel__arrow:hover {
+  background-color: #8364e2;
+  color: white;
+}
