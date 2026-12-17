@@ -62,7 +62,6 @@ const HotCollections = () => {
   instanceRef.current?.update();
 }, [collections, instanceRef]);
 
-console.log("Skeleton is rendering");
 
 return (
   <section id="section-collections" className="no-bottom">
