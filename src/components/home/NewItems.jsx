@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import AuthorImage from "../../images/author_thumbnail.jpg";
 import nftImage from "../../images/nftImage.jpg";
 import axios from "axios";
+import Countdown from "../UI/countdown.jsx";
 
 const NewItems = () => {
 const [items, setItems] = useState([]);
@@ -53,7 +54,9 @@ const [items, setItems] = useState([]);
                     <i className="fa fa-check"></i>
                   </Link>
                 </div>
-                <div className="de_countdown"> {item.expiryDate}</div>
+             <div className="de_countdown">
+  <Countdown expiryDate={item.expiryDate} />
+</div>
 
                 <div className="nft__item_wrap">
                   <div className="nft__item_extra">
