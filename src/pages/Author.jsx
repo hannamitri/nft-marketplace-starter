@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import AuthorBanner from "../images/author_banner.jpg";
 import AuthorItems from "../components/author/AuthorItems";
-import { Link, useParams } from "react-router-dom";
+import { useParams } from "react-router-dom";
 import AuthorImage from "../images/author_thumbnail.jpg";
 import axios from "axios";
 import Skeleton from "react-loading-skeleton";
@@ -13,8 +13,11 @@ const Author = () => {
   const [items, setItems] = useState([]);
   const [loading, setLoading] = useState(Boolean(authorId));
   const [error, setError] = useState("");
+  const [isFollowing, setIsFollowing] = useState(false);
 
   useEffect(() => {
+    setIsFollowing(false);
+
     if (!authorId) {
       setAuthor(null);
       setError("");
@@ -168,9 +171,16 @@ const Author = () => {
                         <div className="profile_follower">
                           {author.followers} followers
                         </div>
-                        <Link to="#" className="btn-main">
-                          Follow
-                        </Link>
+                        <button
+                          type="button"
+                          className="btn-main"
+                          aria-pressed={isFollowing}
+                          onClick={() =>
+                            setIsFollowing((following) => !following)
+                          }
+                        >
+                          {isFollowing ? "Unfollow" : "Follow"}
+                        </button>
                       </div>
                     </div>
                   )}
