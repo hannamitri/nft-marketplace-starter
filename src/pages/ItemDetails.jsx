@@ -4,6 +4,8 @@ import { Link, useParams } from "react-router-dom";
 import AuthorImage from "../images/author_thumbnail.jpg";
 import nftImage from "../images/nftImage.jpg";
 import axios from "axios";
+import Skeleton from "react-loading-skeleton";
+import "react-loading-skeleton/dist/skeleton.css";
 
 const ItemDetails = () => {
   const { nftId } = useParams();
@@ -61,9 +63,43 @@ return (
 <section aria-label="section" className="mt90 sm-mt-0">
 <div className="container">
 {loading && (
-<p className="text-center" role="status">
-Loading NFT details...
-</p>
+<>
+  <p className="visually-hidden" role="status">
+    Loading NFT details...
+  </p>
+  <div className="row" aria-hidden="true">
+    <div className="col-md-6 text-center">
+      <Skeleton width="100%" height={400} duration={1.5} />
+    </div>
+    <div className="col-md-6">
+      <div className="item_info">
+        <Skeleton width="75%" height={36} duration={1.5} />
+        <div className="item_info_counts">
+          <Skeleton width={60} height={18} duration={1.5} />
+          <Skeleton width={60} height={18} duration={1.5} />
+        </div>
+        <Skeleton count={3} duration={1.5} />
+        <div className="d-flex flex-row">
+          <div className="mr40">
+            <Skeleton width={90} height={18} duration={1.5} />
+            <Skeleton circle width={50} height={50} duration={1.5} />
+            <Skeleton width={110} height={18} duration={1.5} />
+          </div>
+        </div>
+        <div className="de_tab tab_simple">
+          <div className="de_tab_content">
+            <Skeleton width={90} height={18} duration={1.5} />
+            <Skeleton circle width={50} height={50} duration={1.5} />
+            <Skeleton width={110} height={18} duration={1.5} />
+            <div className="spacer-40"></div>
+            <Skeleton width={70} height={18} duration={1.5} />
+            <Skeleton width={100} height={24} duration={1.5} />
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</>
 )}
 {error && (
 <p className="text-center" role="alert">
@@ -87,7 +123,9 @@ details.
 </div>
 <div className="col-md-6">
   <div className="item_info">
-    <h2>{item.title}</h2>
+    <h2>
+      {item.title} #{item.tag}
+    </h2>
 
     <div className="item_info_counts">
       <div className="item_info_views">
