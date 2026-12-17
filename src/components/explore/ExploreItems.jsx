@@ -8,6 +8,7 @@ import "react-loading-skeleton/dist/skeleton.css";
 const ExploreItems = ({ items = [], loading = false }) => {
   const [visibleCount, setVisibleCount] = useState(8);
   const [now, setNow] = useState(Date.now());
+  const [sortOrder, setSortOrder] = useState("");
 
   useEffect(() => {
     const timer = setInterval(() => setNow(Date.now()), 1000);
@@ -38,6 +39,25 @@ const ExploreItems = ({ items = [], loading = false }) => {
 
     return `${days}d ${pad(hours)}:${pad(minutes)}:${pad(seconds)}`;
   };
+
+  const sortedItems =
+    sortOrder === ""
+      ? items
+      : [...items].sort((first, second) => {
+          const field = sortOrder.startsWith("price") ? "price" : "likes";
+          const firstValue = Number(first[field]);
+          const secondValue = Number(second[field]);
+
+          if (!Number.isFinite(firstValue) || !Number.isFinite(secondValue)) {
+            if (Number.isFinite(firstValue)) return -1;
+            if (Number.isFinite(secondValue)) return 1;
+            return 0;
+          }
+
+          return sortOrder.endsWith("low_to_high")
+            ? firstValue - secondValue
+            : secondValue - firstValue;
+        });
 
   if (loading) {
     return (
@@ -87,14 +107,22 @@ const ExploreItems = ({ items = [], loading = false }) => {
   return (
     <>
       <div className="col-12 mb-3">
-        <select id="filter-items" defaultValue="">
+        <select
+          id="filter-items"
+          aria-label="Sort explore items"
+          value={sortOrder}
+          onChange={(event) => {
+            setSortOrder(event.target.value);
+            setVisibleCount(8);
+          }}
+        >
           <option value="">Default</option>
           <option value="price_low_to_high">Price, Low to High</option>
           <option value="price_high_to_low">Price, High to Low</option>
           <option value="likes_high_to_low">Most liked</option>
         </select>
       </div>
-      {items.slice(0, visibleCount).map((item) => (
+      {sortedItems.slice(0, visibleCount).map((item) => (
         <div
           key={item.id}
           className="explore-card col-12 col-sm-6 col-lg-3"
@@ -157,7 +185,7 @@ const ExploreItems = ({ items = [], loading = false }) => {
           </div>
         </div>
       ))}
-      {visibleCount < items.length && (
+      {visibleCount < sortedItems.length && (
         <div className="col-md-12 text-center">
           <button
             type="button"
