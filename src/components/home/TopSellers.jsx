@@ -2,6 +2,8 @@ import React, { useState, useEffect } from "react";
 import axios from "axios";
 import { Link } from "react-router-dom";
 import AuthorImage from "../../images/author_thumbnail.jpg";
+import TopSellersSkeleton from "../UI/TopSellersSkeleton";
+
 
 const TopSellers = () => {
 const [sellers, setSellers] = useState([]);
@@ -37,7 +39,11 @@ const [sellers, setSellers] = useState([]);
           </div>
           <div className="col-md-12">
             <ol className="author_list">
-           {sellers.map((seller, index) => (
+  {loading
+    ? new Array(12).fill(0).map((_, index) => (
+        <TopSellersSkeleton key={index} />
+      ))
+    : sellers.map((seller, index) => (
                 <li key={index}>
                   <div className="author_list_pp">
                      <Link to={`/author/${seller.authorId}`}>
