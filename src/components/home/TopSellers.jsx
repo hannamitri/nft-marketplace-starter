@@ -44,7 +44,7 @@ const TopSellers = () => {
               {topSellers.map((seller) => (
                 <li key={seller.id}>
                   <div className="author_list_pp">
-                    <Link to="/author/${item.authorId}">
+                    <Link to={`/author/${seller.authorId}`}>
                       <img
                         className="lazy pp-author"
                         src={seller.authorImage}

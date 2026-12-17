@@ -23,6 +23,8 @@ const Author = () => {
           "https://us-central1-nft-cloud-functions.cloudfunctions.net/authors",
           { params: { author: authorId } },
         );
+        console.log("Author ID:", authorId);
+        console.log("API response:", data);
 
         setAuthor(data.author ?? data);
         setAuthorItems(data.nftCollections || []);
