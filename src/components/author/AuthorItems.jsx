@@ -4,6 +4,7 @@ import nftImage from "../../images/nftImage.jpg";
 
 const AuthorItems = ({items = [], loading, error}) => {
 
+  
   return (
     <div className="row">
       {error ? (

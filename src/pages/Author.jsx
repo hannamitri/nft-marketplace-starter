@@ -6,20 +6,26 @@ import { Link } from "react-router-dom";
 import AuthorImage from "../images/author_thumbnail.jpg";
 import { useParams } from "react-router-dom";
 
-const AUTHOR_ITEMS_URL =
-  "https://us-central1-nft-cloud-functions.cloudfunctions.net/authors?author=${authorId}";
-
 const Author = () => {
   const [authorItems, setAuthorItems] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const { authorId } = useParams();
+  const [author, setAuthor] = useState(null);
 
   useEffect(() => {
     async function getAuthorItems() {
+      setLoading(true);
+      setError("");
+
       try {
-        const response = await axios.get("https://us-central1-nft-cloud-functions.cloudfunctions.net/authors", { params: { author: authorId } });
-        setAuthorItems(response.data.nftCollections || []);
+        const { data } = await axios.get(
+          "https://us-central1-nft-cloud-functions.cloudfunctions.net/authors",
+          { params: { author: authorId } },
+        );
+
+        setAuthor(data.author ?? data);
+        setAuthorItems(data.nftCollections || []);
       } catch {
         setError("Could not load author items");
       } finally {
@@ -49,21 +55,24 @@ const Author = () => {
                 <div className="d_profile de-flex">
                   <div className="de-flex-col">
                     <div className="profile_avatar">
-                      <img src={AuthorImage} alt="" />
+                      <img src={author?.authorImage || AuthorImage} alt={author?.authorName || "Author"} />
 
                       <i className="fa fa-check"></i>
-                      <div className="profile_name">
-                        <h4>
-                          Monica Lucas
-                          <span className="profile_username">@monicaaaa</span>
-                          <span id="wallet" className="profile_wallet">
-                            UDHUHWudhwd78wdt7edb32uidbwyuidhg7wUHIFUHWewiqdj87dy7
-                          </span>
-                          <button id="btn_copy" title="Copy Text">
-                            Copy
-                          </button>
-                        </h4>
-                      </div>
+
+                      {author && (
+                        <div className="profile_name">
+                          <h4>
+                            {author.authorName}
+                            <span className="profile_username">@{author.tag}</span>
+                            <span id="wallet" className="profile_wallet">
+                              {author.address}
+                            </span>
+                            <button id="btn_copy" title="Copy Text">
+                              Copy
+                            </button>
+                          </h4>
+                        </div>
+                      )}
                     </div>
                   </div>
                   <div className="profile_follow de-flex">
