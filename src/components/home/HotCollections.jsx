@@ -62,7 +62,6 @@ const HotCollections = () => {
   instanceRef.current?.update();
 }, [collections, instanceRef]);
 
-console.log("Skeleton is rendering");
 
 return (
   <section id="section-collections" className="no-bottom">
@@ -89,7 +88,7 @@ return (
               key={collection.id}>
               <div className="nft_coll">
                 <div className="nft_wrap">
-                  <Link to="/item-details">
+                  <Link to={`/item-details/${collection.id}`}>
                     <img
                       src={collection.nftImage}
                       className="lazy img-fluid"

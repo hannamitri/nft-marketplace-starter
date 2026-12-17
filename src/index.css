@@ -11,6 +11,8 @@
 @import "./css/colors/scheme-01.css";
 @import "./css/styles/coloring.css";
 
+/* HOT COLLECTIONS CAROUSEL */
+
 .carousel__container {
   position: relative;
   width: 100%;
@@ -44,6 +46,8 @@
   color: white;
 }
 
+/* HOT COLLECTIONS SKELETON */
+
 .nft_wrap .skeleton-box {
   width: 100%;
   min-height: 250px;
@@ -60,4 +64,43 @@
 
 .nft_coll_info .skeleton-box:last-child {
   margin-bottom: 15px;
+}
+
+/* NEW ITEMS CAROUSEL */
+
+#section-items .keen-slider__slide {
+  display: flex;
+}
+
+#section-items .nft__item {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+#section-items .nft__item_wrap {
+  flex: 1;
+}
+
+/* NEW ITEMS SKELETON */
+
+.countdown__skeleton {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+}
+
+#section-items .nft__item_info .skeleton-box {
+  margin-bottom: 12px;
+}
+
+.skeleton__bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+#section-items .carousel__arrow:disabled {
+  opacity: 0.4;
+  cursor: default;
 }
