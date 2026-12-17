@@ -1,14 +1,14 @@
 import React, { useEffect, useRef, useState } from "react";
 import AuthorBanner from "../images/author_banner.jpg";
 import AuthorItems from "../components/author/AuthorItems";
-import { Link, useParams } from "react-router-dom";
+import { useParams } from "react-router-dom";
 import AuthorImage from "../images/author_thumbnail.jpg";
 import axios from "axios";
 
 const Author = () => {
   const { id } = useParams();
   const [author, setAuthor] = useState(null);
-  const [authorImage, setAuthorImage] = useState(null);
+  const [isFollowing, setIsFollowing] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
   const [collections, setCollections] = useState([]);
   const mountedRef = useRef(false);
@@ -18,13 +18,13 @@ const Author = () => {
 
     const fetchAuthorData = async () => {
       try {
-        const url = id
-          ? `https://us-central1-nft-cloud-functions.cloudfunctions.net/authors?author=${id}`
-          : "https://us-central1-nft-cloud-functions.cloudfunctions.net/authors?author=73855012";
+        const authorId = id || "73855012";
+        const url = `https://us-central1-nft-cloud-functions.cloudfunctions.net/authors?author=${authorId}`;
         const response = await axios.get(url);
 
         if (mountedRef.current) {
-          setAuthor(response.data.author);
+          setAuthor(response.data);
+          setCollections(response.data.collections || []);
         }
       } catch (error) {
         console.error("Error fetching author data:", error);
@@ -71,14 +71,12 @@ const Author = () => {
                             src={author?.authorImage || AuthorImage}
                             alt={author?.authorName}
                           />
-                         
-
                           <i className="fa fa-check"></i>
                           <div className="profile_name">
                             <h4>
                               {author?.authorName}
                               <span className="profile_username">
-                                @{author?.authorTag}
+                                @{author?.tag}
                               </span>
                               <span id="wallet" className="profile_wallet">
                                 {author?.address ||
@@ -93,10 +91,16 @@ const Author = () => {
                       </div>
                       <div className="profile_follow de-flex">
                         <div className="de-flex-col">
-                          <div className="profile_follower">{author?.followerCount || 0} followers  </div>
-                          <Link to="#" className="btn-main">
-                            Follow
-                          </Link>
+                          <div className="profile_follower">
+                            {(author?.followers || 0) +
+                              (isFollowing ? 1 : 0)}{" "}
+                          </div>
+                          <button
+                            className="btn-main"
+                            onClick={() => setIsFollowing(!isFollowing)}
+                          >
+                            {isFollowing ? "Unfollow" : "Follow"}
+                          </button>
                         </div>
                       </div>
                     </div>

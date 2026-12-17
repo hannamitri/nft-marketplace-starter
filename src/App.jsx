@@ -7,6 +7,7 @@ import Author from "./pages/Author";
 import ItemDetails from "./pages/ItemDetails";
 import Nav from "./components/Nav";
 import Footer from "./components/Footer";
+import AuthorItems from "./components/author/AuthorItems";
 
 function App() {
   return (
@@ -17,6 +18,7 @@ function App() {
         <Route path="/explore" element={<Explore />} />
         <Route path="/author/:authorId" element={<Author />} />
         <Route path="/item-details/:nftId" element={<ItemDetails />} />
+        <Route path="/item-details/:nftId/:nftImage" element={<AuthorItems />} />
       </Routes>
       <Footer />
     </Router>
