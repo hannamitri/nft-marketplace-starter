@@ -3,13 +3,13 @@ import React from "react";
 import { Link } from "react-router-dom";
 import AuthorImage from "../../images/author_thumbnail.jpg";
 
-const AuthorItems = ({ author, id }) => {
+const AuthorItems = ({ authorId, author }) => {
   const [items, setItems] = React.useState([]);
 
   React.useEffect(() => {
     const fetchItems = async () => {
       try {
-        const authorId = id || "73855012";
+        const authorId = authorId || "73855012";
         const url = `https://us-central1-nft-cloud-functions.cloudfunctions.net/authors?author=${authorId}`;
         const response = await axios.get(url);
         const authorItems = Array.isArray(response.data)
@@ -23,7 +23,7 @@ const AuthorItems = ({ author, id }) => {
     };
 
     fetchItems();
-  }, [id]);
+  }, [authorId]);
 
   return (
     <div className="de_tab_content">
@@ -34,7 +34,11 @@ const AuthorItems = ({ author, id }) => {
               <div className="nft__item">
                 <div className="author_list_pp">
                   <Link to="">
-                    <img className="lazy" src={author?.authorImage || AuthorImage} alt="" />
+                    <img
+                      className="lazy"
+                      src={author?.authorImage || AuthorImage}
+                      alt=""
+                    />
                     <i className="fa fa-check"></i>
                   </Link>
                 </div>

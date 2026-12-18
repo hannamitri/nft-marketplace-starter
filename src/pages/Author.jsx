@@ -6,7 +6,7 @@ import AuthorImage from "../images/author_thumbnail.jpg";
 import axios from "axios";
 
 const Author = () => {
-  const { id } = useParams();
+  const { authorId } = useParams();
   const [author, setAuthor] = useState(null);
   const [isFollowing, setIsFollowing] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
@@ -18,7 +18,7 @@ const Author = () => {
 
     const fetchAuthorData = async () => {
       try {
-        const authorId = id || "73855012";
+        const authorId = authorId || "73855012";
         const url = `https://us-central1-nft-cloud-functions.cloudfunctions.net/authors?author=${authorId}`;
         const response = await axios.get(url);
 
@@ -40,7 +40,7 @@ const Author = () => {
     return () => {
       mountedRef.current = false;
     };
-  }, [id]);
+  }, [authorId]);
 
   return (
     <div id="wrapper">
