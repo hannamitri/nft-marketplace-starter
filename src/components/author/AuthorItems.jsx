@@ -2,7 +2,12 @@ import { Link } from "react-router-dom";
 import AuthorImage from "../../images/author_thumbnail.jpg";
 import nftImage from "../../images/nftImage.jpg";
 
-const AuthorItems = ({items = [], loading, error}) => {
+const AuthorItems = ({
+  items = [],
+  loading, 
+  error, 
+  authorImage,
+}) => {
 
   
   return (
@@ -33,7 +38,7 @@ const AuthorItems = ({items = [], loading, error}) => {
                 <Link to="">
                   <img
                     className="lazy"
-                    src={item.authorImage || AuthorImage}
+                    src={authorImage || item.authorImage || AuthorImage}
                     alt=""
                   />
                   <i className="fa fa-check"></i>

@@ -15,6 +15,9 @@ const Author = () => {
   const [followers, setFollowers] = useState(0);
   const [isFollowing, setIsFollowing] = useState(false);
 
+  const followerCount = 
+    (author?.followers ?? 0) + (isFollowing ? 1 : 0);
+
   useEffect(() => {
     async function getAuthorItems() {
       setLoading(true);
@@ -96,8 +99,8 @@ const Author = () => {
                   </div>
                   <div className="profile_follow de-flex">
                     <div className="de-flex-col">
-                      <div className="profile_follower">{followers} followers</div>
-                      <button className="btn-main" onClick={handleFollow}>
+                      <div className="profile_follower">{followerCount} followers</div>
+                      <button className="btn-main" onClick={() => setIsFollowing((previous) => !previous)}>
                         {isFollowing ? "Unfollow" : "Follow"}
                       </button>
                     </div>
@@ -111,6 +114,7 @@ const Author = () => {
                     items={authorItems}
                     loading={loading}
                     error={error}
+                    authorImage={author?.authorImage}
                   />
                 </div>
               </div>
