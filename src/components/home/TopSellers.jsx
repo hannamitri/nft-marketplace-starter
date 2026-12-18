@@ -1,8 +1,4 @@
-// make dynamic
-
-import React from "react";
 import { Link } from "react-router-dom";
-import AuthorImage from "../../images/author_thumbnail.jpg";
 import axios from "axios";
 import { useEffect, useState } from "react";
 
@@ -17,6 +13,7 @@ const TopSellers = () => {
         const response = await axios.get(
           "https://us-central1-nft-cloud-functions.cloudfunctions.net/topSellers",
         );
+        console.log(response.data);
         setTopSellers(response.data);
       } catch (error) {
         setError("Could not load top sellers");
@@ -54,7 +51,7 @@ const TopSellers = () => {
                     </Link>
                   </div>
                   <div className="author_list_info">
-                    <Link to="/author">{seller.authorName}</Link>
+                    <Link to={`/author/${seller.authorName}`}></Link>
                     <span>{seller.price} ETH</span>
                   </div>
                 </li>

@@ -27,7 +27,7 @@ const Author = () => {
         console.log("API response:", data);
 
         setAuthor(data.author ?? data);
-        setAuthorItems(data.nftCollections || []);
+        setAuthorItems(data.nftCollection || []);
       } catch {
         setError("Could not load author items");
       } finally {
