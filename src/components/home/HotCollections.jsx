@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import OwlCarousel from "react-owl-carousel";
+import Skeleton from "../UI/Skeleton";
 
 const HotCollections = () => {
   const [collections, setCollections] = useState([]);
@@ -14,7 +15,6 @@ const HotCollections = () => {
         );
         const data = await response.json();
         setCollections(data);
-        console.log(data); // Step 1 check: you should see 6 collections
       } catch (error) {
         console.error("Failed to load hot collections:", error);
       } finally {
@@ -45,13 +45,29 @@ const HotCollections = () => {
               <div className="small-border bg-color-2"></div>
             </div>
           </div>
-          {!loading && (
+          {loading ? (
+            new Array(4).fill(0).map((_, index) => (
+              <div className="col-lg-3 col-md-6 col-sm-6 col-xs-12" key={index}>
+                <div className="nft_coll">
+                  <div className="nft_wrap">
+                    <Skeleton width="100%" height="200px" />
+                  </div>
+                  <div className="nft_coll_pp">
+                    <Skeleton width="50px" height="50px" borderRadius="50%" />
+                    <i className="fa fa-check"></i>
+                  </div>
+                  <div className="nft_coll_info">
+                    <Skeleton width="100px" height="20px" />
+                    <br />
+                    <Skeleton width="60px" height="20px" />
+                  </div>
+                </div>
+              </div>
+            ))
+          ) : (
             <OwlCarousel className="owl-theme" {...sliderOptions}>
               {collections.map((collection) => (
-                <div
-                  className="col-lg-3 col-md-6 col-sm-6 col-xs-12"
-                  key={collection.id}
-                >
+                <div key={collection.id}>
                   <div className="nft_coll">
                     <div className="nft_wrap">
                       <Link to="/item-details">
