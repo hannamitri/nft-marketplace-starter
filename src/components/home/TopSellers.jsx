@@ -13,7 +13,7 @@ const TopSellers = () => {
         const response = await axios.get(
           "https://us-central1-nft-cloud-functions.cloudfunctions.net/topSellers",
         );
-        console.log(response.data);
+
         setTopSellers(response.data);
       } catch (error) {
         setError("Could not load top sellers");

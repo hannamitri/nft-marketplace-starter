@@ -1,8 +1,4 @@
-
-
 // Data is fetched from an api, carousel has been added using react-slick, skeleton loading states have been added for when data is being fetched, a countdown clock was created and implemented.
-
-
 
 import { Link } from "react-router-dom";
 import { useEffect, useState } from "react";
@@ -10,7 +6,6 @@ import { useRef } from "react";
 import axios from "axios";
 import Slider from "react-slick";
 import Countdown from "./Countdown";
-
 
 const NewItems = () => {
   const [newItems, setNewItems] = useState([]);
@@ -35,6 +30,8 @@ const NewItems = () => {
         const response = await axios.get(
           "https://us-central1-nft-cloud-functions.cloudfunctions.net/newItems",
         );
+        console.log(response.data);
+
         setNewItems(response.data);
       } catch (error) {
         setError("Could not load new items");
@@ -78,7 +75,7 @@ const NewItems = () => {
                       <div className="nft__item">
                         <div className="author_list_pp">
                           <Link
-                            to={`/author/${item.authorID}`}
+                            to={`/author/${item.authorId}`}
                             data-bs-toggle="tooltip"
                             data-bs-placement="top"
                             title="Creator: Monica Lucas"
@@ -91,7 +88,7 @@ const NewItems = () => {
                             <i className="fa fa-check"></i>
                           </Link>
                         </div>
-                          <Countdown expiryDate={item.expiryDate} />
+                        <Countdown expiryDate={item.expiryDate} />
 
                         <div className="nft__item_wrap">
                           <div className="nft__item_extra">
@@ -154,5 +151,3 @@ const NewItems = () => {
 };
 
 export default NewItems;
-
-
