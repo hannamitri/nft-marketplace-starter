@@ -12,6 +12,8 @@ const Author = () => {
   const [error, setError] = useState("");
   const { authorId } = useParams();
   const [author, setAuthor] = useState(null);
+  const [followers, setFollowers] = useState(0);
+  const [isFollowing, setIsFollowing] = useState(false);
 
   useEffect(() => {
     async function getAuthorItems() {
@@ -37,6 +39,16 @@ const Author = () => {
     getAuthorItems();
   }, [authorId]);
 
+  function handleFollow() {
+    if (isFollowing){
+      setFollowers((prev) => prev - 1);
+      setIsFollowing(false);
+    } else {
+      setFollowers((prev) => prev + 1);
+      setIsFollowing(true);
+    }
+  }
+
   return (
     <div id="wrapper">
       <div className="no-bottom no-top" id="content">
@@ -57,7 +69,10 @@ const Author = () => {
                 <div className="d_profile de-flex">
                   <div className="de-flex-col">
                     <div className="profile_avatar">
-                      <img src={author?.authorImage || AuthorImage} alt={author?.authorName || "Author"} />
+                      <img
+                        src={author?.authorImage || AuthorImage}
+                        alt={author?.authorName || "Author"}
+                      />
 
                       <i className="fa fa-check"></i>
 
@@ -65,7 +80,9 @@ const Author = () => {
                         <div className="profile_name">
                           <h4>
                             {author.authorName}
-                            <span className="profile_username">@{author.tag}</span>
+                            <span className="profile_username">
+                              @{author.tag}
+                            </span>
                             <span id="wallet" className="profile_wallet">
                               {author.address}
                             </span>
@@ -79,10 +96,10 @@ const Author = () => {
                   </div>
                   <div className="profile_follow de-flex">
                     <div className="de-flex-col">
-                      <div className="profile_follower">573 followers</div>
-                      <Link to="#" className="btn-main">
-                        Follow
-                      </Link>
+                      <div className="profile_follower">{followers} followers</div>
+                      <button className="btn-main" onClick={handleFollow}>
+                        {isFollowing ? "Unfollow" : "Follow"}
+                      </button>
                     </div>
                   </div>
                 </div>
