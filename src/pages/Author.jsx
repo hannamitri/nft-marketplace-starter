@@ -4,6 +4,7 @@ import AuthorItems from "../components/author/AuthorItems";
 import { useParams } from "react-router-dom";
 import AuthorImage from "../images/author_thumbnail.jpg";
 import axios from "axios";
+import Skeleton from "../components/UI/Skeleton";
 
 const Author = () => {
   const { authorId } = useParams();
@@ -18,8 +19,8 @@ const Author = () => {
 
     const fetchAuthorData = async () => {
       try {
-        const authorId = authorId || "73855012";
-        const url = `https://us-central1-nft-cloud-functions.cloudfunctions.net/authors?author=${authorId}`;
+        const selectedAuthorId = authorId || "73855012";
+        const url = `https://us-central1-nft-cloud-functions.cloudfunctions.net/authors?author=${selectedAuthorId}`;
         const response = await axios.get(url);
 
         if (mountedRef.current) {
@@ -67,14 +68,33 @@ const Author = () => {
                     <div className="d_profile de-flex">
                       <div className="de-flex-col">
                         <div className="profile_avatar">
-                          <img
-                            src={author?.authorImage || AuthorImage}
-                            alt={author?.authorName}
-                          />
-                          <i className="fa fa-check"></i>
-                          <div className="profile_name">
+                          {isLoading ? (
+                            <Skeleton
+                              width="150px"
+                              height="150px"
+                              borderRadius="50%"
+                            />
+                          ) : (
+                            <>
+                              <img
+                                src={author?.authorImage || AuthorImage}
+                                alt={author?.authorName}
+                              />
+                            </>
+                          )}
+                        </div>
+                        <div className="profile_name">
+                          {isLoading ? (
+                            <h4>
+                              <Skeleton width="200px" />
+                              <span className="profile_username">
+                                <Skeleton width="100px" />
+                              </span>
+                            </h4>
+                          ) : (
                             <h4>
                               {author?.authorName}
+                              <i className="fa fa-check"></i>
                               <span className="profile_username">
                                 @{author?.tag}
                               </span>
@@ -86,21 +106,21 @@ const Author = () => {
                                 Copy
                               </button>
                             </h4>
-                          </div>
+                          )}
                         </div>
-                      </div>
-                      <div className="profile_follow de-flex">
-                        <div className="de-flex-col">
-                          <div className="profile_follower">
-                            {(author?.followers || 0) +
-                              (isFollowing ? 1 : 0)}{" "}
+                        <div className="profile_follow de-flex">
+                          <div className="de-flex-col">
+                            <div className="profile_follower">
+                              {(author?.followers || 0) +
+                                (isFollowing ? 1 : 0)}{" "}
+                            </div>
+                            <button
+                              className="btn-main"
+                              onClick={() => setIsFollowing(!isFollowing)}
+                            >
+                              {isFollowing ? "Unfollow" : "Follow"}
+                            </button>
                           </div>
-                          <button
-                            className="btn-main"
-                            onClick={() => setIsFollowing(!isFollowing)}
-                          >
-                            {isFollowing ? "Unfollow" : "Follow"}
-                          </button>
                         </div>
                       </div>
                     </div>
@@ -108,7 +128,7 @@ const Author = () => {
 
                   <div className="col-md-12">
                     <div className="de_tab tab_simple">
-                      <AuthorItems />
+                      <AuthorItems authorId={authorId} author={author} />
                     </div>
                   </div>
                 </React.Fragment>
