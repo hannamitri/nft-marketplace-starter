@@ -65,12 +65,11 @@ const ItemDetails = () => {
 
                   <div className="item_info_counts">
                     <div className="item_info_views">
-                      <i className="fa fa-eye"></i>
-                      100
+                      <i className="fa fa-eye"></i>{item?.views}
                     </div>
                     <div className="item_info_like">
-                      <i className="fa fa-heart"></i>
-                      74
+                      <i className="fa fa-heart"></i>{item?.likes}
+                      
                     </div>
                   </div>
 
@@ -78,10 +77,8 @@ const ItemDetails = () => {
                     <Skeleton width="100%" height="100px" />
                   ) : (
                     <p>
-                      doloremque laudantium, totam rem aperiam, eaque ipsa quae
-                      ab illo inventore veritatis et quasi architecto beatae
-                      vitae dicta sunt explicabo.
-                    </p>
+                      {item.description}
+                      </p>
                   )}
 
                   <div className="d-flex flex-row">
@@ -89,30 +86,35 @@ const ItemDetails = () => {
                       <h6>Owner</h6>
                       <div className="item_author">
                         <div className="author_list_pp">
-                          <Link to="/author">
-                            {item ? (
-                              <img
-                                className="lazy"
-                                src={item?.ownerImage || AuthorImage}
-                                alt=""
-                              />
-                            ) : (
-                              <Skeleton
-                                width="60px"
-                                height="60px"
-                                borderRadius="50%"
-                              />
-                            )}
-
-                            <i className="fa fa-check"></i>
-                          </Link>
-                        </div>
-
-                        <div className="author_list_info">
-                          {item && (
-                            <Link to={`/author/${item.authorId}`}>
-                              {item.authorName}
+                          {loading ? (
+                            <Skeleton
+                              width="60px"
+                              height="60px"
+                              borderRadius="50%"
+                            />
+                          ) : (
+                            <Link to={`/author/${item?.authorId}`}>
+                              {item && (
+                                <img
+                                  className="lazy"
+                                  src={item.ownerImage || AuthorImage}
+                                  alt=""
+                                  style={{ position: "relative", top: "-10px" }}
+                                />
+                              )}
+                              <i className="fa fa-check"></i>
                             </Link>
+                          )}
+                        </div>
+                        <div className="author_list_info">
+                          {loading ? (
+                            <Skeleton width="100px" height="20px" />
+                          ) : (
+                            item && (
+                              <Link to={`/author/${item.authorId}`}>
+                                {item.authorName}
+                              </Link>
+                            )
                           )}
                         </div>
                       </div>
@@ -146,9 +148,14 @@ const ItemDetails = () => {
                     <h6>Price</h6>
 
                     <div className="nft-item-price">
-                      <img src={EthImage} alt="" />
-                      <span>1.85</span>
-                      <Skeleton width="60px" height="40px" />
+                      {loading ? (
+                        <Skeleton width="60px" height="40px" />
+                      ) : (
+                        <>
+                          <img src={EthImage} alt="" />
+                          <span>1.85</span>
+                        </>
+                      )}
                     </div>
                   </div>
                 </div>
