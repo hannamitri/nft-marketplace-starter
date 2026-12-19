@@ -2,6 +2,7 @@ import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import OwlCarousel from "react-owl-carousel";
 import Skeleton from "../UI/Skeleton";
+import Countdown from "../UI/Countdown";
 
 const NewItems = () => {
   const [items, setItems] = useState([]);
@@ -11,7 +12,7 @@ const NewItems = () => {
     async function fetchItems() {
       try {
         const response = await fetch(
-          "https://us-central1-nft-cloud-functions.cloudfunctions.net/newItems"
+          "https://us-central1-nft-cloud-functions.cloudfunctions.net/newItems",
         );
         const data = await response.json();
         setItems(data);
@@ -25,7 +26,8 @@ const NewItems = () => {
   }, []);
 
   const sliderOptions = {
-    loop: true,
+    loop: false,
+    rewind: true,
     margin: 10,
     nav: true,
     dots: false,
@@ -84,7 +86,9 @@ const NewItems = () => {
                         <i className="fa fa-check"></i>
                       </Link>
                     </div>
-                    <div className="de_countdown">5h 30m 32s</div>
+                    {item.expiryDate && (
+                      <Countdown expiryDate={item.expiryDate} />
+                    )}
 
                     <div className="nft__item_wrap">
                       <div className="nft__item_extra">
