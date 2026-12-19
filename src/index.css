@@ -104,3 +104,21 @@
   opacity: 0.4;
   cursor: default;
 }
+
+/* AUTHOR SKELETON LOADING */
+
+.profile_name .skeleton-box {
+  margin-bottom: 10px;
+  max-width: 100%;
+}
+
+.profile_follow .skeleton-box {
+  margin-bottom: 10px;
+}
+
+.profile_wallet {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 220px;
+}

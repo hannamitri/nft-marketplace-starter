@@ -16,7 +16,7 @@ const ExploreItems = () => {
 
   try {
     const baseUrl =
-      "https://us-central1-nft-cloud-functions.cloudfunctions.net/explore";
+      "https://us-central1-nft-cloud-functions.cloudfunctions.net/explore?filter";
 
     const url = filterValue
       ? `${baseUrl}?filter=${filterValue}`
@@ -78,7 +78,7 @@ const ExploreItems = () => {
         <NewItemsSkeleton />
       </div>
     ))
-  : Items.slice(0, visibleItems).map((item) => (
+  : items.slice(0, visibleItems).map((item) => (
             <div
               key={item.id}
               className="d-item col-lg-3 col-md-6 col-sm-6 col-xs-12"
@@ -160,7 +160,7 @@ const ExploreItems = () => {
             </div>
           ))}
 
-      {!loading && visibleItems < Items.length && (
+      {!loading && visibleItems < items.length && (
         <div className="col-md-12 text-center">
           <button
             id="loadmore"

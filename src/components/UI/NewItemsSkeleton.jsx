@@ -1,9 +1,7 @@
 import React from "react";
 import Skeleton from "../UI/Skeleton";
 
-const NewItemsSkeleton = () => {
-
-    
+const NewItemsSkeleton = ({ showCountdown = true }) => {
   return (
     <div className="nft__item">
 
@@ -15,13 +13,15 @@ const NewItemsSkeleton = () => {
         />
       </div>
 
-      <div className="countdown__skeleton">
-        <Skeleton
-          width="110px"
-          height="30px"
-          borderRadius="20px"
-        />
-      </div>
+      {showCountdown && (
+        <div className="countdown__skeleton">
+          <Skeleton
+            width="110px"
+            height="30px"
+            borderRadius="20px"
+          />
+        </div>
+      )}
 
       <div className="nft__item_wrap">
         <Skeleton
