@@ -98,15 +98,11 @@ return (
                 </div>
 
                 <div className="nft_coll_pp">
-                  <Link to="/author">
-                    <img
-                      className="lazy pp-coll"
-                      src={collection.authorImage}
-                      alt=""
-                    />
-                  </Link>
-                  <i className="fa fa-check"></i>
-                </div>
+  <Link to={`/author/${collection.authorId}`}>
+    <img src={collection.authorImage} alt="" />
+  </Link>
+  <i className="fa fa-check"></i>
+</div>
 
                 <div className="nft_coll_info">
                   <Link to="/explore">

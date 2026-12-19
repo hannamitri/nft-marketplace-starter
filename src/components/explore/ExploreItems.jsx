@@ -13,24 +13,27 @@ const ExploreItems = () => {
 
   async function fetchItems(filterValue = "") {
   setLoading(true);
+  setError("");
 
   try {
     const baseUrl =
-      "https://us-central1-nft-cloud-functions.cloudfunctions.net/explore?filter";
+      "https://us-central1-nft-cloud-functions.cloudfunctions.net/explore";
 
     const url = filterValue
       ? `${baseUrl}?filter=${filterValue}`
       : baseUrl;
 
     const response = await axios.get(url);
+
     setItems(response.data);
+
   } catch (error) {
     console.error("Could not fetch items:", error);
+    setError("Failed to load NFTs.");
   } finally {
     setLoading(false);
   }
 }
-
   useEffect(() => {
     fetchItems();
   }, []);
