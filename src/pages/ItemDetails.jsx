@@ -65,20 +65,25 @@ const ItemDetails = () => {
 
                   <div className="item_info_counts">
                     <div className="item_info_views">
-                      <i className="fa fa-eye"></i>{item?.views}
+                      {loading ? (
+                        <Skeleton width="70px" height="20px" />
+                      ) : (
+                        <>
+                          <i className="fa fa-eye"></i>
+                          {item?.views}
+                        </>
+                      )}
                     </div>
                     <div className="item_info_like">
-                      <i className="fa fa-heart"></i>{item?.likes}
-                      
+                      <i className="fa fa-heart"></i>
+                      {item?.likes}
                     </div>
                   </div>
 
                   {loading ? (
                     <Skeleton width="100%" height="100px" />
                   ) : (
-                    <p>
-                      {item.description}
-                      </p>
+                    <p>{item.description}</p>
                   )}
 
                   <div className="d-flex flex-row">
@@ -93,16 +98,27 @@ const ItemDetails = () => {
                               borderRadius="50%"
                             />
                           ) : (
-                            <Link to={`/author/${item?.authorId}`}>
+                            <Link to={`/author/${item?.ownerName}`}>
                               {item && (
-                                <img
-                                  className="lazy"
-                                  src={item.ownerImage || AuthorImage}
-                                  alt=""
-                                  style={{ position: "relative", top: "-10px" }}
-                                />
+                                <>
+                                  <img
+                                    className="lazy"
+                                    src={item.ownerImage || AuthorImage}
+                                    alt=""
+                                    style={{
+                                      position: "relative",
+                                      top: "-10px",
+                                    }}
+                                  />
+                                  <i
+                                    className="fa fa-check"
+                                    style={{
+                                      position: "absolute",
+                                      top: "-10px",
+                                    }}
+                                  ></i>
+                                </>
                               )}
-                              <i className="fa fa-check"></i>
                             </Link>
                           )}
                         </div>
@@ -111,8 +127,8 @@ const ItemDetails = () => {
                             <Skeleton width="100px" height="20px" />
                           ) : (
                             item && (
-                              <Link to={`/author/${item.authorId}`}>
-                                {item.authorName}
+                              <Link to={`/author/${item.ownerName}`}>
+                                {item.ownerName}
                               </Link>
                             )
                           )}
@@ -126,20 +142,32 @@ const ItemDetails = () => {
                       <h6>Creator</h6>
                       <div className="item_author">
                         <div className="author_list_pp">
-                          <Link to="/author">
-                            <img
-                              className="lazy"
-                              src={item?.creatorImage || AuthorImage}
-                              alt=""
+                          {loading ? (
+                            <Skeleton
+                              width="60px"
+                              height="60px"
+                              borderRadius="50%"
                             />
-                            <i className="fa fa-check"></i>
-                          </Link>
+                          ) : (
+                            <Link to="/author">
+                              <img
+                                className="lazy"
+                                src={item?.creatorImage || AuthorImage}
+                                alt=""
+                              />
+                              <i className="fa fa-check"></i>
+                            </Link>
+                          )}
                         </div>
                         <div className="author_list_info">
-                          {item && (
-                            <Link to={`/author/${item?.authorName}`}>
-                              {item.authorName}
-                            </Link>
+                          {loading ? (
+                            <Skeleton width="100px" height="20px" />
+                          ) : (
+                            item && (
+                              <Link to={`/author/${item?.creatorName}`}>
+                                {item?.creatorName}
+                              </Link>
+                            )
                           )}
                         </div>
                       </div>
@@ -153,7 +181,7 @@ const ItemDetails = () => {
                       ) : (
                         <>
                           <img src={EthImage} alt="" />
-                          <span>1.85</span>
+                          <span>{item?.price}</span>
                         </>
                       )}
                     </div>
