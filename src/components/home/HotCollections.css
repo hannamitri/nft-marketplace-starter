@@ -1,0 +1,20 @@
+.hot-collections-slider {
+  padding: 0 25px;
+}
+
+.hot-collections-slider .slick-slide > div {
+  padding: 0 12px;
+}
+
+.hot-collections-slider .slick-prev {
+  left: 0;
+}
+
+.hot-collections-slider .slick-next {
+  right: 0;
+}
+
+.hot-collections-slider .slick-prev:before,
+.hot-collections-slider .slick-next:before {
+  color: #333;
+}
