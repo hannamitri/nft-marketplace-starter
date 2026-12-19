@@ -1,10 +1,37 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 import SubHeader from "../images/subheader.jpg";
 import ExploreItems from "../components/explore/ExploreItems";
+import axios from "axios";
+import { Link } from "react-router-dom";
+import Countdown from "../components/UI/countdown.jsx";
 
 const Explore = () => {
   useEffect(() => {
     window.scrollTo(0, 0);
+  }, []);
+
+  const [items, setItems] = useState([]);
+  const [loading, setLoading] = useState(true);
+
+  async function fetchItems() {
+    try {
+      setLoading(true);
+
+      const response = await axios.get(
+        "https://us-central1-nft-cloud-functions.cloudfunctions.net/explore",
+      );
+
+      setItems(response.data);
+      console.log(response.data);
+    } catch (error) {
+      console.error(error);
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  useEffect(() => {
+    fetchItems();
   }, []);
 
   return (
