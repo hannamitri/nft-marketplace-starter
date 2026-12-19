@@ -107,14 +107,16 @@ const ItemDetails = () => {
                                     alt=""
                                     style={{
                                       position: "relative",
-                                      top: "-10px",
+                                      
                                     }}
                                   />
+                                  
                                   <i
                                     className="fa fa-check"
                                     style={{
                                       position: "absolute",
-                                      top: "-10px",
+                                      bottom: 0,
+                                      right: 0,
                                     }}
                                   ></i>
                                 </>
