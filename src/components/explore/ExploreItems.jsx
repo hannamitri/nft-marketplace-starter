@@ -11,51 +11,38 @@ const ExploreItems = () => {
   const [visibleItems, setVisibleItems] = useState(8);
   const [error, setError] = useState("");
 
-  async function fetchItems() {
-    try {
-      setLoading(true);
-      setError("");
+  async function fetchItems(filterValue = "") {
+  setLoading(true);
 
-      const response = await axios.get(
-        "https://us-central1-nft-cloud-functions.cloudfunctions.net/explore"
-      );
+  try {
+    const baseUrl =
+      "https://us-central1-nft-cloud-functions.cloudfunctions.net/explore";
 
-      await new Promise((resolve) => setTimeout(resolve, 2000));
-      setItems(response.data);
+    const url = filterValue
+      ? `${baseUrl}?filter=${filterValue}`
+      : baseUrl;
 
-    } catch (error) {
-      console.error(error);
-      setError("Failed to load NFTs.");
-    } finally {
-      setLoading(false);
-    }
+    const response = await axios.get(url);
+    setItems(response.data);
+  } catch (error) {
+    console.error("Could not fetch items:", error);
+  } finally {
+    setLoading(false);
   }
+}
 
   useEffect(() => {
     fetchItems();
   }, []);
 
-  function filterItems(filter) {
-    setFilter(filter);
-    setVisibleItems(8);
-  }
-
-  const sortedItems = [...items];
-
-  if (filter === "price_low_to_high") {
-    sortedItems.sort((a, b) => a.price - b.price);
-  }
-
-  if (filter === "price_high_to_low") {
-    sortedItems.sort((a, b) => b.price - a.price);
-  }
-
-  if (filter === "likes_high_to_low") {
-    sortedItems.sort((a, b) => b.likes - a.likes);
-  }
+  function filterItems(value) {
+  setFilter(value);
+  setVisibleItems(8);
+  fetchItems(value);
+}
 
   function loadMore() {
-    setVisibleItems((prev) => prev + 8);
+    setVisibleItems((prev) => prev + 4);
   }
 
   return (
@@ -91,7 +78,7 @@ const ExploreItems = () => {
         <NewItemsSkeleton />
       </div>
     ))
-  : sortedItems.slice(0, visibleItems).map((item) => (
+  : Items.slice(0, visibleItems).map((item) => (
             <div
               key={item.id}
               className="d-item col-lg-3 col-md-6 col-sm-6 col-xs-12"
@@ -173,7 +160,7 @@ const ExploreItems = () => {
             </div>
           ))}
 
-      {!loading && visibleItems < sortedItems.length && (
+      {!loading && visibleItems < Items.length && (
         <div className="col-md-12 text-center">
           <button
             id="loadmore"
