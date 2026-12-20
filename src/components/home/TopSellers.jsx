@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from "react";
 import axios from "axios";
 import { Link } from "react-router-dom";
-import AuthorImage from "../../images/author_thumbnail.jpg";
+
 import TopSellersSkeleton from "../UI/TopSellersSkeleton";
 
 const TopSellers = () => {

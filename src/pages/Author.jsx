@@ -2,7 +2,7 @@ import React, { useState, useEffect } from "react";
 import axios from "axios";
 import AuthorBanner from "../images/author_banner.jpg";
 import AuthorItems from "../components/author/AuthorItems";
-import { Link, useParams } from "react-router-dom";
+import { useParams } from "react-router-dom";
 import AuthorImage from "../images/author_thumbnail.jpg";
 import Skeleton from "../components/UI/Skeleton";
 
@@ -10,36 +10,36 @@ const Author = () => {
   const { id } = useParams();
 
   const [author, setAuthor] = useState(null);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState("");
+  const [, setItems] = useState([]);
+  const [, setLoading] = useState(true);
   const [following, setFollowing] = useState(false);
-
-  async function fetchAuthor() {
-    try {
-      setLoading(true);
-      setError("");
-
-      const response = await axios.get(
-        `https://us-central1-nft-cloud-functions.cloudfunctions.net/authors?author=${id}`,
-      );
-
-      await new Promise((resolve) => setTimeout(resolve, 2000));
-
-      setAuthor(response.data);
-    } catch (error) {
-      console.error(error);
-      setError("Failed to load author.");
-    } finally {
-      setLoading(false);
-    }
-  }
 
   useEffect(() => {
     window.scrollTo(0, 0);
     setFollowing(false);
+
+    async function fetchAuthor() {
+      try {
+        setLoading(true);
+        setError("");
+
+        const response = await axios.get(
+          `https://us-central1-nft-cloud-functions.cloudfunctions.net/authors?author=${id}`,
+        );
+
+        await new Promise((resolve) => setTimeout(resolve, 2000));
+
+        setAuthor(response.data);
+      } catch (error) {
+        console.error(error);
+        setError("Failed to load author.");
+      } finally {
+        setLoading(false);
+      }
+    }
+
     fetchAuthor();
   }, [id]);
-
   const [copied, setCopied] = useState(false);
 
   async function copyWallet() {

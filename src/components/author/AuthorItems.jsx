@@ -43,17 +43,17 @@ const AuthorItems = ({ items = [], loading, authorImage, authorId }) => {
                           <div className="nft__item_share">
                             <h4>Share</h4>
 
-                            <a href="" target="_blank" rel="noreferrer">
+                            <Link to="" target="_blank" rel="noreferrer">
                               <i className="fa fa-facebook fa-lg"></i>
-                            </a>
+                            </Link>
 
-                            <a href="" target="_blank" rel="noreferrer">
+                            <Link to="" target="_blank" rel="noreferrer">
                               <i className="fa fa-twitter fa-lg"></i>
-                            </a>
+                            </Link>
 
-                            <a href="">
+                            <Link to="">
                               <i className="fa fa-envelope fa-lg"></i>
-                            </a>
+                            </Link>
                           </div>
                         </div>
                       </div>
