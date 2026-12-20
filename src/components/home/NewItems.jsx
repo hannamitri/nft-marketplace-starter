@@ -69,15 +69,16 @@ return (
       <div className="row">
 
         <div className="col-lg-12">
-          <div className="text-center">
-            <h2>New Items</h2>
-            <div className="small-border bg-color-2"></div>
-          </div>
-        </div>
-
-        <div className="carousel__container">
-
-          <div ref={sliderRef} className="keen-slider">
+  <div className="text-center" data-aos="fade-up">
+    <h2>New Items</h2>
+    <div className="small-border bg-color-2"></div>
+  </div>
+</div>
+<div
+  className="carousel__container"
+  data-aos={loading ? undefined : "fade-up"}
+>
+  <div ref={sliderRef} className="keen-slider">
 
             {loading
               ? new Array(4).fill(0).map((_, index) => (

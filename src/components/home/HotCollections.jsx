@@ -68,10 +68,10 @@ return (
     <div className="container">
       <div className="row">
         <div className="col-lg-12">
-          <div className="text-center">
-            <h2>Hot Collections</h2>
-            <div className="small-border bg-color-2"></div>
-          </div>
+          <div className="text-center" data-aos="fade-up">
+  <h2>Hot Collections</h2>
+  <div className="small-border bg-color-2"></div>
+</div>
         </div>
         {loading ? (
   new Array(4).fill(0).map((_, index) => (
@@ -80,8 +80,8 @@ return (
     </div>
   ))
 ) : (
-<div className="carousel__container">
-        <div ref={sliderRef} className="keen-slider">
+<div className="carousel__container" data-aos="fade-up">
+  <div ref={sliderRef} className="keen-slider">
           {(collections ?? []).map((collection) => (
             <div
               className="keen-slider__slide"

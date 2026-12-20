@@ -18,13 +18,12 @@ const ItemDetails = () => {
       setError("");
 
       const response = await axios.get(
-        `https://us-central1-nft-cloud-functions.cloudfunctions.net/itemDetails?nftId=${id}`
+        `https://us-central1-nft-cloud-functions.cloudfunctions.net/itemDetails?nftId=${id}`,
       );
 
       await new Promise((resolve) => setTimeout(resolve, 2000));
 
       setItem(response.data);
-
     } catch (error) {
       console.error(error);
       setError("Failed to load NFT details.");
@@ -51,25 +50,15 @@ const ItemDetails = () => {
         <section aria-label="section" className="mt90 sm-mt-0">
           <div className="container">
             <div className="row">
-
               {loading ? (
                 <>
                   <div className="col-md-6 text-center">
-                    <Skeleton
-                      width="100%"
-                      height="500px"
-                      borderRadius="15px"
-                    />
+                    <Skeleton width="100%" height="500px" borderRadius="15px" />
                   </div>
 
                   <div className="col-md-6">
                     <div className="item_details_skeleton">
-
-                      <Skeleton
-                        width="80%"
-                        height="35px"
-                        borderRadius="5px"
-                      />
+                      <Skeleton width="80%" height="35px" borderRadius="5px" />
 
                       <div className="item_counts_skeleton">
                         <Skeleton width="60px" height="25px" />
@@ -104,7 +93,6 @@ const ItemDetails = () => {
 
                       <Skeleton width="60px" height="20px" />
                       <Skeleton width="100px" height="35px" />
-
                     </div>
                   </div>
                 </>
@@ -114,7 +102,7 @@ const ItemDetails = () => {
                 </div>
               ) : (
                 <>
-                  <div className="col-md-6 text-center">
+                  <div className="col-md-6 text-center" data-aos="fade-right">
                     <img
                       src={item.nftImage}
                       className="img-fluid img-rounded mb-sm-30 nft-image"
@@ -123,14 +111,12 @@ const ItemDetails = () => {
                   </div>
 
                   <div className="col-md-6">
-                    <div className="item_info">
-
+                    <div className="item_info" data-aos="fade-left">
                       <h2>
                         {item.title} #{item.tag}
                       </h2>
 
                       <div className="item_info_counts">
-
                         <div className="item_info_views">
                           <i className="fa fa-eye"></i>
                           {item.views}
@@ -145,18 +131,15 @@ const ItemDetails = () => {
                           <i className="fa fa-heart"></i>
                           {Number(item.likes) + (liked ? 1 : 0)}
                         </button>
-
                       </div>
 
                       <p>{item.description}</p>
 
                       <div className="d-flex flex-row">
                         <div className="mr40">
-
                           <h6>Owner</h6>
 
                           <div className="item_author">
-
                             <div className="author_list_pp">
                               <Link to={`/author/${item.ownerId}`}>
                                 <img
@@ -173,19 +156,15 @@ const ItemDetails = () => {
                                 {item.ownerName}
                               </Link>
                             </div>
-
                           </div>
                         </div>
                       </div>
 
                       <div className="de_tab tab_simple">
-
                         <div className="de_tab_content">
-
                           <h6>Creator</h6>
 
                           <div className="item_author">
-
                             <div className="author_list_pp">
                               <Link to={`/author/${item.creatorId}`}>
                                 <img
@@ -202,7 +181,6 @@ const ItemDetails = () => {
                                 {item.creatorName}
                               </Link>
                             </div>
-
                           </div>
                         </div>
 
@@ -214,13 +192,11 @@ const ItemDetails = () => {
                           <img src={EthImage} alt="Ethereum" />
                           <span>{item.price}</span>
                         </div>
-
                       </div>
                     </div>
                   </div>
                 </>
               )}
-
             </div>
           </div>
         </section>
