@@ -2,7 +2,6 @@ import React, { useEffect, useState } from "react";
 import SubHeader from "../images/subheader.jpg";
 import ExploreItems from "../components/explore/ExploreItems";
 import axios from "axios";
-import { Link } from "react-router-dom";
 
 
 const Explore = () => {
@@ -10,8 +9,8 @@ const Explore = () => {
     window.scrollTo(0, 0);
   }, []);
 
-  const [items, setItems] = useState([]);
-  const [loading, setLoading] = useState(true);
+  const [ setItems] = useState([]);
+  const [ setLoading] = useState(true);
 
   async function fetchItems() {
     try {
