@@ -1,7 +1,5 @@
 import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import AuthorImage from "../../images/author_thumbnail.jpg";
-import nftImage from "../../images/nftImage.jpg";
 import axios from "axios";
 import Slider from "react-slick";
 import "slick-carousel/slick/slick.css";
@@ -23,6 +21,7 @@ const settings = {
 const NewItems = () => {
 
   const [items, setItems] = useState([]);
+  const [now, setNow] = useState(Date.now());
 
   async function fetchItems() {
     const { data } = await axios.get("https://us-central1-nft-cloud-functions.cloudfunctions.net/newItems");
@@ -30,6 +29,25 @@ const NewItems = () => {
   }
 
   useEffect(() => { fetchItems() }, [])
+
+  useEffect(() => {
+    const intervalId = setInterval(() => setNow(Date.now()), 1000);
+    return () => clearInterval(intervalId);
+  }, []);
+
+  function getCountdown(expiryDate) {
+    const expiryTime = new Date(expiryDate).getTime();
+    if (Number.isNaN(expiryTime)) return "—";
+
+    const secondsRemaining = Math.max(0, Math.floor((expiryTime - now) / 1000));
+
+    const days = Math.floor(secondsRemaining / 86400);
+    const hours = Math.floor((secondsRemaining % 86400) / 3600);
+    const minutes = Math.floor((secondsRemaining % 3600) / 60);
+    const seconds = secondsRemaining % 60;
+
+    return `${days ? `${days}d ` : ""}${hours}h ${minutes}m ${seconds}s`;
+  }
 
   return (
     <section id="section-items" className="no-bottom">
@@ -57,7 +75,7 @@ const NewItems = () => {
                     <i className="fa fa-check"></i>
                   </Link>
                 </div>
-                <div className="de_countdown">5h 30m 32s</div>
+                <div className="de_countdown">{getCountdown(item.expiryDate)}</div>
 
                 <div className="nft__item_wrap">
                   <div className="nft__item_extra">
