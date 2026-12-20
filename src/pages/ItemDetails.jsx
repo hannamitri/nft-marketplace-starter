@@ -3,6 +3,7 @@ import EthImage from "../images/ethereum.svg";
 import { Link, useParams } from "react-router-dom";
 import axios from "axios";
 import Skeleton from "../components/UI/Skeleton";
+import AOS from "aos";
 
 const ItemDetails = () => {
   const { id } = useParams();
@@ -39,6 +40,13 @@ const ItemDetails = () => {
 
   fetchItem();
 }, [id]);
+
+useEffect(() => {
+  if (!loading && item) {
+    AOS.refreshHard();
+  }
+}, [loading, item]);
+
   function handleLike() {
     setLiked((prev) => !prev);
   }
