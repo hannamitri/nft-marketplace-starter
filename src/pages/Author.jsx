@@ -9,10 +9,10 @@ import Skeleton from "../components/UI/Skeleton";
 const Author = () => {
   const { id } = useParams();
 
-  const [author, setAuthor] = useState(null);
-  const [, setItems] = useState([]);
-  const [, setLoading] = useState(true);
-  const [following, setFollowing] = useState(false);
+const [author, setAuthor] = useState(null);
+const [loading, setLoading] = useState(true);
+const [error, setError] = useState("");
+const [following, setFollowing] = useState(false);
 
   useEffect(() => {
     window.scrollTo(0, 0);
