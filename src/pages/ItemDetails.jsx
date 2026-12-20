@@ -65,74 +65,127 @@ const ItemDetails = () => {
 
                   <div className="item_info_counts">
                     <div className="item_info_views">
-                      <i className="fa fa-eye"></i>
-                      100
+                      {loading ? (
+                        <Skeleton width="70px" height="20px" />
+                      ) : (
+                        <>
+                          <i className="fa fa-eye"></i>
+                          {item?.views}
+                        </>
+                      )}
                     </div>
                     <div className="item_info_like">
                       <i className="fa fa-heart"></i>
-                      74
+                      {item?.likes}
                     </div>
                   </div>
 
-                  <p>
-                    doloremque laudantium, totam rem aperiam, eaque ipsa quae ab
-                    illo inventore veritatis et quasi architecto beatae vitae
-                    dicta sunt explicabo.
-                  </p>
+                  {loading ? (
+                    <Skeleton width="100%" height="100px" />
+                  ) : (
+                    <p>{item.description}</p>
+                  )}
+
                   <div className="d-flex flex-row">
                     <div className="mr40">
                       <h6>Owner</h6>
                       <div className="item_author">
                         <div className="author_list_pp">
-                          <Link to="/author">
-                            <img
-                              className="lazy"
-                              src={item?.ownerImage || AuthorImage}
-                              alt=""
+                          {loading ? (
+                            <Skeleton
+                              width="60px"
+                              height="60px"
+                              borderRadius="50%"
                             />
-                            <i className="fa fa-check"></i>
-                          </Link>
-                        </div>
-
-                        <div className="author_list_info">
-                          {item && (
-                            <Link to={`/author/${item.authorId}`}>
-                              {item.authorName}
+                          ) : (
+                            <Link to={`/author/${item?.ownerName}`}>
+                              {item && (
+                                <>
+                                  <img
+                                    className="lazy"
+                                    src={item.ownerImage || AuthorImage}
+                                    alt=""
+                                    style={{
+                                      position: "relative",
+                                      
+                                    }}
+                                  />
+                                  
+                                  <i
+                                    className="fa fa-check"
+                                    style={{
+                                      position: "absolute",
+                                      bottom: 0,
+                                      right: 0,
+                                    }}
+                                  ></i>
+                                </>
+                              )}
                             </Link>
+                          )}
+                        </div>
+                        <div className="author_list_info">
+                          {loading ? (
+                            <Skeleton width="100px" height="20px" />
+                          ) : (
+                            item && (
+                              <Link to={`/author/${item.ownerName}`}>
+                                {item.ownerName}
+                              </Link>
+                            )
                           )}
                         </div>
                       </div>
                     </div>
-                    <div></div>
                   </div>
+                  <div></div>
                   <div className="de_tab tab_simple">
                     <div className="de_tab_content">
                       <h6>Creator</h6>
                       <div className="item_author">
                         <div className="author_list_pp">
-                          <Link to="/author">
-                            <img
-                              className="lazy"
-                              src={item?.creatorImage || AuthorImage}
-                              alt=""
+                          {loading ? (
+                            <Skeleton
+                              width="60px"
+                              height="60px"
+                              borderRadius="50%"
                             />
-                            <i className="fa fa-check"></i>
-                          </Link>
+                          ) : (
+                            <Link to="/author">
+                              <img
+                                className="lazy"
+                                src={item?.creatorImage || AuthorImage}
+                                alt=""
+                              />
+                              <i className="fa fa-check"></i>
+                            </Link>
+                          )}
                         </div>
                         <div className="author_list_info">
-                          {item && (
-                            <Link to={`/author/${item?.authorName}`}>
-                              {item.authorName}
-                            </Link>
+                          {loading ? (
+                            <Skeleton width="100px" height="20px" />
+                          ) : (
+                            item && (
+                              <Link to={`/author/${item?.creatorName}`}>
+                                {item?.creatorName}
+                              </Link>
+                            )
                           )}
                         </div>
                       </div>
                     </div>
                     <div className="spacer-40"></div>
                     <h6>Price</h6>
+
                     <div className="nft-item-price">
-                      <img src={EthImage} alt="" />
-                      <span>1.85</span>
+                      {loading ? (
+                        <Skeleton width="60px" height="40px" />
+                      ) : (
+                        <>
+                          <img src={EthImage} alt="" />
+                          <span>{item?.price}</span>
+                        </>
+                      )}
                     </div>
                   </div>
                 </div>
