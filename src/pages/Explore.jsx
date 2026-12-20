@@ -1,36 +1,10 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect } from "react";
 import SubHeader from "../images/subheader.jpg";
 import ExploreItems from "../components/explore/ExploreItems";
-import axios from "axios";
-
 
 const Explore = () => {
   useEffect(() => {
     window.scrollTo(0, 0);
-  }, []);
-
-  const [ setItems] = useState([]);
-  const [ setLoading] = useState(true);
-
-  async function fetchItems() {
-    try {
-      setLoading(true);
-
-      const response = await axios.get(
-        "https://us-central1-nft-cloud-functions.cloudfunctions.net/explore",
-      );
-
-      setItems(response.data);
-      console.log(response.data);
-    } catch (error) {
-      console.error(error);
-    } finally {
-      setLoading(false);
-    }
-  }
-
-  useEffect(() => {
-    fetchItems();
   }, []);
 
   return (
@@ -46,9 +20,9 @@ const Explore = () => {
           <div className="center-y relative text-center">
             <div className="container">
               <div className="row">
-               <div className="col-md-12 text-center">
-  <h1 data-aos="fade-up">Explore</h1>
-</div>
+                <div className="col-md-12 text-center">
+                  <h1 data-aos="fade-up">Explore</h1>
+                </div>
                 <div className="clearfix"></div>
               </div>
             </div>
