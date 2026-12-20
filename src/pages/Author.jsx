@@ -14,18 +14,23 @@ const Author = () => {
   const [error, setError] = useState("");
   const [following, setFollowing] = useState(false);
 
+  useEffect(() => {
+  window.scrollTo(0, 0);
+  setFollowing(false);
+
   async function fetchAuthor() {
     try {
       setLoading(true);
       setError("");
 
       const response = await axios.get(
-        `https://us-central1-nft-cloud-functions.cloudfunctions.net/authors?author=${id}`,
+        `https://us-central1-nft-cloud-functions.cloudfunctions.net/authors?author=${id}`
       );
 
       await new Promise((resolve) => setTimeout(resolve, 2000));
 
       setAuthor(response.data);
+
     } catch (error) {
       console.error(error);
       setError("Failed to load author.");
@@ -34,12 +39,8 @@ const Author = () => {
     }
   }
 
-  useEffect(() => {
-    window.scrollTo(0, 0);
-    setFollowing(false);
-    fetchAuthor();
-  }, [id]);
-
+  fetchAuthor();
+}, [id]);
   const [copied, setCopied] = useState(false);
 
   async function copyWallet() {

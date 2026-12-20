@@ -3,7 +3,7 @@ import SubHeader from "../images/subheader.jpg";
 import ExploreItems from "../components/explore/ExploreItems";
 import axios from "axios";
 import { Link } from "react-router-dom";
-import Countdown from "../components/UI/countdown.jsx";
+
 
 const Explore = () => {
   useEffect(() => {
@@ -47,9 +47,9 @@ const Explore = () => {
           <div className="center-y relative text-center">
             <div className="container">
               <div className="row">
-                <div className="col-md-12 text-center">
-                  <h1 data-aos="fade-up">Explore</h1>
-                </div>
+               <div className="col-md-12 text-center">
+  <h1 data-aos="fade-up">Explore</h1>
+</div>
                 <div className="clearfix"></div>
               </div>
             </div>
