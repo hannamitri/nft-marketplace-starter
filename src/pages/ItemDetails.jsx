@@ -12,18 +12,23 @@ const ItemDetails = () => {
   const [error, setError] = useState("");
   const [liked, setLiked] = useState(false);
 
+  useEffect(() => {
+  window.scrollTo(0, 0);
+  setLiked(false);
+
   async function fetchItem() {
     try {
       setLoading(true);
       setError("");
 
       const response = await axios.get(
-        `https://us-central1-nft-cloud-functions.cloudfunctions.net/itemDetails?nftId=${id}`,
+        `https://us-central1-nft-cloud-functions.cloudfunctions.net/itemDetails?nftId=${id}`
       );
 
       await new Promise((resolve) => setTimeout(resolve, 2000));
 
       setItem(response.data);
+
     } catch (error) {
       console.error(error);
       setError("Failed to load NFT details.");
@@ -32,12 +37,8 @@ const ItemDetails = () => {
     }
   }
 
-  useEffect(() => {
-    window.scrollTo(0, 0);
-    setLiked(false);
-    fetchItem();
-  }, [id]);
-
+  fetchItem();
+}, [id]);
   function handleLike() {
     setLiked((prev) => !prev);
   }
