@@ -1,0 +1,20 @@
+.new-items-slider {
+  padding: 0 25px;
+}
+
+.new-items-slider .slick-slide > div {
+  padding: 0 12px;
+}
+
+.new-items-slider .slick-prev {
+  left: 0;
+}
+
+.new-items-slider .slick-next {
+  right: 0;
+}
+
+.new-items-slider .slick-prev:before,
+.new-items-slider .slick-next:before {
+  color: #333;
+}

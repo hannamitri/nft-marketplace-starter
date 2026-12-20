@@ -3,6 +3,22 @@ import { Link } from "react-router-dom";
 import AuthorImage from "../../images/author_thumbnail.jpg";
 import nftImage from "../../images/nftImage.jpg";
 import axios from "axios";
+import Slider from "react-slick";
+import "slick-carousel/slick/slick.css";
+import "slick-carousel/slick/slick-theme.css";
+import "./NewItems.css";
+
+const settings = {
+  dots: true,
+  infinite: true,
+  speed: 500,
+  slidesToShow: 4,
+  slidesToScroll: 1,
+  responsive: [
+    { breakpoint: 992, settings: { slidesToShow: 2 } },
+    { breakpoint: 576, settings: { slidesToShow: 1 } },
+  ],
+};
 
 const NewItems = () => {
 
@@ -25,11 +41,10 @@ const NewItems = () => {
               <div className="small-border bg-color-2"></div>
             </div>
           </div>
-          <div>
-            
-          </div>
+          <div className="col-lg-12">
+          <Slider className="new-items-slider" {...settings}>
           {items.map((item) => (
-            <div className="col-lg-3 col-md-6 col-sm-6 col-xs-12" key={item}>
+            <div key={item}>
               <div className="nft__item">
                 <div className="author_list_pp">
                   <Link
@@ -84,6 +99,8 @@ const NewItems = () => {
               </div>
             </div>
           ))}
+          </Slider>
+          </div>
         </div>
       </div>
     </section>
