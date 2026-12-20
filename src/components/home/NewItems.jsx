@@ -40,6 +40,7 @@ const NewItems = () => {
     if (Number.isNaN(expiryTime)) return "—";
 
     const secondsRemaining = Math.max(0, Math.floor((expiryTime - now) / 1000));
+    if (secondsRemaining === 0) return null;
 
     const days = Math.floor(secondsRemaining / 86400);
     const hours = Math.floor((secondsRemaining % 86400) / 3600);
@@ -61,7 +62,9 @@ const NewItems = () => {
           </div>
           <div className="col-lg-12">
           <Slider className="new-items-slider" {...settings}>
-          {items.map((item) => (
+          {items.map((item) => {
+            const countdown = getCountdown(item.expiryDate);
+            return (
             <div key={item}>
               <div className="nft__item">
                 <div className="author_list_pp">
@@ -75,7 +78,9 @@ const NewItems = () => {
                     <i className="fa fa-check"></i>
                   </Link>
                 </div>
-                <div className="de_countdown">{getCountdown(item.expiryDate)}</div>
+                {countdown !== null && (
+                  <div className="de_countdown">{countdown}</div>
+                )}
 
                 <div className="nft__item_wrap">
                   <div className="nft__item_extra">
@@ -116,7 +121,8 @@ const NewItems = () => {
                 </div>
               </div>
             </div>
-          ))}
+            );
+          })}
           </Slider>
           </div>
         </div>
