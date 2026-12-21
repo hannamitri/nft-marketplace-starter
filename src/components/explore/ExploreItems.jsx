@@ -1,7 +1,5 @@
 import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import AuthorImage from "../../images/author_thumbnail.jpg";
-import nftImage from "../../images/nftImage.jpg";
 import axios from "axios";
 import Countdown from "../UI/ExpirationCountdown";
 import Skeleton from "../UI/Skeleton";
@@ -12,6 +10,7 @@ const ExploreItems = () => {
 
   const [explore, setExplore] = useState([]);
   const [visibleCount, setVisibleCount] = useState(INITIAL_VISIBLE_COUNT);
+  const [filter, setFilter] = useState("");
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(false);
 
@@ -20,7 +19,10 @@ const ExploreItems = () => {
 
     async function fetchData() {
       try {
-        const { data } = await axios.get('https://us-central1-nft-cloud-functions.cloudfunctions.net/explore');
+        const { data } = await axios.get(
+          "https://us-central1-nft-cloud-functions.cloudfunctions.net/explore",
+          { params: filter ? { filter } : {} }
+        );
         if (active) setExplore(data);
       } catch (error) {
         if (active) setError(true);
@@ -31,12 +33,19 @@ const ExploreItems = () => {
 
     fetchData();
     return () => { active = false; };
-  }, []);
+  }, [filter]);
+
+  function handleFilterChange(event) {
+    setLoading(true);
+    setError(false);
+    setVisibleCount(INITIAL_VISIBLE_COUNT);
+    setFilter(event.target.value);
+  }
   
   return (
     <>
       <div>
-        <select id="filter-items" defaultValue="">
+        <select id="filter-items" aria-label="Filter explore items" value={filter} onChange={handleFilterChange}>
           <option value="">Default</option>
           <option value="price_low_to_high">Price, Low to High</option>
           <option value="price_high_to_low">Price, High to Low</option>
@@ -61,7 +70,7 @@ const ExploreItems = () => {
             </div>
           </div>
         </div>
-      )) : explore.slice(0, visibleCount).map((explore, index) => (
+      )) : !error && explore.slice(0, visibleCount).map((explore, index) => (
         <div
           key={index}
           className="d-item col-lg-3 col-md-6 col-sm-6 col-xs-12"
