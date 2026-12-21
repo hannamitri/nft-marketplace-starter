@@ -7,7 +7,8 @@ import Countdown from "../UI/ExpirationCountdown";
 
 const ExploreItems = () => {
 
-  const [explore, setExplore] = useState([false]);
+  const [explore, setExplore] = useState([]);
+  const [visibleCount, setVisibleCount] = useState(8);
 
   async function fetchData() {
 
@@ -28,7 +29,7 @@ const ExploreItems = () => {
           <option value="likes_high_to_low">Most liked</option>
         </select>
       </div>
-      {explore.map((explore, index) => (
+      {explore.slice(0, visibleCount).map((explore, index) => (
         <div
           key={index}
           className="d-item col-lg-3 col-md-6 col-sm-6 col-xs-12"
@@ -82,11 +83,13 @@ const ExploreItems = () => {
           </div>
         </div>
       ))}
-      <div className="col-md-12 text-center">
-        <Link to="" id="loadmore" className="btn-main lead">
-          Load more
-        </Link>
-      </div>
+      {visibleCount < explore.length && (
+        <div className="col-md-12 text-center">
+          <button type="button" id="loadmore" className="btn-main lead" onClick={() => setVisibleCount((count) => count + 4)}>
+            Load more
+          </button>
+        </div>
+      )}
     </>
   );
 };
