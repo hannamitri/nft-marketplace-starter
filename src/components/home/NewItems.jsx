@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
-import Aos from "aos";
+import AOS from "aos";
 import axios from "axios";
 import Countdown from "../UI/countdown.jsx";
 import NewItemsSkeleton from "../UI/NewItemsSkeleton.jsx";
@@ -17,7 +17,7 @@ const NewItems = () => {
       const response = await axios.get(
         "https://us-central1-nft-cloud-functions.cloudfunctions.net/newItems",
       );
-      console.log("NFT ID:", id);
+      
 console.log("Item details response:", response.data);
       await new Promise((resolve) => setTimeout(resolve, 1500));
       setItems(response.data);
