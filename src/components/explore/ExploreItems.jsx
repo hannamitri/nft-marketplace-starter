@@ -4,20 +4,34 @@ import AuthorImage from "../../images/author_thumbnail.jpg";
 import nftImage from "../../images/nftImage.jpg";
 import axios from "axios";
 import Countdown from "../UI/ExpirationCountdown";
+import Skeleton from "../UI/Skeleton";
+
+const INITIAL_VISIBLE_COUNT = 8;
 
 const ExploreItems = () => {
 
   const [explore, setExplore] = useState([]);
-  const [visibleCount, setVisibleCount] = useState(8);
+  const [visibleCount, setVisibleCount] = useState(INITIAL_VISIBLE_COUNT);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(false);
 
-  async function fetchData() {
+  useEffect(() => {
+    let active = true;
 
-    const { data } = await axios.get('https://us-central1-nft-cloud-functions.cloudfunctions.net/explore')
-    setExplore(data);
-  
-  }
+    async function fetchData() {
+      try {
+        const { data } = await axios.get('https://us-central1-nft-cloud-functions.cloudfunctions.net/explore');
+        if (active) setExplore(data);
+      } catch (error) {
+        if (active) setError(true);
+      } finally {
+        if (active) setLoading(false);
+      }
+    }
 
-  useEffect(() => { fetchData(); }, []);
+    fetchData();
+    return () => { active = false; };
+  }, []);
   
   return (
     <>
@@ -29,7 +43,25 @@ const ExploreItems = () => {
           <option value="likes_high_to_low">Most liked</option>
         </select>
       </div>
-      {explore.slice(0, visibleCount).map((explore, index) => (
+      {loading && <div role="status" className="visually-hidden">Loading explore items...</div>}
+      {error && <p role="alert">Unable to load explore items. Please try again later.</p>}
+      {loading ? Array.from({ length: INITIAL_VISIBLE_COUNT }, (_, index) => (
+        <div key={index} className="d-item col-lg-3 col-md-6 col-sm-6 col-xs-12" style={{ display: "block" }} aria-hidden="true">
+          <div className="nft__item">
+            <div className="author_list_pp">
+              <Skeleton width="50px" height="50px" borderRadius="50%" />
+            </div>
+            <div className="nft__item_wrap">
+              <Skeleton width="100%" height="200px" borderRadius="8px" />
+            </div>
+            <div className="nft__item_info">
+              <Skeleton width="70%" height="18px" borderRadius="4px" />
+              <br />
+              <Skeleton width="35%" height="16px" borderRadius="4px" />
+            </div>
+          </div>
+        </div>
+      )) : explore.slice(0, visibleCount).map((explore, index) => (
         <div
           key={index}
           className="d-item col-lg-3 col-md-6 col-sm-6 col-xs-12"
@@ -83,7 +115,7 @@ const ExploreItems = () => {
           </div>
         </div>
       ))}
-      {visibleCount < explore.length && (
+      {!loading && !error && visibleCount < explore.length && (
         <div className="col-md-12 text-center">
           <button type="button" id="loadmore" className="btn-main lead" onClick={() => setVisibleCount((count) => count + 4)}>
             Load more
