@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import AuthorImage from "../../images/author_thumbnail.jpg";
 import nftImage from "../../images/nftImage.jpg";
 import axios from "axios";
+import Countdown from "../UI/ExpirationCountdown";
 
 const ExploreItems = () => {
 
@@ -44,7 +45,7 @@ const ExploreItems = () => {
                 <i className="fa fa-check"></i>
               </Link>
             </div>
-            <div className="de_countdown">5h 30m 32s</div>
+            <Countdown expiryDate={explore.expiryDate} />
 
             <div className="nft__item_wrap">
               <div className="nft__item_extra">
@@ -70,7 +71,7 @@ const ExploreItems = () => {
             </div>
             <div className="nft__item_info">
               <Link to="/item-details">
-                <h4>Pinky Ocean</h4>
+                <h4>{explore.title}</h4>
               </Link>
               <div className="nft__item_price">{explore.price} ETH</div>
               <div className="nft__item_like">

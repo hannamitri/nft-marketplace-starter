@@ -6,6 +6,7 @@ import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
 import Skeleton from "../UI/Skeleton";
 import "./NewItems.css";
+import Countdown from "../UI/ExpirationCountdown";
 
 const settings = {
   dots: true,
@@ -24,7 +25,6 @@ const NewItems = () => {
   const [items, setItems] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(false);
-  const [now, setNow] = useState(Date.now());
 
   useEffect(() => {
     let active = true;
@@ -44,26 +44,6 @@ const NewItems = () => {
       clearTimeout(timer);
     };
   }, []);
-
-  useEffect(() => {
-    const intervalId = setInterval(() => setNow(Date.now()), 1000);
-    return () => clearInterval(intervalId);
-  }, []);
-
-  function getCountdown(expiryDate) {
-    const expiryTime = new Date(expiryDate).getTime();
-    if (Number.isNaN(expiryTime)) return "—";
-
-    const secondsRemaining = Math.max(0, Math.floor((expiryTime - now) / 1000));
-    if (secondsRemaining === 0) return null;
-
-    const days = Math.floor(secondsRemaining / 86400);
-    const hours = Math.floor((secondsRemaining % 86400) / 3600);
-    const minutes = Math.floor((secondsRemaining % 3600) / 60);
-    const seconds = secondsRemaining % 60;
-
-    return `${days ? `${days}d ` : ""}${hours}h ${minutes}m ${seconds}s`;
-  }
 
   return (
     <section id="section-items" className="no-bottom">
@@ -97,9 +77,7 @@ const NewItems = () => {
                 </div>
               </div>
             </div>
-          )) : items.map((item) => {
-            const countdown = getCountdown(item.expiryDate);
-            return (
+          )) : items.map((item) => (
             <div key={item.id}>
               <div className="nft__item">
                 <div className="author_list_pp">
@@ -113,9 +91,7 @@ const NewItems = () => {
                     <i className="fa fa-check"></i>
                   </Link>
                 </div>
-                {countdown !== null && (
-                  <div className="de_countdown">{countdown}</div>
-                )}
+                <Countdown expiryDate={item.expiryDate} />
 
                 <div className="nft__item_wrap">
                   <div className="nft__item_extra">
@@ -156,8 +132,7 @@ const NewItems = () => {
                 </div>
               </div>
             </div>
-            );
-          })}
+          ))}
           </Slider>
           )}
           </div>
