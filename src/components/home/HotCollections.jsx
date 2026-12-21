@@ -17,6 +17,7 @@ const HotCollections = () => {
     
     const response = await axios.get("https://us-central1-nft-cloud-functions.cloudfunctions.net/hotCollections");
     await new Promise((resolve) => setTimeout(resolve, 1500));
+    console.log(response.data[0]);
     setCollections(response.data);
   }
   catch (error) {
@@ -87,7 +88,7 @@ return (
               key={collection.id}>
               <div className="nft_coll">
                 <div className="nft_wrap">
-                  <Link to={`/item-details/${collection.id}`}>
+                 <Link to={`/item-details/${collection.nftId}`}>
                     <img
                       src={collection.nftImage}
                       className="lazy img-fluid"

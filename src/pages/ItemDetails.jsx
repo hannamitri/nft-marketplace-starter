@@ -25,7 +25,8 @@ const ItemDetails = () => {
       const response = await axios.get(
         `https://us-central1-nft-cloud-functions.cloudfunctions.net/itemDetails?nftId=${id}`
       );
-
+console.log("NFT ID:", id);
+console.log("Item data:", response.data);
       await new Promise((resolve) => setTimeout(resolve, 2000));
 
       setItem(response.data);
