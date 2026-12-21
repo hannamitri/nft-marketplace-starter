@@ -14140,15 +14140,23 @@ a.read_more i {
 
 .de_countdown {
   position: absolute;
+  top: 20px;
   right: 20px;
-  background: #ffffff;
-  padding: 1px 10px;
-  border-radius: 30px;
-  -moz-border-radius: 30px;
-  -webkit-border-radius: 30px;
-  border: solid 2px #dddddd;
-  z-index: 100;
+  left: auto;
+  transform: none;
+  margin: 0;
+  width: max-content;
+  height: auto;
+  padding: 5px 12px;
+  border: 2px solid #8364e2;
+  border-radius: 20px;
+  background-color: #ffffff;
   color: #0d0c22;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+  white-space: nowrap;
+  z-index: 10;
 }
 
 .de_countdown.bg-color-secondary {
