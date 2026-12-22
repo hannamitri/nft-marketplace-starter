@@ -1,0 +1,12 @@
+body .slick-prev:before,
+body .slick-next:before {
+  color: rgb(177, 177, 177);
+  opacity: 1;
+  display: inline-block;
+  transition: all 300ms ease;
+}
+
+body .slick-prev:hover:before,
+body .slick-next:hover:before{
+    transform: scale(1.5);
+}
