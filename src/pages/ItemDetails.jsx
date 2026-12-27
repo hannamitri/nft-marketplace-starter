@@ -32,7 +32,7 @@ const ItemDetails = () => {
 
     axios
       .get(
-        "https://us-central1-nft-cloud-functions.cloudfunctions.net/itemDetails?nftId=${nftId}",
+        `https://us-central1-nft-cloud-functions.cloudfunctions.net/itemDetails?nftId=${nftId}`,
       )
       .then((response) => setItem(response.data))
       .catch((error) => console.error(error));

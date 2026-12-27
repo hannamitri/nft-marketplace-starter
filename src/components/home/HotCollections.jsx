@@ -43,7 +43,7 @@ const HotCollections = () => {
               <div key={collection.id}>
                 <div className="nft_coll">
                   <div className="nft_wrap">
-                    <Link to={`/item-details/${item.nftId}`}>
+                    <Link to={`/item-details/${collection.nftId}`}>
                       <img
                         src={collection.nftImage}
                         className="lazy img-fluid"
