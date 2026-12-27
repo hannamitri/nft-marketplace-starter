@@ -10,3 +10,60 @@
 @import "./css/styles/style.css";
 @import "./css/colors/scheme-01.css";
 @import "./css/styles/coloring.css";
+
+#section-collections .slick-prev:before,
+#section-collections .slick-next:before,
+#section-items .slick-prev::before,
+#section-items .slick-next::before {
+  color: black;
+}
+
+#section-collections .slick-slide {
+  padding: 0 10px;
+}
+.skeleton {
+  overflow: hidden;
+  background: #e8e8e8;
+  border-radius: 8px;
+}
+
+.skeleton__image {
+  height: 160px;
+  background: linear-gradient(90deg, #e8e8e8 25%, #f5f5f5 50%, #e8e8e8 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s infinite;
+}
+
+.skeleton__line {
+  height: 14px;
+  margin: 12px;
+  border-radius: 4px;
+  background: #f5f5f5;
+}
+
+.skeleton__line--short {
+  width: 55%;
+}
+
+@keyframes shimmer {
+  to {
+    background-position: -200% 0;
+  }
+}
+#section-items .slick-slide {
+  padding: 0 10px;
+}
+
+#section-items .nft__item_wrap {
+  height: auto;
+  aspect-ratio: 1 / 1;
+}
+#section-items .new-items__slide {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+#section-items .new-items__slide .nft__item {
+  width: 100%;
+}

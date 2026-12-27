@@ -1,37 +1,93 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import AuthorImage from "../../images/author_thumbnail.jpg";
-import nftImage from "../../images/nftImage.jpg";
+import axios from "axios";
+import "slick-carousel/slick/slick.css";
+import "slick-carousel/slick/slick-theme.css";
+
+function Countdown({ expiryDate }) {
+  const [secondsLeft, setSecondsLeft] = useState(() => {
+    if (!expiryDate) return 0;
+    return Math.max(0, Math.floor((expiryDate - Date.now()) / 1000));
+  });
+
+  useEffect(() => {
+    if (!expiryDate) return undefined;
+
+    const updateCountdown = () => {
+      setSecondsLeft(Math.max(0, Math.floor((expiryDate - Date.now()) / 1000)));
+    };
+
+    updateCountdown();
+    const timer = setInterval(updateCountdown, 1000);
+    return () => clearInterval(timer);
+  }, [expiryDate]);
+
+  if (!expiryDate || secondsLeft <= 0) return null;
+
+  const hours = Math.floor(secondsLeft / 3600);
+  const minutes = Math.floor((secondsLeft % 3600) / 60);
+  const seconds = secondsLeft % 60;
+
+  return (
+    <div className="de_countdown">{`${hours}h ${minutes}m ${seconds}s`}</div>
+  );
+}
 
 const ExploreItems = () => {
+  const [items, setItems] = useState([]);
+  const [visibleCount, setVisibleCount] = useState(8);
+  const [filter, setFilter] = useState("");
+
+  useEffect(() => {
+    axios
+      .get(
+        `https://us-central1-nft-cloud-functions.cloudfunctions.net/explore?filter=${filter}`,
+      )
+      .then((response) => setItems(response.data || []))
+      .catch((error) => console.error(error));
+  }, [filter]);
+
   return (
     <>
       <div>
-        <select id="filter-items" defaultValue="">
+        <select
+          id="filter-items"
+          value={filter}
+          onChange={(event) => {
+            setFilter(event.target.value);
+            setVisibleCount(8);
+          }}
+        >
           <option value="">Default</option>
           <option value="price_low_to_high">Price, Low to High</option>
           <option value="price_high_to_low">Price, High to Low</option>
           <option value="likes_high_to_low">Most liked</option>
         </select>
       </div>
-      {new Array(8).fill(0).map((_, index) => (
+
+      {items.slice(0, visibleCount).map((item, index) => (
         <div
-          key={index}
-          className="d-item col-lg-3 col-md-6 col-sm-6 col-xs-12"
+          key={item.id || index}
+          className="col-lg-3 col-md-6 col-sm-6 col-xs-12"
           style={{ display: "block", backgroundSize: "cover" }}
         >
           <div className="nft__item">
             <div className="author_list_pp">
               <Link
-                to="/author"
+                to={`/author/${item.authorId || ""}`}
                 data-bs-toggle="tooltip"
                 data-bs-placement="top"
               >
-                <img className="lazy" src={AuthorImage} alt="" />
+                <img className="lazy" src={item.authorImage} alt="" />
                 <i className="fa fa-check"></i>
               </Link>
             </div>
-            <div className="de_countdown">5h 30m 32s</div>
+
+            <Countdown
+              expiryDate={
+                item.expiryDate ? new Date(item.expiryDate).getTime() : null
+              }
+            />
 
             <div className="nft__item_wrap">
               <div className="nft__item_extra">
@@ -51,28 +107,41 @@ const ExploreItems = () => {
                   </div>
                 </div>
               </div>
-              <Link to="/item-details">
-                <img src={nftImage} className="lazy nft__item_preview" alt="" />
+              <Link to={`/item-details/${item.nftId || item.id || ""}`}>
+                <img
+                  src={item.nftImage}
+                  className="lazy nft__item_preview"
+                  alt={item.title || "NFT"}
+                />
               </Link>
             </div>
+
             <div className="nft__item_info">
-              <Link to="/item-details">
-                <h4>Pinky Ocean</h4>
+              <Link to={`/item-details/${item.nftId || item.id || ""}`}>
+                <h4>{item.title}</h4>
               </Link>
-              <div className="nft__item_price">1.74 ETH</div>
+              <div className="nft__item_price">{item.price} ETH</div>
               <div className="nft__item_like">
                 <i className="fa fa-heart"></i>
-                <span>69</span>
+                <span>{item.likes}</span>
               </div>
             </div>
           </div>
         </div>
       ))}
-      <div className="col-md-12 text-center">
-        <Link to="" id="loadmore" className="btn-main lead">
-          Load more
-        </Link>
-      </div>
+
+      {visibleCount < items.length && (
+        <div className="item text-center">
+          <button
+            type="button"
+            id="loadmore"
+            className="btn-main lead"
+            onClick={() => setVisibleCount((count) => count + 4)}
+          >
+            Load more
+          </button>
+        </div>
+      )}
     </>
   );
 };
