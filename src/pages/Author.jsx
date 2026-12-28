@@ -2,6 +2,7 @@ import React, { useEffect, useState } from "react";
 import axios from "axios";
 import AuthorBanner from "../images/author_banner.jpg";
 import AuthorItems from "../components/author/AuthorItems";
+import AuthorSkeleton from "../components/author/AuthorSkeleton";
 import { Link, useParams } from "react-router-dom";
 
 const Author = () => {
@@ -36,17 +37,15 @@ const Author = () => {
   if (!authorId) {
     return <main className="container"><p role="alert">Select an author to view their profile.</p></main>;
   }
-  if (!result || result.authorId !== authorId) {
-    return <main className="container"><p role="status">Loading author...</p></main>;
-  }
-  if (result.error) {
+  const loading = !result || result.authorId !== authorId;
+  if (!loading && result.error) {
     return <main className="container"><p role="alert">Unable to load author. Please try again later.</p></main>;
   }
 
-  const { author } = result;
+  const author = loading ? null : result.author;
 
   return (
-    <div id="wrapper">
+    <div id="wrapper" className="author-page">
       <div className="no-bottom no-top" id="content">
         <div id="top"></div>
 
@@ -55,49 +54,59 @@ const Author = () => {
           aria-label="section"
           className="text-light"
           data-bgimage="url(images/author_banner.jpg) top"
-          style={{ background: `url(${AuthorBanner}) top` }}
+          style={{
+            backgroundImage: `url(${AuthorBanner})`,
+            backgroundPosition: "center",
+            backgroundSize: "cover",
+          }}
         ></section>
 
         <section aria-label="section">
           <div className="container">
             <div className="row">
-              <div className="col-md-12">
-                <div className="d_profile de-flex">
-                  <div className="de-flex-col">
-                    <div className="profile_avatar">
-                      <img src={author.authorImage} alt="" />
+              {loading ? <AuthorSkeleton /> : (
+                <>
+                  <div className="col-md-12">
+                    <div className="d_profile de-flex author-profile">
+                      <div className="de-flex-col">
+                        <div className="profile_avatar">
+                          <img src={author.authorImage} alt="" />
 
-                      <i className="fa fa-check"></i>
-                      <div className="profile_name">
-                        <h4>
-                          {author.authorName}
-                          <span className="profile_username">@{author.tag}</span>
-                          <span id="wallet" className="profile_wallet">
-                            {author.address}
-                          </span>
-                          <button id="btn_copy" title="Copy Text">
-                            Copy
-                          </button>
-                        </h4>
+                          <i className="fa fa-check"></i>
+                          <div className="profile_name">
+                            <h4>
+                              {author.authorName}
+                              <span className="profile_username">@{author.tag}</span>
+                              <span className="author-wallet">
+                                <span id="wallet" className="profile_wallet">
+                                  {author.address}
+                                </span>
+                                <button id="btn_copy" title="Copy Text">
+                                  Copy
+                                </button>
+                              </span>
+                            </h4>
+                          </div>
+                        </div>
+                      </div>
+                      <div className="profile_follow de-flex">
+                        <div className="de-flex-col">
+                          <div className="profile_follower">{author.followers} followers</div>
+                          <Link to="#" className="btn-main">
+                            Follow
+                          </Link>
+                        </div>
                       </div>
                     </div>
                   </div>
-                  <div className="profile_follow de-flex">
-                    <div className="de-flex-col">
-                      <div className="profile_follower">{author.followers} followers</div>
-                      <Link to="#" className="btn-main">
-                        Follow
-                      </Link>
+
+                  <div className="col-md-12">
+                    <div className="de_tab tab_simple">
+                      <AuthorItems items={author.nftCollection} authorImage={author.authorImage} />
                     </div>
                   </div>
-                </div>
-              </div>
-
-              <div className="col-md-12">
-                <div className="de_tab tab_simple">
-                  <AuthorItems items={author.nftCollection} authorImage={author.authorImage} />
-                </div>
-              </div>
+                </>
+              )}
             </div>
           </div>
         </section>
