@@ -1,7 +1,8 @@
 import React from "react";
 import { Link } from "react-router-dom";
+import ShareLinks from "../UI/ShareLinks";
 
-const AuthorItems = ({ items, authorImage }) => {
+const AuthorItems = ({ items, authorImage, authorId }) => {
   return (
     <div className="de_tab_content">
       <div className="tab-1">
@@ -11,7 +12,7 @@ const AuthorItems = ({ items, authorImage }) => {
             <div className="col-lg-3 col-md-6 col-sm-6 col-xs-12" key={item.nftId}>
               <div className="nft__item">
                 <div className="author_list_pp">
-                  <Link to="">
+                  <Link to={`/author/${authorId}`}>
                     <img className="lazy" src={authorImage} alt="" />
                     <i className="fa fa-check"></i>
                   </Link>
@@ -22,15 +23,10 @@ const AuthorItems = ({ items, authorImage }) => {
                       <button>Buy Now</button>
                       <div className="nft__item_share">
                         <h4>Share</h4>
-                        <a href="" target="_blank" rel="noreferrer">
-                          <i className="fa fa-facebook fa-lg"></i>
-                        </a>
-                        <a href="" target="_blank" rel="noreferrer">
-                          <i className="fa fa-twitter fa-lg"></i>
-                        </a>
-                        <a href="">
-                          <i className="fa fa-envelope fa-lg"></i>
-                        </a>
+                        <ShareLinks
+                          url={`${window.location.origin}/item-details/${item.nftId}`}
+                          title={item.title}
+                        />
                       </div>
                     </div>
                   </div>
