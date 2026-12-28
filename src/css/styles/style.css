@@ -12706,7 +12706,7 @@ a.read_more i {
 
 .switch {
   margin-bottom: -5px;
-  -webkit-appearance: none;
+  /* -webkit-appearance: none; */
   height: 24px;
   width: 44px;
   background-color: #eeeeee;
@@ -15145,7 +15145,7 @@ a.btn-slider:hover {
   margin: 0 6px;
   display: inline-block;
   zoom: 1;
-  *display: inline;
+  display: inline;
 }
 
 .testi-slider .flex-control-paging li a {
@@ -16599,6 +16599,8 @@ img {
   }
 }
 
+
+
 /* section control */
 @media only screen and (min-device-width: 768) and (max-device-width: 1024) and (orientation: portrait) {
   section {
@@ -16652,9 +16654,19 @@ img {
 
 .skeleton-box {
   display: inline-block;
-  height: 1em;
+  height: 100%;
   position: relative;
   overflow: hidden;
+  background-color: #dddbdd;
+}
+
+.skeleton-circle{
+  display: inline-block;
+  height: 60px;
+  width: 60px;
+  border-radius: 50px;
+  position: relative;
+  overflow: visible;
   background-color: #dddbdd;
 }
 
