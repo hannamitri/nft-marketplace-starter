@@ -1,13 +1,19 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useLayoutEffect, useState } from "react";
 import axios from "axios";
 import AuthorBanner from "../images/author_banner.jpg";
 import AuthorItems from "../components/author/AuthorItems";
 import AuthorSkeleton from "../components/author/AuthorSkeleton";
-import { Link, useParams } from "react-router-dom";
+import { useParams } from "react-router-dom";
 
 const Author = () => {
   const { authorId } = useParams();
   const [result, setResult] = useState(null);
+  const [following, setFollowing] = useState({});
+  const [copyStatus, setCopyStatus] = useState(null);
+
+  useLayoutEffect(() => {
+    window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+  }, [authorId]);
 
   useEffect(() => {
     if (!authorId) return;
@@ -43,6 +49,19 @@ const Author = () => {
   }
 
   const author = loading ? null : result.author;
+  const isFollowing = Boolean(following[authorId]);
+
+  async function copyAddress() {
+    try {
+      if (!author.address || !navigator.clipboard?.writeText) {
+        throw new Error("Clipboard unavailable");
+      }
+      await navigator.clipboard.writeText(author.address);
+      setCopyStatus(null);
+    } catch (error) {
+      setCopyStatus({ authorId, message: "Unable to copy address. Please copy it manually." });
+    }
+  }
 
   return (
     <div id="wrapper" className="author-page">
@@ -81,9 +100,10 @@ const Author = () => {
                                 <span id="wallet" className="profile_wallet">
                                   {author.address}
                                 </span>
-                                <button id="btn_copy" title="Copy Text">
+                                <button id="btn_copy" type="button" onClick={copyAddress} title="Copy address">
                                   Copy
                                 </button>
+                                <span role="status">{copyStatus?.authorId === authorId ? copyStatus.message : ""}</span>
                               </span>
                             </h4>
                           </div>
@@ -91,10 +111,20 @@ const Author = () => {
                       </div>
                       <div className="profile_follow de-flex">
                         <div className="de-flex-col">
-                          <div className="profile_follower">{author.followers} followers</div>
-                          <Link to="#" className="btn-main">
-                            Follow
-                          </Link>
+                          <div className="profile_follower">
+                            {isFollowing ? Number(author.followers) + 1 : author.followers} followers
+                          </div>
+                          <button
+                            type="button"
+                            className="btn-main"
+                            aria-pressed={isFollowing}
+                            onClick={() => setFollowing((current) => ({
+                              ...current,
+                              [authorId]: !current[authorId],
+                            }))}
+                          >
+                            {isFollowing ? "Unfollow" : "Follow"}
+                          </button>
                         </div>
                       </div>
                     </div>
