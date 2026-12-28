@@ -9,6 +9,8 @@ import ScrollToTop from "./components/ScrollToTop";
 
 // random comment
 
+//FROM MAIN DO NOT REMOVE
+
 function App() {
   return (
     <Router>
