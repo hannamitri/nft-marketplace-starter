@@ -7,6 +7,8 @@ import Nav from "./components/Nav";
 import Footer from "./components/Footer";
 import ScrollToTop from "./components/ScrollToTop";
 
+// random comment
+
 function App() {
   return (
     <Router>
