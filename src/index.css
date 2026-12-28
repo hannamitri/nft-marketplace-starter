@@ -11,6 +11,22 @@
 @import "./css/colors/scheme-01.css";
 @import "./css/styles/coloring.css";
 
+.home-page [data-aos="fade-up"]:not(.aos-animate) {
+  transform: translate3d(0, 30%, 0);
+}
+
+.home-page [data-aos="fade-left"]:not(.aos-animate) {
+  transform: translate3d(10%, 0, 0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-aos] {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
+
 .author-page #profile_banner {
   min-height: clamp(180px, 32vw, 360px);
   background-repeat: no-repeat;

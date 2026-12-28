@@ -1,4 +1,4 @@
-import React, { useEffect, useLayoutEffect, useState } from "react";
+import React, { useEffect, useState } from "react";
 import axios from "axios";
 import AuthorBanner from "../images/author_banner.jpg";
 import AuthorItems from "../components/author/AuthorItems";
@@ -10,10 +10,6 @@ const Author = () => {
   const [result, setResult] = useState(null);
   const [following, setFollowing] = useState({});
   const [copyStatus, setCopyStatus] = useState(null);
-
-  useLayoutEffect(() => {
-    window.scrollTo({ top: 0, left: 0, behavior: "instant" });
-  }, [authorId]);
 
   useEffect(() => {
     if (!authorId) return;

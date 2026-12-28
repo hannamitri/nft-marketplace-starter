@@ -9,10 +9,6 @@ const ItemDetails = () => {
   const [result, setResult] = useState(null);
 
   useEffect(() => {
-    window.scrollTo(0, 0);
-  }, [nftId]);
-
-  useEffect(() => {
     if (!nftId) return;
 
     let active = true;
