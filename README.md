@@ -2,6 +2,10 @@
 
 This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
 
+Item listings link to `/item-details/:nftId`, where details are fetched for the
+selected NFT. Opening `/item-details` without an ID prompts the visitor to
+select an item.
+
 ## Available Scripts
 
 In the project directory, you can run:
