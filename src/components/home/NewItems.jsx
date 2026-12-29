@@ -8,21 +8,18 @@ import Skeleton from "../UI/Skeleton";
 import "./NewItems.css";
 import Countdown from "../UI/ExpirationCountdown";
 import ShareLinks from "../UI/ShareLinks";
+import useCarouselSlides from "./useCarouselSlides";
 
 const settings = {
   dots: true,
   infinite: true,
   speed: 500,
-  slidesToShow: 4,
   slidesToScroll: 1,
-  responsive: [
-    { breakpoint: 992, settings: { slidesToShow: 2 } },
-    { breakpoint: 576, settings: { slidesToShow: 1 } },
-  ],
 };
 
 const NewItems = () => {
 
+  const slidesToShow = useCarouselSlides();
   const [items, setItems] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(false);
@@ -61,7 +58,7 @@ const NewItems = () => {
           {error ? (
             <p role="alert">Unable to load new items. Please try again later.</p>
           ) : (
-          <Slider className="new-items-slider" {...settings}>
+          <Slider className="new-items-slider" {...settings} slidesToShow={slidesToShow}>
           {loading ? Array.from({ length: 4 }, (_, index) => (
             <div key={index} aria-hidden="true">
               <div className="nft__item new-item-skeleton">

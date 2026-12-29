@@ -6,21 +6,18 @@ import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
 import Skeleton from "../UI/Skeleton";
 import "./HotCollections.css";
+import useCarouselSlides from "./useCarouselSlides";
 
 const settings = {
   dots: true,
   infinite: true,
   speed: 500,
-  slidesToShow: 4,
   slidesToScroll: 1,
-  responsive: [
-    { breakpoint: 992, settings: { slidesToShow: 2 } },
-    { breakpoint: 576, settings: { slidesToShow: 1 } },
-  ],
 };
 
 const HotCollections = () => {
 
+  const slidesToShow = useCarouselSlides();
   const [collections, setCollections] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(false);
@@ -58,7 +55,7 @@ const HotCollections = () => {
           {error ? (
             <p role="alert">Unable to load hot collections. Please try again later.</p>
           ) : (
-          <Slider className="hot-collections-slider" {...settings}>
+          <Slider className="hot-collections-slider" {...settings} slidesToShow={slidesToShow}>
           {loading ? Array.from({ length: 4 }, (_, index) => (
             <div key={index} aria-hidden="true">
               <div className="nft_coll hot-collection-skeleton">
