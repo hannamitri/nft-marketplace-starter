@@ -1,4 +1,4 @@
-# Getting Started with Create React App
+# Ken's NFT Marketplace Internship
 
 This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
 
