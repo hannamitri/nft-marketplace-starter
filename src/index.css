@@ -10,3 +10,73 @@
 @import "./css/styles/style.css";
 @import "./css/colors/scheme-01.css";
 @import "./css/styles/coloring.css";
+
+#section-collections {
+  overflow: hidden;
+}
+
+#section-collections .hot-collection-item {
+  padding: 0 10px;
+}
+
+#section-collections .hot-collections-skeleton {
+  display: flex;
+  width: 100%;
+  overflow: hidden;
+}
+
+#section-collections .hot-collections-skeleton .hot-collection-item {
+  flex: 0 0 100%;
+  min-width: 0;
+}
+
+#section-collections .hot-collection-skeleton-card {
+  overflow: hidden;
+  min-height: 307px;
+}
+
+#section-collections .hot-collection-skeleton-card .nft_coll_pp {
+  height: 60px;
+  margin-top: -30px;
+  margin-bottom: 10px;
+}
+
+#section-collections .hot-collection-skeleton-card .nft_coll_info {
+  display: flex;
+  min-height: 50px;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+@media (min-width: 576px) {
+  #section-collections .hot-collections-skeleton .hot-collection-item {
+    flex-basis: 50%;
+  }
+}
+
+@media (min-width: 992px) {
+  #section-collections .hot-collections-skeleton .hot-collection-item {
+    flex-basis: 33.333333%;
+  }
+}
+
+@media (min-width: 1200px) {
+  #section-collections .hot-collections-skeleton .hot-collection-item {
+    flex-basis: 25%;
+  }
+}
+
+#section-collections .owl-prev {
+  left: 0;
+}
+
+#section-collections .owl-next {
+  right: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton-box::after {
+    animation: none;
+  }
+}
