@@ -34,7 +34,6 @@ useEffect(() => {
   let secondsLeft = milliLeft / 1000
   let minutesLeft = secondsLeft / 60
   let hoursLeft = minutesLeft / 60
-  console.log(secondsLeft, milliLeft, minutesLeft, hoursLeft)
 
   let secondsText = Math.floor(secondsLeft % 60)
   let minutesText = Math.floor(minutesLeft % 60)
