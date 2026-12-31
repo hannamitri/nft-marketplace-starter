@@ -16714,3 +16714,77 @@ img {
 .no-cursor {
   cursor: not-allowed;
 }
+/* Hot Collections Carousel */
+
+.hot-collections-slider .slick-slide > div {
+  padding: 0 6px;
+}
+
+.hot-collections-slider .slick-prev,
+.hot-collections-slider .slick-next {
+  width: 35px;
+  height: 35px;
+  background: #fff;
+  border: 1px solid #e5e5e5;
+  border-radius: 50%;
+  z-index: 2;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.hot-collections-slider .slick-prev {
+  left: -10px;
+}
+
+.hot-collections-slider .slick-next {
+  right: -10px;
+}
+
+.hot-collections-slider .slick-prev:before,
+.hot-collections-slider .slick-next:before {
+  color: #333;
+  opacity: 1;
+}
+
+.hot-collections-slider .slick-prev:hover,
+.hot-collections-slider .slick-next:hover,
+.hot-collections-slider .slick-prev:focus,
+.hot-collections-slider .slick-next:focus {
+  background: #fff;
+}
+.hot-collections-slider .nft_wrap a,
+.hot-collections-slider .nft_coll_pp a,
+.hot-collections-slider .nft_coll_info a {
+  cursor: pointer;
+}
+/* New Items Carousel */
+
+.new-items-slider {
+  width: 100%;
+}
+
+.new-items-slider .slick-slide > div {
+  padding: 0 6px;
+}
+
+.new-items-slider .slick-prev,
+.new-items-slider .slick-next {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #fff;
+  border: 1px solid #ddd;
+  z-index: 2;
+}
+
+.new-items-slider .slick-prev:before,
+.new-items-slider .slick-next:before {
+  color: #333;
+}
+
+.new-items-slider .slick-prev {
+  left: -12px;
+}
+
+.new-items-slider .slick-next {
+  right: -12px;
+}
