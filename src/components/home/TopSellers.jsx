@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
 import axios from "axios";
+import AOS from "aos";
 import { Link } from "react-router-dom";
 import Skeleton from "../UI/Skeleton";
 
@@ -23,14 +24,19 @@ const TopSellers = () => {
   useEffect(() => {
     fetchSellers();
   }, []);
+    useEffect(() => {
+    if (!loading) {
+      AOS.refresh();
+    }
+  }, [loading]);
 
   return (
     <section id="section-popular" className="pb-5">
-      <div className="container">
+  <div className="container" data-aos="fade-up"   data-aos-offset="0">
         <div className="row">
           <div className="col-lg-12">
             <div className="text-center">
-              <h2>Top Sellers</h2>
+            <h2>Top Sellers</h2>
               <div className="small-border bg-color-2"></div>
             </div>
           </div>
@@ -48,7 +54,7 @@ const TopSellers = () => {
                </div>
               </li>
              ))
-          : sellers.map((seller) => (
+            : sellers.map((seller) => (
                 <li key={seller.id}>
                   <div className="author_list_pp">
                     <Link to={`/author/${seller.authorId}`}>

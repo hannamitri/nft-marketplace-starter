@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from "react";
 import axios from "axios";
+import AOS from "aos";
 import { Link } from "react-router-dom";
 import Slider from "react-slick";
 import "slick-carousel/slick/slick.css";
@@ -26,6 +27,11 @@ const HotCollections = () => {
   useEffect(() => {
     fetchCollections();
   }, []);
+    useEffect(() => {
+    if (!loading) {
+      AOS.refresh();
+    }
+  }, [loading]);
   const settings = {
     dots: false,
     infinite: true,
@@ -58,7 +64,7 @@ const HotCollections = () => {
 
   return (
     <section id="section-collections" className="no-bottom">
-      <div className="container">
+  <div className="container" data-aos="fade-up">
         <div className="row">
           <div className="col-lg-12">
             <div className="text-center">

@@ -45,14 +45,17 @@ const ItemDetails = () => {
                   <Skeleton width="100%" height="450px" borderRadius="8px" />
                 ) : (
                   <img
-                    src={item?.nftImage}
+                      data-aos="fade-up"
+                      data-aos-offset="0"
+                      data-aos-duration="1500"
+                      src={item?.nftImage}
                     className="img-fluid img-rounded mb-sm-30 nft-image"
                     alt={item?.title}
                   />
                 )}
               </div>
               <div className="col-md-6">
-                <div className="item_info">
+                <div className="item_info" data-aos="fade-up" data-aos-offset="0" data-aos-duration="1500" data-aos-delay="200">
                   <h2>
                     {loading ? (
                       <Skeleton width="80%" height="36px" />

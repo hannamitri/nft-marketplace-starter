@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
 import axios from "axios";
+import AOS from "aos";
 import { Link } from "react-router-dom";
 import Skeleton from "../UI/Skeleton";
 
@@ -36,6 +37,23 @@ useEffect(() => {
   return () => clearInterval(interval);
   }, []);
 
+  useEffect(() => {
+    if (loading) return;
+
+    let secondFrame;
+
+    const firstFrame = requestAnimationFrame(() => {
+      secondFrame = requestAnimationFrame(() => {
+        AOS.refreshHard();
+      });
+    });
+
+    return () => {
+      cancelAnimationFrame(firstFrame);
+      cancelAnimationFrame(secondFrame);
+    };
+  }, [loading, visibleItems, items]);
+
   function getCountdown(expiryDate) {
   if (!expiryDate || expiryDate <= now) return null;
 
@@ -66,8 +84,8 @@ useEffect(() => {
       </div>
       {loading
   ? new Array(8).fill(0).map((_, index) => (
-      <div
-        key={index}
+            <div
+        key={`skeleton-${index}`}
         className="d-item col-lg-3 col-md-6 col-sm-6 col-xs-12"
         style={{ display: "block", backgroundSize: "cover" }}
       >
@@ -87,11 +105,11 @@ useEffect(() => {
     ))
   : items.slice(0, visibleItems).map((item) => (
         <div
-          key={item.id}
+          key={`nft-${item.id}`}
           className="d-item col-lg-3 col-md-6 col-sm-6 col-xs-12"
           style={{ display: "block", backgroundSize: "cover" }}
         >
-          <div className="nft__item">
+          <div className="nft__item" data-aos="fade-up" data-aos-offset="0" data-aos-duration="1500">
             <div className="author_list_pp">
               <Link
                 to={`/author/${item.authorId}`}

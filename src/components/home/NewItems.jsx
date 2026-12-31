@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import axios from "axios";
+import AOS from "aos";
 import Skeleton from "../UI/Skeleton";
 import Slider from "react-slick";
 import "slick-carousel/slick/slick.css";
@@ -86,9 +87,15 @@ const NewItems = () => {
     fetchItems();
   }, []);
 
+  useEffect(() => {
+    if (!loading) {
+      AOS.refresh();
+    }
+  }, [loading]);
+
   return (
     <section id="section-items" className="no-bottom">
-      <div className="container">
+      <div className="container" data-aos="fade-up" data-aos-offset="0">
         <div className="row">
           <div className="col-lg-12">
             <div className="text-center">

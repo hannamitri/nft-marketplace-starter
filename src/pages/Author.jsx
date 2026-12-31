@@ -3,6 +3,7 @@ import AuthorBanner from "../images/author_banner.jpg";
 import AuthorItems from "../components/author/AuthorItems";
 import { useParams } from "react-router-dom";
 import axios from "axios";
+import AOS from "aos";
 import Skeleton from "../components/UI/Skeleton";
 
 const Author = () => {
@@ -34,6 +35,21 @@ const Author = () => {
 
     fetchAuthor();
   }, [id]);
+  useEffect(() => {
+    if (loading) return;
+
+    let secondFrame;
+    const firstFrame = requestAnimationFrame(() => {
+      secondFrame = requestAnimationFrame(() => {
+        AOS.refreshHard();
+      });
+    });
+
+    return () => {
+      cancelAnimationFrame(firstFrame);
+      cancelAnimationFrame(secondFrame);
+    };
+  }, [loading, author]);
 
   return (
     <div id="wrapper">
@@ -42,6 +58,9 @@ const Author = () => {
 
         <section
           id="profile_banner"
+          data-aos="fade-up"
+          data-aos-offset="0"
+          data-aos-duration="1500"
           aria-label="section"
           className="text-light"
           data-bgimage="url(images/author_banner.jpg) top"
@@ -52,7 +71,7 @@ const Author = () => {
           <div className="container">
             <div className="row">
               <div className="col-md-12">
-                <div className="d_profile de-flex">
+                <div className="d_profile de-flex" data-aos={loading ? undefined : "fade-up"} data-aos-offset="0" data-aos-duration="1500">
                   <div className="de-flex-col">
                     <div className="profile_avatar">
                       {loading ? (
