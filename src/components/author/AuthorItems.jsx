@@ -4,7 +4,6 @@ import AuthorImage from "../../images/author_thumbnail.jpg";
 import nftImage from "../../images/nftImage.jpg";
 
 const AuthorItems = ({nfts, skeleton, profile}) => {
-  console.log(nfts)
   return (
     <div className="de_tab_content">
       <div className="tab-1">
